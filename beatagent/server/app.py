@@ -60,7 +60,7 @@ def _entry(s, tid):
 
 def _state_payload(s) -> dict:
     lib = s["lib"]
-    out = {"library": lib.summary(), "active": lib.active, "provider": s["llm"].provider_name}
+    out = {"library": lib.summary(), "active": lib.active, "provider": s["llm"].provider_name, "provider_model": str(getattr(s["llm"].provider, "model", "") or "")}
     if lib.active:
         e = lib.tracks[lib.active]
         h = e.history

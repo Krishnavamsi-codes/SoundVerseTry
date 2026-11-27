@@ -24,8 +24,12 @@ function bubble(kind, text, tag) {
 }
 async function refreshState(extra) { S = extra || await api(`/sessions/${sid}`); renderLibrary(); await loadPeaks(); renderHistory(); renderSelects(); }
 function renderLibrary() {
-  const standin = /standin|rule|fallback|offline/i.test(S.provider || '');
-  $('#provider').textContent = standin ? 'Offline assistant (no API key)' : 'Model: ' + S.provider; $('#provider').classList.toggle('live', !standin);
+  // provider is a single name ("rule-based-standin", "gemini", ...) or "fallback" = a chain; provider_model lists it as "gemini:model>ollama:model>rules:..."
+  const chain = S.provider === 'fallback' ? (S.provider_model || '').split('>').map(x => x.split(':')[0].trim()).filter(Boolean) : [S.provider || ''];
+  const nice = n => /rule|standin/i.test(n) ? 'offline rules' : n.charAt(0).toUpperCase() + n.slice(1);
+  const real = chain.some(n => n && !/rule|standin/i.test(n));
+  $('#provider').textContent = real ? 'AI: ' + chain.map(nice).join(' → ') : 'Offline assistant (no AI model)';
+  $('#provider').title = S.provider_model || S.provider || ''; $('#provider').classList.toggle('live', real);
   const el = $('#library'); el.innerHTML = '';
   (S.library || []).forEach(t => { const c = document.createElement('div'); c.className = 'chip' + (t.active ? ' active' : '');
     c.innerHTML = `<b>${esc(t.id)}</b><small>${t.tempo_bpm} BPM · ${t.bars} bars${t.edited ? ' · edited' : ''}${t.origin === 'SYNTHETIC' ? ' · synthetic' : ''}</small>`;
