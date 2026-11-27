@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'none'; connect-src 'none'; img-src 'none'; font-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recreated P3</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--line:#d9dde6;--acc:#2f6fed;--card:#f5f6fa}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#e8ebf2;--line:#2a3040;--acc:#6ea0ff;--card:#1b2030}}
+body{margin:0;padding:16px;font:14px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:16px;margin:0 0 4px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+input[type=number]{width:70px;font:inherit;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.trk{display:grid;grid-template-columns:90px auto auto 1fr 52px;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--card)}
+.muted{opacity:.65;font-size:12px}
+@media (max-width:560px){.trk{grid-template-columns:auto auto auto}.trk b{grid-column:1/-1}.trk input[type=range]{grid-column:1/-1}}
+</style></head>
+<body>
+<h1>Recreated P3</h1>
+<div class="muted">Synthesised live with the Web Audio API from a transcribed score — no samples, no network.</div>
+<div class="row"><button id="play" class="primary">▶ Play (click to start audio)</button><label>BPM <input id="bpm" type="number" min="40" max="240" step="0.1"></label><span id="loopctr" class="muted"></span></div>
+<div id="mixer"></div>
+<script type="application/json" id="score">{"schema_version":"1.0","source":{"file":"P3.wav","clip_start_s":0.0037,"bars":8,"analysis":{"grid_tempo_bpm":90.017,"tempo_type":"constant","separation":"htdemucs","drums_only":false,"code_version":"0.1.0"}},"tempo_bpm":90.017,"time_signature":[4,4],"loop_beats":32,"master":{"gain_db":-3.0},"tracks":[{"id":"keys","kind":"pitched","gain_db":-4.0,"mute":false,"solo":false,"instruments":null,"synth":{"type":"wavetable","harmonics":[1.0,0.5338,0.3718,0.357,0.2101,0.2532,0.096,0.1589,0.0944,0.0829,0.0701,0.1392,0.038,0.0401,0.0343,0.063],"attack_s":0.004,"decay_s":1.2,"sustain":0.35,"release_s":0.12},"notes":[{"start_beat":31.0,"duration_beats":1.6728,"pitch":69,"velocity":93,"instrument":null,"start_s_measured":20.6554,"start_beat_raw":30.9832},{"start_beat":30.0,"duration_beats":1.0,"pitch":72,"velocity":103,"instrument":null,"start_s_measured":19.9936,"start_beat_raw":29.9904},{"start_beat":29.0,"duration_beats":1.0,"pitch":74,"velocity":99,"instrument":null,"start_s_measured":19.3306,"start_beat_raw":28.9956},{"start_beat":28.0,"duration_beats":4.4115,"pitch":47,"velocity":105,"instrument":null,"start_s_measured":18.6804,"start_beat_raw":28.0202},{"start_beat":28.0,"duration_beats":4.1503,"pitch":43,"velocity":101,"instrument":null,"start_s_measured":18.6804,"start_beat_raw":28.0202},{"start_beat":28.0,"duration_beats":1.0,"pitch":76,"velocity":101,"instrument":null,"start_s_measured":18.6688,"start_beat_raw":28.0028},{"start_beat":28.0,"duration_beats":4.3593,"pitch":50,"velocity":99,"instrument":null,"start_s_measured":18.6688,"start_beat_raw":28.0028},{"start_beat":27.0,"duration_beats":1.0,"pitch":79,"velocity":103,"instrument":null,"start_s_measured":17.9838,"start_beat_raw":26.9751},{"start_beat":26.0,"duration_beats":1.0,"pitch":76,"velocity":98,"instrument":null,"start_s_measured":17.3324,"start_beat_raw":25.9978},{"start_beat":25.0,"duration_beats":1.0,"pitch":74,"velocity":104,"instrument":null,"start_s_measured":16.659,"start_beat_raw":24.9875},{"start_beat":24.0,"duration_beats":3.8809,"pitch":41,"velocity":105,"instrument":null,"start_s_measured":16.0088,"start_beat_raw":24.0121},{"start_beat":24.0,"duration_beats":3.8635,"pitch":48,"velocity":102,"instrument":null,"start_s_measured":15.9972,"start_beat_raw":23.9947},{"start_beat":24.0,"duration_beats":3.8809,"pitch":45,"velocity":108,"instrument":null,"start_s_measured":15.9972,"start_beat_raw":23.9947},{"start_beat":24.0,"duration_beats":1.0,"pitch":72,"velocity":99,"instrument":null,"start_s_measured":15.9856,"start_beat_raw":23.9773},{"start_beat":23.0,"duration_beats":1.0,"pitch":67,"velocity":93,"instrument":null,"start_s_measured":15.3342,"start_beat_raw":22.9999},{"start_beat":22.0,"duration_beats":1.0,"pitch":72,"velocity":98,"instrument":null,"start_s_measured":14.6608,"start_beat_raw":21.9897},{"start_beat":21.0,"duration_beats":0.92,"pitch":74,"velocity":101,"instrument":null,"start_s_measured":13.9874,"start_beat_raw":20.9794},{"start_beat":20.0,"duration_beats":3.8728,"pitch":52,"velocity":100,"instrument":null,"start_s_measured":13.3476,"start_beat_raw":20.0195},{"start_beat":20.0,"duration_beats":4.0,"pitch":48,"velocity":103,"instrument":null,"start_s_measured":13.3476,"start_beat_raw":20.0195},{"start_beat":20.0,"duration_beats":4.0,"pitch":45,"velocity":98,"instrument":null,"start_s_measured":13.3476,"start_beat_raw":20.0195},{"start_beat":20.0,"duration_beats":1.0,"pitch":76,"velocity":97,"instrument":null,"start_s_measured":13.336,"start_beat_raw":20.0021},{"start_beat":19.0,"duration_beats":1.0,"pitch":79,"velocity":103,"instrument":null,"start_s_measured":12.6626,"start_beat_raw":18.9918},{"start_beat":18.0,"duration_beats":1.0,"pitch":76,"velocity":106,"instrument":null,"start_s_measured":11.9892,"start_beat_raw":17.9816},{"start_beat":17.0,"duration_beats":0.9119,"pitch":74,"velocity":94,"instrument":null,"start_s_measured":11.3261,"start_beat_raw":16.9868},{"start_beat":16.0,"duration_beats":3.8976,"pitch":55,"velocity":99,"instrument":null,"start_s_measured":10.676,"start_beat_raw":16.0114},{"start_beat":16.0,"duration_beats":4.0,"pitch":52,"velocity":107,"instrument":null,"start_s_measured":10.676,"start_beat_raw":16.0114},{"start_beat":16.0,"duration_beats":1.0,"pitch":72,"velocity":98,"instrument":null,"start_s_measured":10.6644,"start_beat_raw":15.994},{"start_beat":16.0,"duration_beats":4.0,"pitch":48,"velocity":103,"instrument":null,"start_s_measured":10.6644,"start_beat_raw":15.994},{"start_beat":15.0,"duration_beats":1.0,"pitch":69,"velocity":97,"instrument":null,"start_s_measured":9.991,"start_beat_raw":14.9837},{"start_beat":14.0,"duration_beats":1.0,"pitch":72,"velocity":104,"instrument":null,"start_s_measured":9.3279,"start_beat_raw":13.989},{"start_beat":13.0,"duration_beats":1.0,"pitch":74,"velocity":100,"instrument":null,"start_s_measured":8.6662,"start_beat_raw":12.9961},{"start_beat":12.0,"duration_beats":3.8895,"pitch":50,"velocity":100,"instrument":null,"start_s_measured":8.0044,"start_beat_raw":12.0033},{"start_beat":12.0,"duration_beats":3.8546,"pitch":47,"velocity":108,"instrument":null,"start_s_measured":8.0044,"start_beat_raw":12.0033},{"start_beat":12.0,"duration_beats":3.8895,"pitch":43,"velocity":102,"instrument":null,"start_s_measured":8.0044,"start_beat_raw":12.0033},{"start_beat":12.0,"duration_beats":1.0,"pitch":76,"velocity":101,"instrument":null,"start_s_measured":7.9812,"start_beat_raw":11.9684},{"start_beat":11.0,"duration_beats":1.0,"pitch":79,"velocity":103,"instrument":null,"start_s_measured":7.3297,"start_beat_raw":10.9911},{"start_beat":10.0,"duration_beats":1.0,"pitch":76,"velocity":97,"instrument":null,"start_s_measured":6.668,"start_beat_raw":9.9983},{"start_beat":9.0,"duration_beats":1.0,"pitch":74,"velocity":103,"instrument":null,"start_s_measured":5.9946,"start_beat_raw":8.988},{"start_beat":8.0,"duration_beats":3.8794,"pitch":41,"velocity":105,"instrument":null,"start_s_measured":5.3548,"start_beat_raw":8.0281},{"start_beat":8.0,"duration_beats":3.8794,"pitch":48,"velocity":101,"instrument":null,"start_s_measured":5.3432,"start_beat_raw":8.0107},{"start_beat":8.0,"duration_beats":3.8968,"pitch":45,"velocity":108,"instrument":null,"start_s_measured":5.3432,"start_beat_raw":8.0107},{"start_beat":8.0,"duration_beats":1.0,"pitch":72,"velocity":99,"instrument":null,"start_s_measured":5.3315,"start_beat_raw":7.9932},{"start_beat":7.0,"duration_beats":1.0,"pitch":67,"velocity":93,"instrument":null,"start_s_measured":4.6582,"start_beat_raw":6.983},{"start_beat":6.0,"duration_beats":0.9133,"pitch":72,"velocity":99,"instrument":null,"start_s_measured":3.9848,"start_beat_raw":5.9727},{"start_beat":5.0,"duration_beats":1.0,"pitch":74,"velocity":101,"instrument":null,"start_s_measured":3.3333,"start_beat_raw":4.9954},{"start_beat":4.0,"duration_beats":3.8887,"pitch":52,"velocity":100,"instrument":null,"start_s_measured":2.6716,"start_beat_raw":4.0026},{"start_beat":4.0,"duration_beats":4.0,"pitch":48,"velocity":103,"instrument":null,"start_s_measured":2.6716,"start_beat_raw":4.0026},{"start_beat":4.0,"duration_beats":4.0,"pitch":45,"velocity":99,"instrument":null,"start_s_measured":2.6716,"start_beat_raw":4.0026},{"start_beat":4.0,"duration_beats":1.0,"pitch":76,"velocity":97,"instrument":null,"start_s_measured":2.66,"start_beat_raw":3.9851},{"start_beat":3.0,"duration_beats":1.0,"pitch":79,"velocity":102,"instrument":null,"start_s_measured":1.9982,"start_beat_raw":2.9923},{"start_beat":2.0,"duration_beats":1.0,"pitch":76,"velocity":105,"instrument":null,"start_s_measured":1.3235,"start_beat_raw":1.9801},{"start_beat":1.0,"duration_beats":0.9104,"pitch":74,"velocity":94,"instrument":null,"start_s_measured":0.6618,"start_beat_raw":0.9873},{"start_beat":0.0,"duration_beats":3.8806,"pitch":55,"velocity":98,"instrument":null,"start_s_measured":0.0116,"start_beat_raw":0.0119},{"start_beat":0.0,"duration_beats":4.0,"pitch":52,"velocity":107,"instrument":null,"start_s_measured":0.0116,"start_beat_raw":0.0119},{"start_beat":0.0,"duration_beats":4.0,"pitch":48,"velocity":103,"instrument":null,"start_s_measured":0.0116,"start_beat_raw":0.0119},{"start_beat":0.0,"duration_beats":0.9002,"pitch":72,"velocity":99,"instrument":null,"start_s_measured":0.0116,"start_beat_raw":0.0119}]}],"provenance":{"keys":"basic-pitch 0.4.0 on htdemucs other stem, polyphonic, min 50 ms"}}</script>
+<script>/* Beat Agent synth engine: score (beats) -> Web Audio synthesis (oscillators, filters, seeded noise only).
+ * The same buildVoice() code runs on AudioContext (live) and OfflineAudioContext (renders). */
+(function () {
+  'use strict';
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var db2g = function (db) { return Math.pow(10, db / 20); };
+  var mtof = function (p) { return 440 * Math.pow(2, (p - 69) / 12); };
+  var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
+  var EPS = 0.0008;
+  var QUANTUM = 128;  // Web Audio render quantum (frames)
+  // Oscillators/automation render differently depending on where a note starts inside a 128-frame render block,
+  // so a loop whose length is not a whole number of blocks does not repeat identically (measured: a lone kick
+  // loop-2 vs loop-3 +0.7 dB, vs -34 dB once the loop is block-aligned). Snap the loop length to whole blocks:
+  // seconds-per-beat changes by < 0.02 % (< 65 frames per loop).
+  function effSpb(score, bpm, sr) {
+    var n = Math.max(QUANTUM, Math.round(score.loop_beats * 60 / bpm * sr / QUANTUM) * QUANTUM);
+    return n / sr / score.loop_beats;
+  }
+
+  function makeNoise(ctx, seed) {
+    var n = Math.floor(ctx.sampleRate * 2), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0), r = mulberry32(seed);
+    for (var i = 0; i < n; i++) d[i] = r() * 2 - 1;
+    return buf;
+  }
+  function env(g, t, peak, decay, hold) {  // percussive: instant attack, exponential decay
+    g.gain.setValueAtTime(peak, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(EPS, peak * 0.001), t + decay);
+  }
+  function noiseSrc(ctx, noise, when, idx, dur) {
+    var s = ctx.createBufferSource(); s.buffer = noise;
+    var off = mulberry32(idx * 7919 + 13)() * 0.9;
+    s.start(when, off); s.stop(when + dur);
+    return s;
+  }
+  var DRUM = {
+    kick: function (ctx, out, t, vel, p) {
+      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(p.start_hz, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, p.base_hz), t + p.pitch_decay_s);
+      env(g, t, vel * 1.0, p.amp_decay_s); o.connect(g); g.connect(out); o.start(t); o.stop(t + p.amp_decay_s + 0.05);
+    },
+    snare: function (ctx, out, t, vel, p, ctxd, idx) {
+      var n = noiseSrc(ctx, ctxd.noise, t, idx, p.decay_s + 0.05), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = p.noise_bp_hz; bp.Q.value = 0.7; env(g, t, vel * 0.9, p.decay_s);
+      n.connect(bp); bp.connect(g); g.connect(out);
+      var o = ctx.createOscillator(), g2 = ctx.createGain(); o.type = 'triangle';
+      o.frequency.setValueAtTime(p.tone_hz * 1.3, t); o.frequency.exponentialRampToValueAtTime(p.tone_hz, t + 0.04);
+      env(g2, t, vel * 0.6, p.decay_s * 0.7); o.connect(g2); g2.connect(out); o.start(t); o.stop(t + p.decay_s + 0.05);
+    },
+    hat: function (ctx, out, t, vel, p, ctxd, idx) {
+      var n = noiseSrc(ctx, ctxd.noise, t, idx, p.decay_s + 0.05), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+      hp.type = 'highpass'; hp.frequency.value = p.hp_hz; env(g, t, vel * 0.5, p.decay_s);
+      n.connect(hp); hp.connect(g); g.connect(out);
+    }
+  };
+  function adsrGain(g, t, dur, peak, a, d, s, r) {
+    var tEnd = t + Math.max(dur, a + 0.002);
+    g.gain.setValueAtTime(EPS, t); g.gain.linearRampToValueAtTime(peak, t + a);
+    g.gain.setTargetAtTime(Math.max(EPS, peak * s), t + a, Math.max(0.005, d / 3));
+    g.gain.cancelScheduledValues(tEnd); g.gain.setValueAtTime(g.gain.value > 0 ? Math.max(EPS, peak * s) : EPS, tEnd);
+    g.gain.setTargetAtTime(0.0001, tEnd, Math.max(0.004, r / 3));
+    return tEnd + r * 2 + 0.02;
+  }
+  function pitchedVoice(ctx, out, t, dur, pitch, vel, syn, ctxd) {
+    var f = mtof(pitch), o = ctx.createOscillator(), g = ctx.createGain(), peak = Math.pow(vel / 127, 1.4) * 0.5;
+    var r = syn.release_s == null ? 0.08 : syn.release_s, end;
+    if (syn.type === 'wavetable') {
+      var h = syn.harmonics, re = new Float32Array(h.length + 1), im = new Float32Array(h.length + 1);
+      for (var i = 0; i < h.length; i++) im[i + 1] = h[i];
+      o.setPeriodicWave(ctx.createPeriodicWave(re, im)); o.frequency.value = f;
+      end = adsrGain(g, t, dur, peak, syn.attack_s == null ? 0.005 : syn.attack_s, syn.decay_s || 0.4, syn.sustain == null ? 0.3 : syn.sustain, r);
+      o.connect(g);
+    } else {
+      o.type = syn.osc || 'sawtooth'; o.frequency.value = f;
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = syn.resonance || 1;
+      var base = clamp(syn.cutoff_hz || 800, 80, 12000), amt = syn.env_amount_hz || 0, dd = syn.decay_s || 0.2;
+      lp.frequency.setValueAtTime(clamp(base + amt, 80, 16000), t); lp.frequency.exponentialRampToValueAtTime(base, t + Math.max(0.02, dd));
+      end = adsrGain(g, t, dur, peak, syn.attack_s == null ? 0.005 : syn.attack_s, dd, syn.sustain == null ? 0.6 : syn.sustain, r);
+      o.connect(lp); lp.connect(g);
+    }
+    g.connect(out); o.start(t); o.stop(end); return o;
+  }
+  function buildVoice(ctx, ctxd, track, note, when, idx, dur) {
+    var out = ctxd.trackGain[track.id], vel = note.velocity / 127;
+    if (track.kind === 'drums') {
+      var ins = track.instruments[note.instrument]; if (!ins) return;
+      DRUM[ins.synth](ctx, out, when, Math.pow(vel, 1.3), ins.params, ctxd, idx);
+    } else pitchedVoice(ctx, out, when, dur, note.pitch, note.velocity, track.synth, ctxd);
+  }
+  function setupGraph(ctx, score) {
+    var master = ctx.createGain(), comp = ctx.createDynamicsCompressor(), d = { noise: makeNoise(ctx, 0x5eed), trackGain: {}, master: master };
+    master.gain.value = db2g(score.master && score.master.gain_db != null ? score.master.gain_db : -3);
+    comp.threshold.value = -10; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15;
+    var post = ctx.createGain(); post.gain.value = 0.7;  // headroom after the compressor's automatic make-up gain: never clip
+    master.connect(comp); comp.connect(post); post.connect(ctx.destination);
+    score.tracks.forEach(function (t) { var g = ctx.createGain(); g.gain.value = t.mute ? 0 : db2g(t.gain_db || 0); g.connect(master); d.trackGain[t.id] = g; });
+    return d;
+  }
+  function events(score) {
+    var ev = [];
+    score.tracks.forEach(function (t, ti) { t.notes.forEach(function (n, ni) { ev.push({ b: n.start_beat, ti: ti, n: n, ni: ni }); }); });
+    ev.sort(function (a, b) { return a.b - b.b || a.ti - b.ti; });
+    return ev;
+  }
+  function scheduleLoop(ctx, ctxd, score, ev, loopStart, spb, loopIdx) {
+    var loopDur = score.loop_beats * spb;
+    ev.forEach(function (e, k) {
+      var tb = e.b * spb; if (tb >= loopDur - 1e-6) return;
+      var track = score.tracks[e.ti], dur = Math.max(0.03, Math.min(e.n.duration_beats * spb, loopDur - tb));
+      // snap to a whole sample: a fractional start makes buffer sources (noise) interpolate differently in every
+      // loop when the loop length is not a whole number of samples, so loops would not repeat identically
+      var when = Math.round((loopStart + tb) * ctx.sampleRate) / ctx.sampleRate;
+      buildVoice(ctx, ctxd, track, e.n, when, k, dur);
+    });
+  }
+  function wav16(buf) {
+    var ch = buf.numberOfChannels, n = buf.length, sr = buf.sampleRate, out = new DataView(new ArrayBuffer(44 + n * ch * 2));
+    function s(o, str) { for (var i = 0; i < str.length; i++) out.setUint8(o + i, str.charCodeAt(i)); }
+    s(0, 'RIFF'); out.setUint32(4, 36 + n * ch * 2, true); s(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true);
+    out.setUint16(22, ch, true); out.setUint32(24, sr, true); out.setUint32(28, sr * ch * 2, true); out.setUint16(32, ch * 2, true); out.setUint16(34, 16, true);
+    s(36, 'data'); out.setUint32(40, n * ch * 2, true);
+    var data = []; for (var c = 0; c < ch; c++) data.push(buf.getChannelData(c));
+    for (var i = 0, o = 44; i < n; i++) for (c = 0; c < ch; c++, o += 2) out.setInt16(o, Math.round(clamp(data[c][i], -1, 1) * 32767), true);
+    return new Uint8Array(out.buffer);
+  }
+  function b64(u8) { var s = '', ch = 0x8000; for (var i = 0; i < u8.length; i += ch) s += String.fromCharCode.apply(null, u8.subarray(i, i + ch)); return btoa(s); }
+
+  var BA = window.BeatAgent = { score: null, bpm: null };
+  BA.init = function (score) { BA.score = score; BA.bpm = score.tempo_bpm; };
+  BA.renderOffline = function (opt) {
+    opt = opt || {}; var loops = opt.loops || 1, sr = opt.sampleRate || 44100, score = BA.score, spb = effSpb(score, opt.bpm || BA.bpm, sr);
+    var frames = Math.round(loops * score.loop_beats * spb * sr + (opt.tail || 0) * sr), ctx = new OfflineAudioContext(2, frames, sr);
+    var d = setupGraph(ctx, score); if (opt.only) { score.tracks.forEach(function (t) { d.trackGain[t.id].gain.value = (t.id === opt.only) ? db2g(t.gain_db || 0) : 0; }); }
+    var ev = events(score); for (var k = 0; k < loops; k++) scheduleLoop(ctx, d, score, ev, k * score.loop_beats * spb, spb, k);
+    return ctx.startRendering().then(function (buf) { return { wavBase64: b64(wav16(buf)), frames: frames, sampleRate: sr }; });
+  };
+  // ---- live player
+  var live = null;
+  BA.play = function () {
+    if (live) return; var Ctx = window.AudioContext || window.webkitAudioContext, ctx = new Ctx(); if (ctx.state === 'suspended') ctx.resume();
+    var score = BA.score, d = setupGraph(ctx, score), ev = events(score), st = { ctx: ctx, d: d, k: 0, start: ctx.currentTime + 0.08, scheduled: -1 };
+    // schedule one loop ahead so loops are seamless; tick keeps topping up
+    st.timer = setInterval(function () {
+      var spb = effSpb(score, BA.bpm, ctx.sampleRate), loopDur = score.loop_beats * spb;
+      if (st.scheduled < 0 || ctx.currentTime + 0.12 >= st.start + st.k * loopDur) { st.scheduled = st.k; scheduleLoop(ctx, d, score, ev, st.start + st.k * loopDur, spb, st.k); st.k++; }
+      var el = document.getElementById('loopctr'); if (el) el.textContent = 'loop ' + Math.max(1, Math.floor((ctx.currentTime - st.start) / loopDur) + 1);
+    }, 25);
+    live = st; BA._live = st; BA.syncMixer();
+  };
+  BA.stop = function () {
+    if (!live) return; var st = live; live = null; clearInterval(st.timer);
+    st.d.master.gain.cancelScheduledValues(st.ctx.currentTime); st.d.master.gain.setTargetAtTime(0, st.ctx.currentTime, 0.006);
+    setTimeout(function () { st.ctx.close(); }, 120);
+  };
+  BA.playing = function () { return !!live; };
+  BA.syncMixer = function () {
+    if (!live) return; var solo = BA.score.tracks.filter(function (t) { return t.solo; }).length > 0;
+    BA.score.tracks.forEach(function (t) { var on = solo ? !!t.solo : !t.mute; live.d.trackGain[t.id].gain.setTargetAtTime(on ? db2g(t.gain_db || 0) : 0, live.ctx.currentTime, 0.01); });
+  };
+  BA.version = '1.0';
+})();
+</script>
+<script>
+(function(){
+  var score = JSON.parse(document.getElementById('score').textContent); BeatAgent.init(score);
+  var $ = function(i){return document.getElementById(i)}, bpm=$('bpm'); bpm.value = score.tempo_bpm;
+  bpm.onchange = function(){ var v=Math.min(240,Math.max(40,parseFloat(bpm.value)||score.tempo_bpm)); bpm.value=v; BeatAgent.bpm=v; };
+  $('play').onclick = function(){ if(BeatAgent.playing()){BeatAgent.stop(); $('play').textContent='▶ Play (click to start audio)';} else {BeatAgent.play(); $('play').textContent='■ Stop';} };
+  var mx=$('mixer');
+  score.tracks.forEach(function(t){
+    var d=document.createElement('div'); d.className='trk';
+    d.innerHTML='<b></b><label><input type="checkbox" data-k="mute"> mute</label><label><input type="checkbox" data-k="solo"> solo</label><input type="range" min="-40" max="6" step="0.5" data-k="gain"><span class="muted"></span>';
+    d.querySelector('b').textContent=t.id; var g=d.querySelector('[data-k=gain]'), lab=d.querySelector('span');
+    g.value=t.gain_db||0; lab.textContent=(+g.value).toFixed(1)+' dB'; d.querySelector('[data-k=mute]').checked=!!t.mute; d.querySelector('[data-k=solo]').checked=!!t.solo;
+    d.addEventListener('input',function(e){ var k=e.target.dataset.k; if(k==='gain'){t.gain_db=+e.target.value; lab.textContent=t.gain_db.toFixed(1)+' dB';} else t[k]=e.target.checked; BeatAgent.syncMixer(); });
+    mx.appendChild(d);
+  });
+})();
+</script></body></html>

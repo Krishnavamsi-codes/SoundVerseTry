@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat Agent demo</title>
+<style>
+:root{--bg:#ffffff;--fg:#1d2330;--muted:#5b6475;--line:#d9dde6;--card:#f5f6fa;--acc:#2f6fed}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#e8ebf2;--muted:#9aa3b5;--line:#2a3040;--card:#1b2030;--acc:#6ea0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:32px 0 8px}
+p{margin:8px 0}.muted{color:var(--muted)}
+a{color:var(--acc)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 2px;font-size:17px}.card p{margin:4px 0;font-size:14px}
+audio{width:100%;margin-top:8px}
+.btn{display:inline-block;margin-top:8px;padding:8px 16px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{color:var(--muted);font-weight:600}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Beat Agent: audio to playable Web Audio</h1>
+<p class="muted">Part 3 of the Soundverse AI assignment. Each clip was transcribed by code (onset detection, Demucs, Basic Pitch), written to a score JSON, and re-synthesised in one self-contained HTML page. No audio from the original is embedded, and the pages make no network requests.</p>
+
+<div class="note">
+<strong>Read this first.</strong> All four clips are <strong>synthetic</strong> (rendered from generated MIDI), because the assignment's test pack was not available. Scores on synthetic audio are optimistic; real music will be harder. P4 has no reference, and its recreation is not expected to match the original.
+</div>
+
+<h2>Listen: original next to the recreation</h2>
+<p class="muted">Press play on the original, then open the recreated page and press its Play button. The page loops at the clip's tempo and has per-track controls.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>P1: 2-bar drum loop</h3>
+    <p class="muted">Drums only. Note F (per class, 50 ms): 0.857.</p>
+    <audio controls preload="none" src="audio/P1_original.wav"></audio>
+    <a class="btn" href="pages/P1.html" target="_blank" rel="noopener">Open recreated page</a>
+  </div>
+  <div class="card">
+    <h3>P2: 4-bar drums and bass</h3>
+    <p class="muted">Drums 0.855, bass 1.000.</p>
+    <audio controls preload="none" src="audio/P2_original.wav"></audio>
+    <a class="btn" href="pages/P2.html" target="_blank" rel="noopener">Open recreated page</a>
+  </div>
+  <div class="card">
+    <h3>P3: 8-bar piano melody and chords</h3>
+    <p class="muted">Keys 1.000 on this clean clip; denser held-out piano parts scored about 0.75.</p>
+    <audio controls preload="none" src="audio/P3_original.wav"></audio>
+    <a class="btn" href="pages/P3.html" target="_blank" rel="noopener">Open recreated page</a>
+  </div>
+  <div class="card">
+    <h3>P4: 8-bar dense mix</h3>
+    <p class="muted">No reference. Three melodic parts are merged into one keys track, so it cannot sound like the original.</p>
+    <audio controls preload="none" src="audio/P4_original.wav"></audio>
+    <a class="btn" href="pages/P4.html" target="_blank" rel="noopener">Open recreated page</a>
+  </div>
+</div>
+
+<h2>What these numbers are</h2>
+<table>
+<tr><th>Clip</th><th>Track</th><th>Note F (onset, ±50 ms, mir_eval)</th></tr>
+<tr><td>P1</td><td>drums (per class)</td><td>0.857</td></tr>
+<tr><td>P2</td><td>drums (per class) / bass</td><td>0.855 / 1.000</td></tr>
+<tr><td>P3</td><td>keys</td><td>1.000</td></tr>
+<tr><td>P4</td><td>none (no reference)</td><td>n/a</td></tr>
+</table>
+<p class="muted">The pitched-part thresholds were tuned on renders from the same generator, so 1.000 does not generalise. Held-out dense melodic clips scored about 0.75, and drums miss ghost notes.</p>
+
+<h2>The rest of the project</h2>
+<p>Beat grids, two-track sync, chat editing on the beat grid, the evals and an honest status table are in the repository, with the setup and the one-command run. The full app needs Python audio and ML dependencies, so it runs locally or in Docker, not on this static page.</p>
+<p><a href="https://github.com/Krishnavamsi-codes/SoundVerseTry" target="_blank" rel="noopener">github.com/Krishnavamsi-codes/SoundVerseTry</a></p>
+</main>
+</body>
+</html>
