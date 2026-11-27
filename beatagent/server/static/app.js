@@ -6,6 +6,9 @@ const audio = $('#audio'), wave = new Waveform($('#wave'), $('#wavewrap'), t => 
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')
   .replace(/^- (.*)$/gm, '• $1').replace(/\n/g, '<br>');
+const ICON = { play: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' };
+const spinHTML = '<span class="spin"></span>';
 const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(3).padStart(6, '0')}`;
 const api = async (path, opt) => { const r = await fetch('/api' + path, opt); if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch { } throw new Error(m); } return r.json(); };
 function toast(msg, kind) { const d = document.createElement('div'); d.className = 'toast' + (kind ? ' ' + kind : ''); d.textContent = msg; d.onclick = () => d.remove(); $('#toasts').append(d); setTimeout(() => d.remove(), kind === 'ok' ? 3000 : 6000); }
@@ -21,13 +24,14 @@ function bubble(kind, text, tag) {
 }
 async function refreshState(extra) { S = extra || await api(`/sessions/${sid}`); renderLibrary(); await loadPeaks(); renderHistory(); renderSelects(); }
 function renderLibrary() {
-  $('#provider').textContent = S.provider === 'rule-based-standin' ? 'LLM: offline stand-in (no API key)' : 'LLM: ' + S.provider;
+  const standin = /standin|rule|fallback|offline/i.test(S.provider || '');
+  $('#provider').textContent = standin ? 'Offline assistant (no API key)' : 'Model: ' + S.provider; $('#provider').classList.toggle('live', !standin);
   const el = $('#library'); el.innerHTML = '';
   (S.library || []).forEach(t => { const c = document.createElement('div'); c.className = 'chip' + (t.active ? ' active' : '');
     c.innerHTML = `<b>${esc(t.id)}</b><small>${t.tempo_bpm} BPM · ${t.bars} bars${t.edited ? ' · edited' : ''}${t.origin === 'SYNTHETIC' ? ' · synthetic' : ''}</small>`;
     c.onclick = async () => { await refreshState(await api(`/sessions/${sid}/active/${t.id}`, { method: 'POST' })); }; el.append(c); });
   $('#undo').disabled = !S.can_undo; $('#redo').disabled = !S.can_redo;
-  const g = S.grid; $('#gridinfo').textContent = g ? `${S.active}: ${g.tempo_type} ${g.tempo_bpm} BPM · ${g.time_signature} · ${g.n_beats} beats · ${g.n_bars} bars · ${g.duration_s}s · confidence ${g.confidence}${g.warnings ? ' · ⚠ ' + g.warnings.join(' ') : ''}` : 'Load a track to begin.';
+  const g = S.grid; $('#gridinfo').textContent = g ? `${S.active}: ${g.tempo_type} ${g.tempo_bpm} BPM · ${g.time_signature} · ${g.n_beats} beats · ${g.n_bars} bars · ${g.duration_s}s · confidence ${g.confidence}${g.warnings ? ' · ⚠ ' + g.warnings.join(' ') : ''}` : '';
 }
 function renderHistory() {
   const ol = $('#history'); ol.innerHTML = '';
@@ -41,9 +45,10 @@ function renderSelects() {
 }
 let clickMode = false;
 async function loadPeaks(highlight) {
-  $('#emptystate').hidden = !!S.active; $('#wavewrap').hidden = !S.active;
+  $('#emptystate').hidden = !!S.active; $('#wavewrap').hidden = !S.active; $('#transport').hidden = !S.active; $('#legend').hidden = !S.active;
   if (!S.active) { wave.set(null); return; }
-  peaks = await api(`/sessions/${sid}/tracks/${S.active}/peaks?px=${Math.min(4000, Math.floor($('#wavewrap').clientWidth * 2) || 2000)}`);
+  $('#wave-skel').hidden = false;
+  try { peaks = await api(`/sessions/${sid}/tracks/${S.active}/peaks?px=${Math.min(4000, Math.floor($('#wavewrap').clientWidth * 2) || 2000)}`); } finally { $('#wave-skel').hidden = true; }
   wave.highlight = highlight || null; wave.set(peaks);
   const t = audio.currentTime || 0;
   audio.src = `/api/sessions/${sid}/tracks/${S.active}/${$('#withclicks').checked ? 'click' : 'audio'}?v=${peaks.version}`;
@@ -51,7 +56,8 @@ async function loadPeaks(highlight) {
   $('#download').href = `/api/sessions/${sid}/tracks/${S.active}/download`;
 }
 audio.addEventListener('timeupdate', () => { wave.setPlayhead(audio.currentTime); $('#time').textContent = fmt(audio.currentTime); });
-audio.addEventListener('play', () => $('#play').textContent = '❚❚ Pause'); audio.addEventListener('pause', () => $('#play').textContent = '▶ Play');
+audio.addEventListener('play', () => { $('#play').innerHTML = ICON.pause; $('#play').setAttribute('aria-label', 'Pause'); });
+audio.addEventListener('pause', () => { $('#play').innerHTML = ICON.play; $('#play').setAttribute('aria-label', 'Play'); });
 $('#play').onclick = () => audio.paused ? audio.play() : audio.pause();
 $('#withclicks').onchange = () => { const t = audio.currentTime, was = !audio.paused; audio.src = `/api/sessions/${sid}/tracks/${S.active}/${$('#withclicks').checked ? 'click' : 'audio'}?v=${peaks.version}`;
   audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; if (was) audio.play(); }, { once: true }); };
@@ -60,7 +66,6 @@ $('#zoomin').onclick = () => wave.zoom(1.6); $('#zoomout').onclick = () => wave.
 async function sendInner(text) {
   if (!text.trim()) return;
   if (!S.active) { toast('Load a track first (test-pack clip or upload).'); return; }
-  bubble('user', text); $('#chatinput').value = '';
   let out;
   try { out = await api(`/sessions/${sid}/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); }
   catch (e) { bubble('error', e.message, 'error'); toast(e.message); return; }
@@ -72,12 +77,15 @@ async function sendInner(text) {
   if (out.recreate) await showRecreate(out);
 }
 let sending = false;
+const HINTS = ['Reading your request…', 'Working out which beats and bars you mean…', 'Checking the edit is safe to apply…', 'Rendering the result…', 'Almost there…'];
 function thinking() {
   const d = document.createElement('div'); d.className = 'msg thinking';
-  d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><span class="why">Reading your request…</span>';
+  d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><span class="why">' + HINTS[0] + '</span><small class="secs"></small>';
   $('#chat').append(d); $('#chat').scrollTop = 1e9;
-  const t = setTimeout(() => { const w = d.querySelector('.why'); if (w) w.textContent = 'Still working… the free language model can take a few seconds.'; }, 4000);
-  d.stop = () => { clearTimeout(t); d.remove(); }; return d;
+  const t0 = Date.now();
+  const t = setInterval(() => { const sec = Math.floor((Date.now() - t0) / 1000); d.querySelector('.secs').textContent = sec >= 2 ? sec + ' s' : '';
+    d.querySelector('.why').textContent = HINTS[Math.min(HINTS.length - 1, Math.floor(sec / 3))]; }, 500);
+  d.stop = () => { clearInterval(t); d.remove(); }; return d;
 }
 function setBusy(b) {
   document.body.classList.toggle('busy', b);
@@ -87,6 +95,7 @@ function setBusy(b) {
 }
 async function send(text) {
   if (sending || !text.trim()) return;
+  if (S && S.active) { bubble('user', text); $('#chatinput').value = ''; }
   sending = true; setBusy(true); const th = thinking();
   try { await sendInner(text); } finally { th.stop(); sending = false; setBusy(false); }
 }
@@ -98,20 +107,39 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab
 function showTab(t) { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x.dataset.tab === t));
   document.querySelectorAll('.tab').forEach(x => x.hidden = x.id !== 'tab-' + t); if (t === 'edit') wave.draw(); }
 
-// progress via SSE
-function track(job) { return new Promise((res, rej) => { $('#progress').hidden = false; $('#bar').style.width = '4%'; $('#stage').textContent = 'Analysing the audio: tempo, beats, bars (a long clip takes about 45 s)…'; const es = new EventSource(`/api/jobs/${job}/events`);
-  es.onmessage = m => { const j = JSON.parse(m.data); $('#bar').style.width = Math.max(4, j.progress * 100) + '%'; $('#stage').textContent = `${j.stage || 'Working'} · ${Math.round(j.progress * 100)}%`;
-    if (j.done) { es.close(); setTimeout(() => $('#progress').hidden = true, 600); j.error ? rej(new Error(j.error)) : res(); } };
-  es.onerror = () => { es.close(); $('#progress').hidden = true; rej(new Error('Lost the progress stream.')); }; }); }
-async function addTrack(promise) {
-  const lock = b => { $('#testpack').disabled = b; $('#upload').disabled = b; document.body.classList.toggle('loading', b); };
-  lock(true);
-  try { const r = await promise; await track(r.job_id); await refreshState(); bubble('chat', `Loaded **${r.track_id || ''}**.`); toast(`Loaded ${r.track_id || 'track'}`, 'ok'); showTab('edit'); }
-  catch (e) { toast('Could not load: ' + e.message); bubble('error', 'Could not load the track: ' + e.message, 'error'); }
-  finally { lock(false); }
+// progress overlay (SSE job events)
+let loaderTimer = null;
+function showLoader(title, stage) {
+  $('#loader-title').textContent = title; $('#stage').textContent = stage; $('#bar').style.width = '4%'; $('#pct').textContent = '0%'; $('#progress').hidden = false;
+  const t0 = Date.now(); clearInterval(loaderTimer); $('#elapsed').textContent = '0 s';
+  loaderTimer = setInterval(() => { $('#elapsed').textContent = Math.floor((Date.now() - t0) / 1000) + ' s elapsed'; }, 500);
 }
-$('#upload').onchange = e => { const f = e.target.files[0]; if (!f) return; const fd = new FormData(); fd.append('file', f); addTrack(api(`/sessions/${sid}/tracks`, { method: 'POST', body: fd })); };
-$('#testpack').onchange = e => { const id = e.target.value; e.target.value = ''; if (id) addTrack(api(`/sessions/${sid}/tracks/testpack/${id}`, { method: 'POST' }).then(r => ({ ...r, track_id: id }))); };
+function hideLoader() { clearInterval(loaderTimer); $('#progress').hidden = true; }
+function track(job) { return new Promise((res, rej) => { $('#stage').textContent = 'Analysing tempo, beats and bars (a long clip takes about 45 s)…'; const es = new EventSource(`/api/jobs/${job}/events`);
+  es.onmessage = m => { const j = JSON.parse(m.data); const pc = Math.round(j.progress * 100); $('#bar').style.width = Math.max(4, pc) + '%'; $('#pct').textContent = pc + '%'; if (j.stage) $('#stage').textContent = j.stage;
+    if (j.done) { es.close(); j.error ? rej(new Error(j.error)) : res(); } };
+  es.onerror = () => { es.close(); rej(new Error('Lost the progress stream.')); }; }); }
+async function addTrack(promise, label) {
+  const lock = b => { $('#testpack').disabled = b; $('#upload').disabled = b; document.body.classList.toggle('loading', b); };
+  lock(true); showLoader('Loading ' + (label || 'audio'), 'Uploading…');
+  try { const r = await promise; await track(r.job_id); await refreshState(); bubble('chat', `Loaded **${r.track_id || label || ''}**. ${S.grid ? `I found ${S.grid.tempo_type} tempo around ${S.grid.tempo_bpm} BPM in ${S.grid.time_signature}.` : ''} What should we change?`); toast(`Loaded ${r.track_id || label || 'track'}`, 'ok'); showTab('edit'); }
+  catch (e) { toast('Could not load: ' + e.message); bubble('error', 'Could not load the track: ' + e.message, 'error'); }
+  finally { hideLoader(); lock(false); }
+}
+function uploadFile(f) { if (!f) return; if (!/\.(wav|flac|mp3)$/i.test(f.name)) { toast('Please choose a WAV, FLAC or MP3 file.'); return; }
+  const fd = new FormData(); fd.append('file', f); addTrack(api(`/sessions/${sid}/tracks`, { method: 'POST', body: fd }), f.name); }
+$('#upload').onchange = e => { uploadFile(e.target.files[0]); e.target.value = ''; };
+$('#testpack').onchange = e => { const id = e.target.value; e.target.value = ''; if (id) loadClip(id); };
+function loadClip(id) { addTrack(api(`/sessions/${sid}/tracks/testpack/${id}`, { method: 'POST' }).then(r => ({ ...r, track_id: id })), id); }
+
+// drag & drop anywhere
+let dragDepth = 0;
+addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')) { dragDepth++; $('#drop').hidden = false; } });
+addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; $('#drop').hidden = true; } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; $('#drop').hidden = true; uploadFile(e.dataTransfer.files[0]); });
+// Space = play / pause (not while typing)
+addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName) && S && S.active) { e.preventDefault(); $('#play').click(); } });
 
 function showSync(out) {
   const s = out.sync; if (!s) return; const f = out.files || {};
@@ -125,10 +153,10 @@ function showSync(out) {
   showTab('sync');
 }
 $('#sync-go').onclick = async () => {
-  const btn = $('#sync-go'); if (btn.disabled) return; btn.disabled = true; const label = btn.textContent; btn.textContent = 'Rendering… (about 10 s)'; $('#sync-out').innerHTML = '<p class="muted">Rendering the 60 s overlap, please wait…</p>';
+  const btn = $('#sync-go'); if (btn.disabled) return; btn.disabled = true; btn.classList.add('working'); const label = btn.textContent; btn.innerHTML = spinHTML + 'Rendering…'; $('#sync-out').innerHTML = '<div class="work-card"><span class="spin"></span><div><b>Rendering the sync</b><br>Time-stretching B onto A\'s beats — about 10 s.</div></div>';
   try { const out = await api(`/sessions/${sid}/sync`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ a: $('#sync-a').value, b: $('#sync-b').value, a_start_bar: +$('#sync-abar').value, b_start_bar: +$('#sync-bbar').value }) });
-    if (out.kind === 'error') { toast(out.reply); bubble('error', out.reply, 'not applied'); return; } bubble('sync', out.reply, 'sync'); showSync(out); } catch (e) { toast(e.message); } finally { btn.disabled = false; btn.textContent = label; } };
+    if (out.kind === 'error') { toast(out.reply); bubble('error', out.reply, 'not applied'); return; } bubble('sync', out.reply, 'sync'); showSync(out); } catch (e) { toast(e.message); } finally { btn.disabled = false; btn.classList.remove('working'); btn.textContent = label; } };
 
 async function showRecreate(out) {
   if (out.kind === 'error') return;
@@ -139,13 +167,14 @@ async function showRecreate(out) {
 }
 $('#rec-go').onclick = async () => {
   const b = $('#rec-go'); if (b.disabled) return; const label = b.textContent;
-  b.disabled = true; b.textContent = 'Recreating… (transcribing and building the page, up to a minute)';
-  try { await send(`Recreate ${$('#rec-track').value} as a web page`); } finally { b.disabled = false; b.textContent = label; }
+  b.disabled = true; b.classList.add('working'); b.innerHTML = spinHTML + 'Recreating… up to a minute';
+  try { await send(`Recreate ${$('#rec-track').value} as a web page`); } finally { b.disabled = false; b.classList.remove('working'); b.textContent = label; }
 };
 
 (async () => {
   await ensureSession();
-  const tp = await api('/testpack'); tp.clips.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = `${c.id} (${c.origin.toLowerCase()})`; $('#testpack').append(o); });
+  const tp = await api('/testpack'); tp.clips.slice(0, 4).forEach(c => { const q = document.createElement('button'); q.textContent = `${c.id} · ${c.origin.toLowerCase()}`; q.onclick = () => loadClip(c.id); $('#quick').append(q); });
+  tp.clips.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = `${c.id} (${c.origin.toLowerCase()})`; $('#testpack').append(o); });
   await refreshState(S);
-  bubble('chat', 'Load a clip (top right), then talk to me: **“Cut beat 16–32 and repeat it twice.”** Numbers in my replies come from code, not from the language model.');
+  bubble('chat', S.active ? 'Welcome back — your session is restored. What should we change?' : 'Hi! Load a clip to begin, then tell me what to change, e.g. **“Cut beats 16–32 and repeat them twice.”** Every number in my replies is computed by code.');
 })();

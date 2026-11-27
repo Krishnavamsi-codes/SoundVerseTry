@@ -3,69 +3,99 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beat Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f6df5'/%3E%3Cpath d='M8 20V12m4 10V8m4 14V14m4 8V10m4 10v-6' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <h1>Beat Agent</h1>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15V9m4 10V5m4 14V8m4 9v-5m4 3v-1"/></svg></div>
+    <h1>Beat Agent</h1>
+  </div>
   <span id="provider" class="pill" title="Which engine turns your sentences into tool calls"></span>
   <div class="spacer"></div>
-  <select id="testpack" title="Load a test-pack clip"><option value="">+ test-pack clip…</option></select>
-  <label class="btn" title="Upload WAV / FLAC / MP3">Upload<input id="upload" type="file" accept=".wav,.flac,.mp3" hidden></label>
+  <select id="testpack" title="Load a test-pack clip" aria-label="Load a test-pack clip"><option value="">Sample clips…</option></select>
+  <label class="btn primary" title="Upload WAV / FLAC / MP3 (or drop a file anywhere)">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg>Upload
+    <input id="upload" type="file" accept=".wav,.flac,.mp3" hidden></label>
 </header>
-<div id="progress" hidden><div id="bar"></div><span id="stage"></span></div>
+
+<div id="progress" hidden role="status" aria-live="polite">
+  <div class="loader-card">
+    <div class="loader-top"><div class="spin"></div><div><b id="loader-title">Analysing audio</b><div id="stage">Starting…</div></div></div>
+    <div class="meter"><div id="bar"></div></div>
+    <div class="loader-foot"><span id="pct">0%</span><span id="elapsed">0 s</span></div>
+  </div>
+</div>
+<div id="drop" hidden>Drop audio to analyse it</div>
+
 <main>
   <section id="left">
     <div id="library" class="chips"></div>
-    <nav class="tabs">
-      <button data-tab="edit" class="active">Edit</button>
-      <button data-tab="sync">Sync</button>
-      <button data-tab="recreate">Recreate</button>
+    <nav class="tabs" role="tablist">
+      <button data-tab="edit" class="active" role="tab">Edit</button>
+      <button data-tab="sync" role="tab">Sync</button>
+      <button data-tab="recreate" role="tab">Recreate</button>
     </nav>
+
     <div id="tab-edit" class="tab">
-      <div id="emptystate" class="empty">Pick a test-pack clip (top right) or upload a WAV / FLAC / MP3 to begin.<br><small>Then type an edit in the chat, for example “Cut beat 16–32 and repeat it twice.”</small></div>
-      <div class="toolbar">
-        <button id="play">▶ Play</button>
-        <label><input type="checkbox" id="withclicks"> play with clicks</label>
-        <span id="time">0:00.000</span>
-        <div class="spacer"></div>
-        <button id="zoomout" title="Zoom out">−</button><button id="zoomin" title="Zoom in">+</button>
-        <a id="download" class="btn" href="#">Download</a>
+      <div id="emptystate" class="empty">
+        <div class="big">Start with a track</div>
+        <p>Pick a sample clip, upload your own, or drop a file anywhere on the page. Beat Agent finds the beats and bars, then you edit by chatting.</p>
+        <div class="quick" id="quick"></div>
+        <small>Then try “Cut beats 16–32 and repeat them twice.”</small>
       </div>
-      <div id="wavewrap"><canvas id="wave"></canvas></div>
-      <div id="legend"><span class="sw d"></span>downbeat (bar number) <span class="sw b"></span>beat <span class="sw t"></span>tempo change <span class="sw h"></span>edited range</div>
-      <div id="gridinfo" class="muted"></div>
+      <div class="card transport" id="transport">
+        <button id="play" title="Play / pause (Space)" aria-label="Play"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <span id="time">0:00.000</span>
+        <label class="check"><input type="checkbox" id="withclicks"> Click track</label>
+        <div class="spacer"></div>
+        <button id="zoomout" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomin" title="Zoom in" aria-label="Zoom in">+</button>
+        <a id="download" class="btn" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download</a>
+      </div>
+      <div id="wavewrap"><canvas id="wave"></canvas><div id="wave-skel" class="skeleton" hidden></div></div>
+      <div id="legend"><span><i class="sw d"></i>Downbeat (bar number)</span><span><i class="sw b"></i>Beat</span><span><i class="sw t"></i>Tempo change</span><span><i class="sw h"></i>Edited range</span></div>
+      <div id="gridinfo"></div>
       <div class="hist-head"><b>History</b>
-        <button id="undo">↶ Undo</button><button id="redo">↷ Redo</button></div>
+        <button id="undo" class="ghost">↶ Undo</button><button id="redo" class="ghost">↷ Redo</button></div>
       <ol id="history"></ol>
       <audio id="audio" preload="auto"></audio>
     </div>
+
     <div id="tab-sync" class="tab" hidden>
-      <div class="row">
-        <label>Master (A) <select id="sync-a"></select></label>
-        <label>Follower (B) <select id="sync-b"></select></label>
-        <label>A start bar <input id="sync-abar" type="number" value="33" min="1"></label>
-        <label>B start bar <input id="sync-bbar" type="number" value="1" min="1"></label>
-        <button id="sync-go">Render sync</button>
+      <div class="card">
+        <div class="row">
+          <label>Master (A) <select id="sync-a"></select></label>
+          <label>Follower (B) <select id="sync-b"></select></label>
+          <label>A start bar <input id="sync-abar" type="number" value="33" min="1"></label>
+          <label>B start bar <input id="sync-bbar" type="number" value="1" min="1"></label>
+          <button id="sync-go" class="primary">Render sync</button>
+        </div>
+        <div id="sync-out"></div>
       </div>
-      <div id="sync-out"></div>
     </div>
+
     <div id="tab-recreate" class="tab" hidden>
-      <div class="row"><label>Clip <select id="rec-track"></select></label><button id="rec-go">Recreate as Web Audio page</button>
-        <a id="rec-dl" class="btn" href="#" hidden>Download page</a><a id="rec-score" class="btn" href="#" target="_blank" hidden>score.json</a></div>
-      <div class="two">
+      <div class="card">
+        <div class="row"><label>Clip <select id="rec-track"></select></label>
+          <button id="rec-go" class="primary">Recreate as Web Audio page</button>
+          <a id="rec-dl" class="btn" href="#" hidden>Download page</a><a id="rec-score" class="btn" href="#" target="_blank" hidden>score.json</a></div>
+      </div>
+      <div class="two card">
         <div><h3>Original</h3><audio id="rec-orig" controls></audio></div>
         <div><h3>Generated page (sandboxed)</h3><iframe id="rec-frame" sandbox="allow-scripts" title="generated page"></iframe></div>
       </div>
     </div>
   </section>
-  <aside id="right">
-    <div id="chat"></div>
-    <form id="chatform"><input id="chatinput" autocomplete="off" placeholder="e.g. Cut beat 16–32 and repeat it twice."><button>Send</button></form>
-    <div class="muted small">Try: <a href="#" class="ex">Remove bar 5</a> · <a href="#" class="ex">Fade out the last 8 beats</a> · <a href="#" class="ex">Undo</a> · <a href="#" class="ex">Chop out the boring part</a></div>
+
+  <aside id="right" class="card">
+    <div class="chat-head"><div><b>Assistant</b><br><small>Edits come from code, not guesses</small></div></div>
+    <div id="chat" aria-live="polite"></div>
+    <div class="suggest"><a href="#" class="ex">Remove bar 5</a><a href="#" class="ex">Fade out the last 8 beats</a><a href="#" class="ex">Undo</a><a href="#" class="ex">Chop out the boring part</a></div>
+    <form id="chatform"><input id="chatinput" autocomplete="off" placeholder="Describe an edit, e.g. “Cut beats 16–32 and repeat”"><button class="primary">Send</button></form>
   </aside>
 </main>
-<div id="toasts"></div>
+<div id="toasts" role="status"></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>

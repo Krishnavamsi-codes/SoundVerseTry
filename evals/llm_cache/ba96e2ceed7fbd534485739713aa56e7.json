@@ -1,0 +1,1 @@
+{"tool": "adjust_param", "args": {"param": "cutoff_hz", "absolute": 40, "track": "bass"}, "tool_use_id": "call_10113292621852648303", "usage": {"input_tokens": 6091, "output_tokens": 29}, "provider": "gemini:gemini-flash-lite-latest"}

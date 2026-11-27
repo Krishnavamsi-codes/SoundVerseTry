@@ -1,0 +1,1 @@
+{"tool": "set_mute", "args": {"mute": false, "track": "drums"}, "tool_use_id": "call_11128590645119299868", "usage": {"input_tokens": 6022, "output_tokens": 20}, "provider": "gemini:gemini-flash-lite-latest"}
