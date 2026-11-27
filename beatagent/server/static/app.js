@@ -55,7 +55,9 @@ async function loadPeaks(highlight) {
   audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.min(t, audio.duration || 0); }, { once: true });
   $('#download').href = `/api/sessions/${sid}/tracks/${S.active}/download`;
 }
-audio.addEventListener('timeupdate', () => { wave.setPlayhead(audio.currentTime); $('#time').textContent = fmt(audio.currentTime); });
+wave.onTick = (t, p) => { $('#time').textContent = fmt(t); $('#pos').textContent = p.bar ? `Bar ${p.bar} · Beat ${p.pos}` : '—'; };
+wave.attachAudio(audio);
+$('#follow').onchange = e => { wave.follow = e.target.checked; wave.pause = false; };
 audio.addEventListener('play', () => { $('#play').innerHTML = ICON.pause; $('#play').setAttribute('aria-label', 'Pause'); });
 audio.addEventListener('pause', () => { $('#play').innerHTML = ICON.play; $('#play').setAttribute('aria-label', 'Play'); });
 $('#play').onclick = () => audio.paused ? audio.play() : audio.pause();

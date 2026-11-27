@@ -74,7 +74,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:16p
 #time{font:600 13px ui-monospace,Consolas,monospace;color:var(--fg);min-width:70px}
 .check{display:inline-flex;align-items:center;gap:6px;color:var(--mut);cursor:pointer;font-size:13px}
 .check input{padding:0;width:15px;height:15px;accent-color:var(--acc)}
-#wavewrap{overflow-x:auto;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);position:relative}
+#wavewrap{overflow-x:auto;cursor:text;touch-action:pan-x;user-select:none;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);position:relative}
 canvas{display:block}
 #legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
@@ -177,3 +177,10 @@ audio{width:100%}
 /* phones */
 .pill{white-space:nowrap}.brand h1{white-space:nowrap}
 @media(max-width:640px){header{padding:10px 12px;gap:8px}.pill{display:none}#testpack{max-width:120px;padding:7px 8px}main{padding:12px}.transport{gap:8px}.chat-head{padding:10px 12px}}
+
+/* playhead + hover cursor (DOM overlays, moved every frame) */
+.playhead{position:absolute;left:0;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--acc);pointer-events:none;z-index:3;will-change:transform;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 25%,transparent)}
+.playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--acc);border-bottom:0}
+.hoverline{position:absolute;left:0;top:0;bottom:0;width:0;border-left:1px dashed var(--mut);pointer-events:none;display:none;z-index:2;will-change:transform;opacity:.7}
+.hovertip{position:absolute;left:0;top:22px;background:var(--fg);color:var(--bg);font:600 11px ui-monospace,Consolas,monospace;padding:3px 8px;border-radius:6px;pointer-events:none;display:none;z-index:4;white-space:nowrap;will-change:transform}
+#pos{font:600 12px ui-monospace,Consolas,monospace;color:var(--acc);background:var(--acc-soft);padding:3px 9px;border-radius:99px;min-width:104px;text-align:center}

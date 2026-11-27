@@ -47,14 +47,15 @@
       </div>
       <div class="card transport" id="transport">
         <button id="play" title="Play / pause (Space)" aria-label="Play"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-        <span id="time">0:00.000</span>
+        <span id="time">0:00.000</span><span id="pos" title="Bar and beat under the playhead">—</span>
         <label class="check"><input type="checkbox" id="withclicks"> Click track</label>
+        <label class="check" title="Keep the playhead in view while playing (when zoomed)"><input type="checkbox" id="follow" checked> Follow</label>
         <div class="spacer"></div>
         <button id="zoomout" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomin" title="Zoom in" aria-label="Zoom in">+</button>
         <a id="download" class="btn" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Download</a>
       </div>
       <div id="wavewrap"><canvas id="wave"></canvas><div id="wave-skel" class="skeleton" hidden></div></div>
-      <div id="legend"><span><i class="sw d"></i>Downbeat (bar number)</span><span><i class="sw b"></i>Beat</span><span><i class="sw t"></i>Tempo change</span><span><i class="sw h"></i>Edited range</span></div>
+      <div id="legend" title="Click or drag on the waveform to scrub · Ctrl + scroll to zoom"><span><i class="sw d"></i>Downbeat (bar number)</span><span><i class="sw b"></i>Beat</span><span><i class="sw t"></i>Tempo change</span><span><i class="sw h"></i>Edited range</span></div>
       <div id="gridinfo"></div>
       <div class="hist-head"><b>History</b>
         <button id="undo" class="ghost">↶ Undo</button><button id="redo" class="ghost">↷ Redo</button></div>
