@@ -20,7 +20,7 @@ Conventions (the code applies them; state them in the 'interpretation'):
 
 Examples (paraphrased):
 - 'duplicate bars 3 to 4 so it plays three times'  -> repeat(absolute bar 3-4, total_plays=3)
-- 'fade the last 4 bars out'                       -> fade(from_end bar 4, direction=out)
+- 'fade the last 4 bars out'                       -> fade(from_end bar 4, direction=out); leave curve unset unless asked
 - 'drop bar 9'                                     -> remove(absolute bar 9)
 - 'loop the intro 2 bars, 4 plays'                  -> repeat(from_start bar 2, total_plays=4)
 - 'repeat the final beat before the tempo shift'   -> repeat(at_event before beat 1, tempo_change 0, total_plays=2)

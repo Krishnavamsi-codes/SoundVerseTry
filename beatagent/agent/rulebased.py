@@ -182,7 +182,7 @@ class RuleBasedProvider:
         if m:
             if not rng:
                 return LLMResponse("ask_clarification", {"question": "Over how many beats or bars should the fade be?"}, provider=P)
-            return ({"op": "fade", "range": rng, "direction": m.group(1), "curve": "equal_power"},
+            return ({"op": "fade", "range": rng, "direction": m.group(1), "curve": "logarithmic"},
                     f"fade {m.group(1)} over the stated range.", [])
         # gain
         m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*db", c)

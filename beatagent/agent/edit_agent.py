@@ -187,6 +187,9 @@ class BeatAgent:
         plan, fixes = correct_plan(text, plan)  # code re-reads 'first N bars' / 'last N beats' / 'N bars before bar X'
         if fixes:
             tool_calls.append({"tool": "code_correction", "fixes": fixes})
+        if not re.search(r"equal.?power|linear|exponential|curve", text, re.I):  # models copy the first enum value; use the steady fade
+            plan = plan.model_copy(update={"ops": [op.model_copy(update={"curve": "logarithmic"}) if getattr(op, "op", "") == "fade" else op
+                                                   for op in plan.ops]})
         e = self._active()
         before = e.history.state
         st, steps, resolved, notes = before, [], [], []

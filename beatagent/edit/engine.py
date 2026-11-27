@@ -130,7 +130,12 @@ def render_segments(state: State, segs: list[tuple[int, int]], pre_s: float = PR
 
 # ----------------------------------------------------------------------------- amplitude ops
 def _curve(kind: str, u: np.ndarray, direction: str) -> np.ndarray:
-    if kind == "linear":
+    if kind == "logarithmic":
+        # level falls evenly in dB (-48 dB at the far end) and reaches exactly 0 there: the ear hears this as a steady
+        # fade. Equal-power/linear stay near full level for most of the range and only drop at the very end.
+        floor = 10 ** (-48 / 20)
+        g = (10 ** (-48 * (1 - u) / 20) - floor) / (1 - floor)
+    elif kind == "linear":
         g = u
     elif kind == "exponential":
         k = 4.0

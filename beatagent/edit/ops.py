@@ -81,7 +81,7 @@ class Fade(BaseModel):
     op: Literal["fade"] = "fade"
     range: RangeRef
     direction: Literal["in", "out"]
-    curve: Literal["equal_power", "linear", "exponential"] = "equal_power"
+    curve: Literal["logarithmic", "equal_power", "linear", "exponential"] = "logarithmic"
 
 
 class Gain(BaseModel):
