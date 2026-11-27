@@ -1,0 +1,12 @@
+[
+ {
+  "op": "repeat",
+  "range": {
+   "kind": "absolute",
+   "unit": "beat",
+   "start": 16,
+   "end": 32
+  },
+  "total_plays": 2
+ }
+]

@@ -1,0 +1,11 @@
+[
+ {
+  "op": "repeat",
+  "range": {
+   "kind": "from_start",
+   "unit": "bar",
+   "count": 4
+  },
+  "total_plays": 4
+ }
+]

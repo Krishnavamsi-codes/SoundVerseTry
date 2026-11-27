@@ -1,0 +1,26 @@
+# Pinned from the environment the results were produced in (Python 3.12, Windows, CPU).
+# CPU torch: pip install torch==2.15.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+soxr==1.1.0
+librosa==1.0.1
+mir_eval==0.8.2
+pretty_midi==0.2.11.post0
+pydantic==2.14.4
+python-dotenv==1.2.4
+PyYAML==6.0.4
+pylibrb==0.1.2
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+Jinja2==3.1.6
+matplotlib==3.11.2
+anthropic==2.14.0
+demucs==4.1.0
+onnxruntime==1.32.0
+resampy==0.4.3
+playwright==1.65.2
+pytest==9.2.0
+beat-this @ https://github.com/CPJKU/beat_this/archive/main.zip
+# basic-pitch has a numpy pin without a Py3.12 wheel: install with `pip install --no-deps basic-pitch==0.4.0`

@@ -1,0 +1,24 @@
+[
+ {
+  "tool": "apply_edits",
+  "args": {
+   "ops": [
+    {
+     "op": "repeat",
+     "range": {
+      "kind": "absolute",
+      "unit": "beat",
+      "start": 16,
+      "end": 32
+     },
+     "total_plays": 2
+    }
+   ],
+   "interpretation": "'cut \u2026 and repeat' = select the section, then repeat it (not remove it). repeat so the section plays 2\u00d7 in total (original + 1).",
+   "alternative_readings": [
+    "if you meant 2 extra copies, say 'repeat it two more times'"
+   ]
+  },
+  "provider": "rule-based-standin"
+ }
+]

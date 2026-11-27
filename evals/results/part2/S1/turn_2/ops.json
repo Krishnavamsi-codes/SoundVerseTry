@@ -1,0 +1,12 @@
+[
+ {
+  "op": "fade",
+  "range": {
+   "kind": "from_end",
+   "unit": "beat",
+   "count": 8
+  },
+  "direction": "out",
+  "curve": "equal_power"
+ }
+]

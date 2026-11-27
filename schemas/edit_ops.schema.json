@@ -1,0 +1,615 @@
+{
+  "$defs": {
+    "Absolute": {
+      "properties": {
+        "kind": {
+          "const": "absolute",
+          "default": "absolute",
+          "title": "Kind",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "beat",
+            "bar"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "unit",
+        "start"
+      ],
+      "title": "Absolute",
+      "type": "object"
+    },
+    "AtEvent": {
+      "properties": {
+        "kind": {
+          "const": "at_event",
+          "default": "at_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "event": {
+          "const": "tempo_change",
+          "default": "tempo_change",
+          "title": "Event",
+          "type": "string"
+        },
+        "event_index": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Event Index",
+          "type": "integer"
+        },
+        "side": {
+          "enum": [
+            "before",
+            "after"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "beat",
+            "bar"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "side",
+        "unit",
+        "count"
+      ],
+      "title": "AtEvent",
+      "type": "object"
+    },
+    "Copy": {
+      "properties": {
+        "op": {
+          "const": "copy",
+          "default": "copy",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        },
+        "to": {
+          "$ref": "#/$defs/Position"
+        }
+      },
+      "required": [
+        "range",
+        "to"
+      ],
+      "title": "Copy",
+      "type": "object"
+    },
+    "Fade": {
+      "properties": {
+        "op": {
+          "const": "fade",
+          "default": "fade",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "curve": {
+          "default": "equal_power",
+          "enum": [
+            "equal_power",
+            "linear",
+            "exponential"
+          ],
+          "title": "Curve",
+          "type": "string"
+        }
+      },
+      "required": [
+        "range",
+        "direction"
+      ],
+      "title": "Fade",
+      "type": "object"
+    },
+    "FromEnd": {
+      "properties": {
+        "kind": {
+          "const": "from_end",
+          "default": "from_end",
+          "title": "Kind",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "beat",
+            "bar"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "count"
+      ],
+      "title": "FromEnd",
+      "type": "object"
+    },
+    "FromStart": {
+      "properties": {
+        "kind": {
+          "const": "from_start",
+          "default": "from_start",
+          "title": "Kind",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "beat",
+            "bar"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "count"
+      ],
+      "title": "FromStart",
+      "type": "object"
+    },
+    "Gain": {
+      "properties": {
+        "op": {
+          "const": "gain",
+          "default": "gain",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        },
+        "db": {
+          "maximum": 60,
+          "minimum": -60,
+          "title": "Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "range",
+        "db"
+      ],
+      "title": "Gain",
+      "type": "object"
+    },
+    "KeepOnly": {
+      "properties": {
+        "op": {
+          "const": "keep_only",
+          "default": "keep_only",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        }
+      },
+      "required": [
+        "range"
+      ],
+      "title": "KeepOnly",
+      "type": "object"
+    },
+    "Move": {
+      "properties": {
+        "op": {
+          "const": "move",
+          "default": "move",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        },
+        "to": {
+          "$ref": "#/$defs/Position"
+        }
+      },
+      "required": [
+        "range",
+        "to"
+      ],
+      "title": "Move",
+      "type": "object"
+    },
+    "Position": {
+      "description": "Insertion point, always on a grid line. index=-1 means the end of the track.",
+      "properties": {
+        "unit": {
+          "enum": [
+            "beat",
+            "bar"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "side": {
+          "default": "before",
+          "enum": [
+            "before",
+            "after"
+          ],
+          "title": "Side",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit",
+        "index"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "Remove": {
+      "properties": {
+        "op": {
+          "const": "remove",
+          "default": "remove",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        }
+      },
+      "required": [
+        "range"
+      ],
+      "title": "Remove",
+      "type": "object"
+    },
+    "Repeat": {
+      "properties": {
+        "op": {
+          "const": "repeat",
+          "default": "repeat",
+          "title": "Op",
+          "type": "string"
+        },
+        "range": {
+          "discriminator": {
+            "mapping": {
+              "absolute": "#/$defs/Absolute",
+              "at_event": "#/$defs/AtEvent",
+              "from_end": "#/$defs/FromEnd",
+              "from_start": "#/$defs/FromStart",
+              "whole": "#/$defs/WholeTrack"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Absolute"
+            },
+            {
+              "$ref": "#/$defs/FromStart"
+            },
+            {
+              "$ref": "#/$defs/FromEnd"
+            },
+            {
+              "$ref": "#/$defs/AtEvent"
+            },
+            {
+              "$ref": "#/$defs/WholeTrack"
+            }
+          ],
+          "title": "Range"
+        },
+        "total_plays": {
+          "maximum": 64,
+          "minimum": 2,
+          "title": "Total Plays",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "range",
+        "total_plays"
+      ],
+      "title": "Repeat",
+      "type": "object"
+    },
+    "WholeTrack": {
+      "properties": {
+        "kind": {
+          "const": "whole",
+          "default": "whole",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "title": "WholeTrack",
+      "type": "object"
+    }
+  },
+  "description": "What the LLM returns for an edit turn.",
+  "properties": {
+    "ops": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "copy": "#/$defs/Copy",
+            "fade": "#/$defs/Fade",
+            "gain": "#/$defs/Gain",
+            "keep_only": "#/$defs/KeepOnly",
+            "move": "#/$defs/Move",
+            "remove": "#/$defs/Remove",
+            "repeat": "#/$defs/Repeat"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Remove"
+          },
+          {
+            "$ref": "#/$defs/KeepOnly"
+          },
+          {
+            "$ref": "#/$defs/Repeat"
+          },
+          {
+            "$ref": "#/$defs/Move"
+          },
+          {
+            "$ref": "#/$defs/Copy"
+          },
+          {
+            "$ref": "#/$defs/Fade"
+          },
+          {
+            "$ref": "#/$defs/Gain"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Ops",
+      "type": "array"
+    },
+    "interpretation": {
+      "default": "",
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "alternative_readings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternative Readings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ops"
+  ],
+  "title": "EditPlan",
+  "type": "object"
+}

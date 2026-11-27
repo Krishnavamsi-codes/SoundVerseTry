@@ -1,0 +1,320 @@
+{
+ "P1": {
+  "clip": "P1",
+  "grid": {
+   "tempo_bpm": 120.116,
+   "bars_found": 2,
+   "bpb": 4
+  },
+  "diag": {
+   "quantize": true,
+   "stem_rel_db": {
+    "drums": -0.0,
+    "bass": -43.8,
+    "other": -36.7,
+    "vocals": -44.2
+   },
+   "drums_only": true,
+   "n_drum_hits": 27,
+   "runtime_s": 0.1,
+   "loop_bars": 2
+  },
+  "tracks": {
+   "drums": 27
+  },
+  "network_requests": 0,
+  "render_requests_total": 2,
+  "note_f": {
+   "drums": {
+    "quantized": {
+     "per_class": {
+      "P": 0.889,
+      "R": 0.828,
+      "F": 0.857,
+      "n_ref": 29,
+      "n_est": 27
+     },
+     "any_drum": {
+      "P": 0.963,
+      "R": 0.897,
+      "F": 0.929,
+      "n_ref": 29,
+      "n_est": 27
+     }
+    },
+    "measured": {
+     "per_class": {
+      "P": 0.889,
+      "R": 0.828,
+      "F": 0.857,
+      "n_ref": 29,
+      "n_est": 27
+     },
+     "any_drum": {
+      "P": 0.963,
+      "R": 0.897,
+      "F": 0.929,
+      "n_ref": 29,
+      "n_est": 27
+     }
+    }
+   }
+  },
+  "render_onset_vs_original": {
+   "full_mix": {
+    "F": 0.857,
+    "P": 0.833,
+    "R": 0.882,
+    "median_abs_dt_ms": 4.35
+   }
+  },
+  "loop_check": {
+   "loop_s": 3.9967,
+   "onset_at_0": true,
+   "onset_at_boundary": false,
+   "boundary_consistent": false,
+   "matched_within_2ms": "16/18",
+   "max_shift_ms": 0.726,
+   "render_frames": 352512,
+   "expected_frames": 352512,
+   "audio_repeat_err_db": -18.7,
+   "audio_repeat_err_db_loop2_vs_loop3": -28.3,
+   "audio_repeat_err_db_loop1_vs_loop2_3x_render": -18.7
+  },
+  "runtime_s": 6.4
+ },
+ "P2": {
+  "clip": "P2",
+  "grid": {
+   "tempo_bpm": 100.0,
+   "bars_found": 4,
+   "bpb": 4
+  },
+  "diag": {
+   "quantize": true,
+   "stem_rel_db": {
+    "drums": -1.0,
+    "bass": -6.5,
+    "other": -36.0,
+    "vocals": -44.0
+   },
+   "drums_only": false,
+   "n_drum_hits": 55,
+   "n_bass_notes": 20,
+   "runtime_s": 0.9,
+   "loop_bars": 4
+  },
+  "tracks": {
+   "drums": 55,
+   "bass": 20
+  },
+  "network_requests": 0,
+  "render_requests_total": 2,
+  "note_f": {
+   "drums": {
+    "quantized": {
+     "per_class": {
+      "P": 0.855,
+      "R": 0.87,
+      "F": 0.862,
+      "n_ref": 54,
+      "n_est": 55
+     },
+     "any_drum": {
+      "P": 0.909,
+      "R": 0.926,
+      "F": 0.917,
+      "n_ref": 54,
+      "n_est": 55
+     }
+    },
+    "measured": {
+     "per_class": {
+      "P": 0.855,
+      "R": 0.87,
+      "F": 0.862,
+      "n_ref": 54,
+      "n_est": 55
+     },
+     "any_drum": {
+      "P": 0.909,
+      "R": 0.926,
+      "F": 0.917,
+      "n_ref": 54,
+      "n_est": 55
+     }
+    }
+   },
+   "bass": {
+    "quantized": {
+     "P": 1.0,
+     "R": 1.0,
+     "F": 1.0,
+     "n_ref": 20,
+     "n_est": 20
+    },
+    "measured": {
+     "P": 1.0,
+     "R": 1.0,
+     "F": 1.0,
+     "n_ref": 20,
+     "n_est": 20
+    }
+   }
+  },
+  "render_onset_vs_original": {
+   "full_mix": {
+    "F": 0.821,
+    "P": 0.97,
+    "R": 0.711,
+    "median_abs_dt_ms": 7.26
+   },
+   "drums_vs_demucs_drums": {
+    "F": 0.919,
+    "P": 0.971,
+    "R": 0.872,
+    "median_abs_dt_ms": 7.26
+   }
+  },
+  "loop_check": {
+   "loop_s": 9.6015,
+   "onset_at_0": true,
+   "onset_at_boundary": true,
+   "boundary_consistent": true,
+   "matched_within_2ms": "32/33",
+   "max_shift_ms": 0.0,
+   "render_frames": 846848,
+   "expected_frames": 846848,
+   "audio_repeat_err_db": -22.2,
+   "audio_repeat_err_db_loop2_vs_loop3": -36.5,
+   "audio_repeat_err_db_loop1_vs_loop2_3x_render": -22.2
+  },
+  "runtime_s": 10.5
+ },
+ "P3": {
+  "clip": "P3",
+  "grid": {
+   "tempo_bpm": 90.017,
+   "bars_found": 8,
+   "bpb": 4
+  },
+  "diag": {
+   "quantize": true,
+   "stem_rel_db": {
+    "drums": -55.1,
+    "bass": -58.7,
+    "other": -0.0,
+    "vocals": -58.9
+   },
+   "drums_only": false,
+   "n_keys_notes": 56,
+   "melody_source": "other",
+   "runtime_s": 0.6,
+   "loop_bars": 8
+  },
+  "tracks": {
+   "keys": 56
+  },
+  "network_requests": 0,
+  "render_requests_total": 2,
+  "note_f": {
+   "keys": {
+    "quantized": {
+     "P": 1.0,
+     "R": 1.0,
+     "F": 1.0,
+     "n_ref": 56,
+     "n_est": 56
+    },
+    "measured": {
+     "P": 1.0,
+     "R": 1.0,
+     "F": 1.0,
+     "n_ref": 56,
+     "n_est": 56
+    }
+   }
+  },
+  "render_onset_vs_original": {
+   "full_mix": {
+    "F": 0.941,
+    "P": 0.889,
+    "R": 1.0,
+    "median_abs_dt_ms": 8.71
+   }
+  },
+  "loop_check": {
+   "loop_s": 21.3304,
+   "onset_at_0": true,
+   "onset_at_boundary": true,
+   "boundary_consistent": true,
+   "matched_within_2ms": "55/58",
+   "max_shift_ms": 0.0,
+   "render_frames": 1881344,
+   "expected_frames": 1881344,
+   "audio_repeat_err_db": -24.8,
+   "audio_repeat_err_db_loop2_vs_loop3": -71.4,
+   "audio_repeat_err_db_loop1_vs_loop2_3x_render": -24.8
+  },
+  "runtime_s": 10.0
+ },
+ "P4": {
+  "clip": "P4",
+  "grid": {
+   "tempo_bpm": 124.006,
+   "bars_found": 8,
+   "bpb": 4
+  },
+  "diag": {
+   "quantize": true,
+   "stem_rel_db": {
+    "drums": -2.6,
+    "bass": -9.7,
+    "other": -5.0,
+    "vocals": -45.1
+   },
+   "drums_only": false,
+   "n_drum_hits": 110,
+   "n_bass_notes": 32,
+   "n_keys_notes": 160,
+   "melody_source": "other",
+   "runtime_s": 1.4,
+   "loop_bars": 8
+  },
+  "tracks": {
+   "drums": 110,
+   "bass": 32,
+   "keys": 160
+  },
+  "network_requests": 0,
+  "render_requests_total": 2,
+  "render_onset_vs_original": {
+   "full_mix": {
+    "F": 0.848,
+    "P": 0.988,
+    "R": 0.743,
+    "median_abs_dt_ms": 5.8
+   },
+   "drums_vs_demucs_drums": {
+    "F": 0.939,
+    "P": 0.932,
+    "R": 0.945,
+    "median_abs_dt_ms": 10.16
+   }
+  },
+  "loop_check": {
+   "loop_s": 15.4819,
+   "onset_at_0": true,
+   "onset_at_boundary": true,
+   "boundary_consistent": true,
+   "matched_within_2ms": "84/85",
+   "max_shift_ms": 0.726,
+   "render_frames": 1365504,
+   "expected_frames": 1365504,
+   "audio_repeat_err_db": -25.2,
+   "audio_repeat_err_db_loop2_vs_loop3": -41.0,
+   "audio_repeat_err_db_loop1_vs_loop2_3x_render": -25.2
+  },
+  "runtime_s": 25.7
+ }
+}

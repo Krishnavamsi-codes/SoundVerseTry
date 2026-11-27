@@ -1,0 +1,61 @@
+# Part 2 test sessions (PLAN 6.8). Each session starts FRESH on the original file (DECISIONS A15).
+# `expect` keys are machine-checked by evals/part2.py.
+sessions:
+  - id: S1
+    track: A1
+    turns:
+      - text: "Cut beat 16–32 and repeat it twice."
+        expect: {kind: edit, op_names: [repeat], op0: {total_plays: 2, start: 16, end: 32, unit: beat},
+                 d_beats: 16, d_bars: 4, exact_extra_samples: true, checks_pass: true}
+        grid_truth: true
+      - text: "Now fade out the last 8 beats."
+        expect: {kind: edit, op_names: [fade], same_length: true, last_sample_silent: true, beats_unchanged: true,
+                 fade_range_is_last_beats: 8, checks_pass: true}
+      - text: "Undo."
+        expect: {kind: undo, hash_equals_version: 1}
+      - text: "Remove bar 5."
+        expect: {kind: edit, op_names: [remove], removed_beats: [16, 20], d_beats: -4, checks_pass: true}
+        grid_truth: true
+  - id: S2
+    track: A2
+    turns:
+      - text: "Loop the first 4 bars four times, then let the track play on."
+        expect: {kind: edit, op_names: [repeat], d_bars: 12, echo_mentions_tempo: true, checks_pass: true}
+        grid_truth: true
+  - id: S3
+    track: A5
+    turns:
+      - text: "Repeat the last bar before the tempo change twice."
+        expect: {kind: edit, op_names: [repeat], grid_before_segments: 2, tempo_change_bar_before: 33,
+                 resolved_bars: [32, 32], grid_after_segments: 2, echo_names_both_tempos: true, d_beats: 4,
+                 checks_pass: true}
+        grid_truth: true
+  - id: S4
+    track: A1
+    turns:
+      - text: "Chop out the boring part."
+        expect: {kind: clarify, state_unchanged: true, reply_has_candidate_bars: true}
+  - id: S5
+    track: A3
+    turns:
+      - text: "Cut beat 0 to beat 8."
+        expect: {kind: edit, op_names: [remove], removed_beats: [0, 8], d_beats: -8, checks_pass: true}
+        grid_truth: true
+      - text: "Delete bars 200–210."
+        expect: {kind: error, state_unchanged: true, reply_mentions_bar_count: true}
+  - id: S6
+    track: A1
+    turns:
+      - text: "Sync A7 to A1, starting the overlap at A1's bar 33."
+        expect: {kind: sync, tool: sync_tracks, tool_args: {master_id: A1, slave_id: A7, a_start_bar: 33}}
+
+robustness:   # not in the brief; reported separately (pushback material)
+  - {track: A1, text: "remove bar 0", expect: {kind: error, state_unchanged: true}}
+  - {track: A1, text: "repeat beat 10–5", expect: {kind: error, state_unchanged: true}}
+  - {track: A1, text: "gain +30 dB", expect: {kind: error, state_unchanged: true, error_kind: clip}}
+  - {track: A1, text: "make it sound better", expect: {kind: clarify, state_unchanged: true}}
+  - {track: A1, text: "fade out bars 5–8", expect: {kind: clarify, state_unchanged: true}}
+  - {track: A1, text: "fade in the first 2 bars", expect: {kind: edit, op_names: [fade], same_length: true, checks_pass: true}}
+  - {track: A1, text: "move bars 9–12 to the start", expect: {kind: edit, op_names: [move], d_beats: 0, checks_pass: true}, grid_truth: true}
+  - {track: A1, text: "copy bar 3 to the end", expect: {kind: edit, op_names: [copy], d_beats: 4, checks_pass: true}}
+  - {track: A3, text: "remove bar 0", expect: {kind: error, state_unchanged: true}}

@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "apply_edits",
+  "args": {
+   "ops": [
+    {
+     "op": "fade",
+     "range": {
+      "kind": "from_start",
+      "unit": "bar",
+      "count": 2
+     },
+     "direction": "in",
+     "curve": "equal_power"
+    }
+   ],
+   "interpretation": "fade in over the stated range.",
+   "alternative_readings": []
+  },
+  "provider": "rule-based-standin"
+ }
+]

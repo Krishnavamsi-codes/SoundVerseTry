@@ -1,0 +1,85 @@
+A1:
+  file: audio/A1.wav
+  kind: beats
+  beats: refs/A1.beats
+  has_downbeats: true
+  origin: SYNTHETIC
+  notes: House 4-on-the-floor, 124.000 BPM constant, 16-bar sections incl. drumless
+    breakdowns (boring-part candidates).
+A2:
+  file: audio/A2.wav
+  kind: beats
+  beats: refs/A2.beats
+  has_downbeats: true
+  origin: SYNTHETIC
+  notes: Hip-hop 90 BPM, half-time snare on beat 3, 16th/32nd hat rolls, 55% swing.
+A3:
+  file: audio/A3.mp3
+  kind: beats
+  beats: refs/A3.beats
+  has_downbeats: false
+  origin: SYNTHETIC
+  notes: 'Live-band feel: tempo random walk 96 +/-4 BPM, 12 ms hit jitter; MP3 192k;
+    beats only (no downbeats in reference).'
+A4:
+  file: audio/A4.flac
+  kind: beats
+  beats: refs/A4.beats
+  has_downbeats: true
+  origin: SYNTHETIC
+  notes: 45 s ambient pad then a beat at 100 BPM; annotations start where the beat
+    starts.
+A5:
+  file: audio/A5.wav
+  kind: beats
+  beats: refs/A5.beats
+  has_downbeats: true
+  origin: SYNTHETIC
+  notes: Electronic 120->128 BPM abrupt change at bar 33.
+A6:
+  file: audio/A6.wav
+  kind: beats
+  beats: refs/A6.beats
+  has_downbeats: true
+  origin: SYNTHETIC
+  notes: 6/8 folk-pop, dotted quarter = 70, dholak-like membrane hits, 2 beats per
+    bar.
+A7:
+  file: audio/A7.wav
+  kind: beats
+  beats: refs/A7.beats
+  has_downbeats: true
+  origin: SYNTHETIC
+  notes: House 128.000 BPM, different kick from A1.
+P1:
+  file: audio/P1.wav
+  kind: midi
+  midi: refs/P1.mid
+  bpm: 120
+  bars: 2
+  origin: SYNTHETIC
+  notes: MIDI rendered by testpack numpy renderer (no SoundFont available)
+P2:
+  file: audio/P2.wav
+  kind: midi
+  midi: refs/P2.mid
+  bpm: 100
+  bars: 4
+  origin: SYNTHETIC
+  notes: MIDI rendered by testpack numpy renderer (no SoundFont available)
+P3:
+  file: audio/P3.wav
+  kind: midi
+  midi: refs/P3.mid
+  bpm: 90
+  bars: 8
+  origin: SYNTHETIC
+  notes: MIDI rendered by testpack numpy renderer (no SoundFont available)
+P4:
+  file: audio/P4.wav
+  kind: none
+  midi: null
+  bpm: 124
+  bars: 8
+  origin: SYNTHETIC
+  notes: MIDI rendered by testpack numpy renderer (no SoundFont available)

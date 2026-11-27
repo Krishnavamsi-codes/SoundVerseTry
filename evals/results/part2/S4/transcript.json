@@ -1,0 +1,8 @@
+[
+ {
+  "user": "Chop out the boring part.",
+  "assistant": "\"Boring\" is subjective, so I haven't changed anything. These are the lowest-energy sections I measured. Which one should I remove?\n- bars 49\u201364 (16 bars, -16.4 dB vs the track median)\n- bars 161\u2013176 (16 bars, -16.3 dB vs the track median)\n- bars 97\u2013112 (16 bars, -16.1 dB vs the track median)",
+  "kind": "clarify",
+  "ops": []
+ }
+]

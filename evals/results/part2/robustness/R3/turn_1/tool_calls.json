@@ -1,0 +1,19 @@
+[
+ {
+  "tool": "apply_edits",
+  "args": {
+   "ops": [
+    {
+     "op": "gain",
+     "range": {
+      "kind": "whole"
+     },
+     "db": 30.0
+    }
+   ],
+   "interpretation": "change gain by +30 dB over the whole track (no range given).",
+   "alternative_readings": []
+  },
+  "provider": "rule-based-standin"
+ }
+]

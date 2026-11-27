@@ -1,0 +1,671 @@
+[
+ {
+  "clip": "A1",
+  "origin": "SYNTHETIC",
+  "file": "audio/A1.wav",
+  "ref_tempo": 123.99999173333555,
+  "tracker_runtime_s": 42.75347948074341,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 123.9978094830069,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.702539926481867,
+   "components": {
+    "peak": 0.9267,
+    "fit": 0.4819,
+    "downbeat": 0.6955
+   },
+   "n_beats_est": 744,
+   "n_beats_ref": 744,
+   "runtime_s": 2.66,
+   "median_err_ms": 1.5899194525665905,
+   "p95_err_ms": 3.457100059381446,
+   "max_err_ms": 3.774458165082706,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [],
+   "warnings": [],
+   "refinement": {
+    "applied": true,
+    "delta_ms": [
+     -18.0
+    ],
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-segment"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 123.9978094830069,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.7054386238315048,
+   "components": {
+    "peak": 0.9309,
+    "fit": 0.4819,
+    "downbeat": 0.7016
+   },
+   "n_beats_est": 744,
+   "n_beats_ref": 744,
+   "runtime_s": 1.03,
+   "median_err_ms": 18.598877107862677,
+   "p95_err_ms": 21.457100059353706,
+   "max_err_ms": 21.774458165054966,
+   "pct_within_10ms": 0.0,
+   "tempo_changes": [],
+   "warnings": [],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.7958477508650519,
+   "CMLt": 0.7849462365591398,
+   "AMLt": 0.7849462365591398,
+   "CMLc": 0.26881720430107525,
+   "AMLc": 0.26881720430107525,
+   "Pscore": 0.8051075268817204,
+   "F_trimmed": 0.7938288920056101,
+   "tempo": 123.046875,
+   "runtime_s": 3.3472084999084473
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true,
+   "drift<=10ms": true,
+   "runtime<60s": true
+  }
+ },
+ {
+  "clip": "A2",
+  "origin": "SYNTHETIC",
+  "file": "audio/A2.wav",
+  "ref_tempo": 89.99995500002294,
+  "tracker_runtime_s": 15.383342504501343,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 89.99867114635121,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.7997686118074778,
+   "components": {
+    "peak": 0.8956,
+    "fit": 0.6038,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 192,
+   "n_beats_ref": 192,
+   "runtime_s": 0.44,
+   "median_err_ms": 0.47248827366175306,
+   "p95_err_ms": 1.2347327981391043,
+   "max_err_ms": 1.328554944253879,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [],
+   "warnings": [
+    "1 trailing beat(s) added by extending the last segment (onset-supported)."
+   ],
+   "refinement": {
+    "applied": true,
+    "delta_ms": [
+     -15.0
+    ],
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-segment"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 89.99867114635121,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.7997686118074778,
+   "components": {
+    "peak": 0.8956,
+    "fit": 0.6038,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 192,
+   "n_beats_ref": 192,
+   "runtime_s": 0.39,
+   "median_err_ms": 14.611666516884725,
+   "p95_err_ms": 15.4575158319048,
+   "max_err_ms": 15.551887978020318,
+   "pct_within_10ms": 0.0,
+   "tempo_changes": [],
+   "warnings": [
+    "1 trailing beat(s) added by extending the last segment (onset-supported)."
+   ],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.662020905923345,
+   "CMLt": 0.0,
+   "AMLt": 0.9895833333333334,
+   "CMLc": 0.0,
+   "AMLc": 0.9895833333333334,
+   "Pscore": 0.4947916666666667,
+   "F_trimmed": 0.6642599277978339,
+   "tempo": 45.333059210526315,
+   "runtime_s": 0.5281004905700684
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true
+  }
+ },
+ {
+  "clip": "A3",
+  "origin": "SYNTHETIC",
+  "file": "audio/A3.mp3",
+  "ref_tempo": 96.28067743084705,
+  "tracker_runtime_s": 24.623332738876343,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": null,
+   "tempo_est": 96.44364464092159,
+   "tempo_type": "variable",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.999900390704473,
+   "components": {
+    "peak": 0.9998,
+    "fit": 1.0,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 336,
+   "n_beats_ref": 336,
+   "runtime_s": 1.71,
+   "median_err_ms": 6.396999999994435,
+   "p95_err_ms": 19.034499999985854,
+   "max_err_ms": 27.21000000000373,
+   "pct_within_10ms": 69.04761904761905,
+   "tempo_changes": [],
+   "warnings": [],
+   "refinement": {
+    "applied": true,
+    "delta_ms": -3.5,
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-beat"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": null,
+   "tempo_est": 96.77419354838639,
+   "tempo_type": "variable",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.999900390704473,
+   "components": {
+    "peak": 0.9998,
+    "fit": 1.0,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 336,
+   "n_beats_ref": 336,
+   "runtime_s": 0.79,
+   "median_err_ms": 7.761500000000865,
+   "p95_err_ms": 21.226999999998775,
+   "max_err_ms": 33.579000000003134,
+   "pct_within_10ms": 61.60714285714286,
+   "tempo_changes": [],
+   "warnings": [],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.9955156950672646,
+   "CMLt": 0.9910714285714286,
+   "AMLt": 0.9910714285714286,
+   "CMLc": 0.9910714285714286,
+   "AMLc": 0.9910714285714286,
+   "Pscore": 0.9910714285714286,
+   "F_trimmed": 1.0,
+   "tempo": 95.703125,
+   "runtime_s": 0.8497321605682373
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true
+  }
+ },
+ {
+  "clip": "A4",
+  "origin": "SYNTHETIC",
+  "file": "audio/A4.flac",
+  "ref_tempo": 99.99999999999976,
+  "tracker_runtime_s": 12.462635278701782,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 99.99999999999993,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.9999783383937093,
+   "components": {
+    "peak": 0.9999,
+    "fit": 1.0,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 112,
+   "n_beats_ref": 112,
+   "runtime_s": 0.36,
+   "median_err_ms": 2.8421709430404007e-11,
+   "p95_err_ms": 4.263256414560601e-11,
+   "max_err_ms": 5.6843418860808015e-11,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [],
+   "warnings": [
+    "20 early beat(s) with low activation were not scored (grid starts at 45.500 s)."
+   ],
+   "refinement": {
+    "applied": true,
+    "delta_ms": [
+     0.0
+    ],
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-segment"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 99.99999999999993,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.9999783383937093,
+   "components": {
+    "peak": 0.9999,
+    "fit": 1.0,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 112,
+   "n_beats_ref": 112,
+   "runtime_s": 0.35,
+   "median_err_ms": 2.8421709430404007e-11,
+   "p95_err_ms": 4.263256414560601e-11,
+   "max_err_ms": 5.6843418860808015e-11,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [],
+   "warnings": [
+    "20 early beat(s) with low activation were not scored (grid starts at 45.500 s)."
+   ],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.6666666666666666,
+   "CMLt": 0.0,
+   "AMLt": 1.0,
+   "CMLc": 0.0,
+   "AMLc": 1.0,
+   "Pscore": 0.5,
+   "F_trimmed": 0.6666666666666666,
+   "tempo": 49.69200721153846,
+   "runtime_s": 0.44759631156921387
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true
+  }
+ },
+ {
+  "clip": "A5",
+  "origin": "SYNTHETIC",
+  "file": "audio/A5.wav",
+  "ref_tempo": 120.00000000000085,
+  "tracker_runtime_s": 15.490636825561523,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 122.35716668836312,
+   "tempo_type": "piecewise",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.9537260631061188,
+   "components": {
+    "peak": 0.9894,
+    "fit": 0.895,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 256,
+   "n_beats_ref": 256,
+   "runtime_s": 0.5,
+   "median_err_ms": 0.7141684864588882,
+   "p95_err_ms": 2.541584645658901,
+   "max_err_ms": 3.000000000056957,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [
+    [
+     33,
+     120.0,
+     127.99
+    ]
+   ],
+   "warnings": [],
+   "refinement": {
+    "applied": true,
+    "delta_ms": [
+     -20.5,
+     -12.0
+    ],
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-segment"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 123.42717909728793,
+   "tempo_type": "piecewise",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.9540099841737217,
+   "components": {
+    "peak": 0.9901,
+    "fit": 0.895,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 256,
+   "n_beats_ref": 256,
+   "runtime_s": 0.48,
+   "median_err_ms": 17.20252368115213,
+   "p95_err_ms": 21.10600182689204,
+   "max_err_ms": 21.295823878745068,
+   "pct_within_10ms": 5.859375,
+   "tempo_changes": [
+    [
+     33,
+     120.0,
+     127.99
+    ]
+   ],
+   "warnings": [],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.99609375,
+   "CMLt": 0.99609375,
+   "AMLt": 0.99609375,
+   "CMLc": 0.99609375,
+   "AMLc": 0.99609375,
+   "Pscore": 0.99609375,
+   "F_trimmed": 1.0,
+   "tempo": 123.046875,
+   "runtime_s": 0.5083436965942383
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true
+  }
+ },
+ {
+  "clip": "A6",
+  "origin": "SYNTHETIC",
+  "file": "audio/A6.wav",
+  "ref_tempo": 69.99998833333522,
+  "tracker_runtime_s": 15.383181095123291,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 69.99978923836605,
+   "tempo_type": "constant",
+   "time_signature": "6/8",
+   "bpb": 2,
+   "confidence": 0.8324083859449378,
+   "components": {
+    "peak": 0.9994,
+    "fit": 0.5816,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 140,
+   "n_beats_ref": 140,
+   "runtime_s": 0.36,
+   "median_err_ms": 0.6752942606951251,
+   "p95_err_ms": 0.8367852390228414,
+   "max_err_ms": 0.8547286810586807,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [],
+   "warnings": [],
+   "refinement": {
+    "applied": true,
+    "delta_ms": [
+     10.5
+    ],
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-segment"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 69.99978923836606,
+   "tempo_type": "constant",
+   "time_signature": "2/4",
+   "bpb": 2,
+   "confidence": 0.8324083859449378,
+   "components": {
+    "peak": 0.9994,
+    "fit": 0.5816,
+    "downbeat": 1.0
+   },
+   "n_beats_est": 140,
+   "n_beats_ref": 140,
+   "runtime_s": 0.35,
+   "median_err_ms": 11.175294260695523,
+   "p95_err_ms": 11.33678523902324,
+   "max_err_ms": 11.35472868105869,
+   "pct_within_10ms": 0.0,
+   "tempo_changes": [],
+   "warnings": [],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.4,
+   "CMLt": 0.0,
+   "AMLt": 0.0,
+   "CMLc": 0.0,
+   "AMLc": 0.0,
+   "Pscore": 0.3333333333333333,
+   "F_trimmed": 0.4,
+   "tempo": 103.359375,
+   "runtime_s": 0.4434182643890381
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true
+  }
+ },
+ {
+  "clip": "A7",
+  "origin": "SYNTHETIC",
+  "file": "audio/A7.wav",
+  "ref_tempo": 128.0,
+  "tracker_runtime_s": 21.740734815597534,
+  "refined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 127.99670318755756,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.7459363850155644,
+   "components": {
+    "peak": 1.0,
+    "fit": 0.6089,
+    "downbeat": 0.5119
+   },
+   "n_beats_est": 384,
+   "n_beats_ref": 384,
+   "runtime_s": 0.61,
+   "median_err_ms": 1.159065477590815,
+   "p95_err_ms": 2.382968073547431,
+   "max_err_ms": 2.6141774891357272,
+   "pct_within_10ms": 100.0,
+   "tempo_changes": [],
+   "warnings": [
+    "Tracker produced 2-beat bars at a fast tempo with binary subdivision; using 4/4 (prior)."
+   ],
+   "refinement": {
+    "applied": true,
+    "delta_ms": [
+     -13.5
+    ],
+    "bias_ms": 4.0,
+    "band": "full",
+    "mode": "per-segment"
+   }
+  },
+  "unrefined": {
+   "F_untrimmed": 1.0,
+   "CMLt": 1.0,
+   "AMLt": 1.0,
+   "CMLc": 1.0,
+   "AMLc": 1.0,
+   "Pscore": 1.0,
+   "F_trimmed": 1.0,
+   "downbeat_F": 1.0,
+   "tempo_est": 127.99670318755759,
+   "tempo_type": "constant",
+   "time_signature": "4/4",
+   "bpb": 4,
+   "confidence": 0.7459363850155644,
+   "components": {
+    "peak": 1.0,
+    "fit": 0.6089,
+    "downbeat": 0.5119
+   },
+   "n_beats_est": 384,
+   "n_beats_ref": 384,
+   "runtime_s": 0.64,
+   "median_err_ms": 13.802083333331439,
+   "p95_err_ms": 15.882968073540837,
+   "max_err_ms": 16.114177489129133,
+   "pct_within_10ms": 0.0,
+   "tempo_changes": [],
+   "warnings": [
+    "Tracker produced 2-beat bars at a fast tempo with binary subdivision; using 4/4 (prior)."
+   ],
+   "refinement": {
+    "applied": false
+   }
+  },
+  "librosa_baseline": {
+   "F_untrimmed": 0.9973890339425587,
+   "CMLt": 0.9947916666666666,
+   "AMLt": 0.9947916666666666,
+   "CMLc": 0.9947916666666666,
+   "AMLc": 0.9947916666666666,
+   "Pscore": 0.9947916666666666,
+   "F_trimmed": 0.9973190348525469,
+   "tempo": 129.19921875,
+   "runtime_s": 0.6612362861633301
+  },
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "targets": {
+   "F>=0.9": true
+  }
+ }
+]

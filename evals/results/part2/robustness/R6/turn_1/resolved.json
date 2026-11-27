@@ -1,0 +1,16 @@
+[
+ {
+  "beat_start": 0,
+  "beat_end": 8,
+  "bar_start": 1,
+  "bar_end": 2,
+  "t_start": 0.0,
+  "t_end": 4.078459421618564,
+  "s_start": 0,
+  "s_end": 179860,
+  "n_beats": 8,
+  "notes": [
+   "includes 0.207 s of pre-roll before the first beat"
+  ]
+ }
+]

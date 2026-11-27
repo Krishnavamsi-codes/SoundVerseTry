@@ -1,0 +1,11 @@
+[
+ {
+  "op": "remove",
+  "range": {
+   "kind": "absolute",
+   "unit": "beat",
+   "start": 0,
+   "end": 8
+  }
+ }
+]

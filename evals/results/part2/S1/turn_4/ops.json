@@ -1,0 +1,11 @@
+[
+ {
+  "op": "remove",
+  "range": {
+   "kind": "absolute",
+   "unit": "bar",
+   "start": 5,
+   "end": null
+  }
+ }
+]

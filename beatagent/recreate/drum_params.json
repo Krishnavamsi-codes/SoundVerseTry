@@ -1,0 +1,18 @@
+{
+ "k_kick": 1.5,
+ "k_snare": 1.5,
+ "k_hat": 1.5,
+ "kick_snare_ratio": 1.0,
+ "hat_snare_ratio": 0.8,
+ "open_decay_s": 0.12,
+ "local_win_s": 0.0,
+ "floor_frac": 0.12,
+ "t_off_s": 0.014,
+ "_calibrated_on": [
+  "D1",
+  "D2",
+  "D3",
+  "D4"
+ ],
+ "_dev_f": 0.8375
+}

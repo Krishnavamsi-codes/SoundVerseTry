@@ -1,0 +1,12 @@
+[
+ {
+  "op": "fade",
+  "range": {
+   "kind": "from_start",
+   "unit": "bar",
+   "count": 2
+  },
+  "direction": "in",
+  "curve": "equal_power"
+ }
+]

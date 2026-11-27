@@ -1,0 +1,19 @@
+[
+ {
+  "user": "fade in the first 2 bars",
+  "assistant": "**Understood as:** fade in (equal-power) over beats 0\u20137 (8 beats) (bars 1\u20132, 0:00.000\u20130:04.078) (everything before it is silenced).\n*Reading:* fade in over the stated range.\n\u26a0 includes 0.207 s of pre-roll before the first beat\n**Result:** 6:01.694 long, 744 beats, 186 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "kind": "edit",
+  "ops": [
+   {
+    "op": "fade",
+    "range": {
+     "kind": "from_start",
+     "unit": "bar",
+     "count": 2
+    },
+    "direction": "in",
+    "curve": "equal_power"
+   }
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "tool": "ask_clarification",
+  "args": {
+   "question": "\"Better\" is subjective and I'd rather not guess. What would you like changed? I can remove, repeat, move, copy, fade or change the gain of any beats or bars.",
+   "options": [
+    "Remove a section",
+    "Repeat a section",
+    "Fade in/out",
+    "Change volume"
+   ]
+  },
+  "provider": "rule-based-standin"
+ }
+]

@@ -1,0 +1,2045 @@
+{
+ "schema_version": "1.0",
+ "track": {
+  "file": "A2.wav",
+  "duration_s": 131.68333333333334,
+  "sample_rate": 44100,
+  "channels": 2,
+  "subtype": "PCM_16"
+ },
+ "conventions": {
+  "time": "seconds from file start (float)",
+  "beat_index": "0-based; beat 0 = first grid beat",
+  "bar_number": "1-based; bar 1 starts at first downbeat; earlier beats are bar 0 (pickup)",
+  "position_in_bar": "1-based; 1 = downbeat",
+  "beat_ranges": "half-open [start beat, end beat)",
+  "bar_ranges": "inclusive"
+ },
+ "tempo_bpm": 89.99867114635121,
+ "tempo_type": "constant",
+ "segments": [
+  {
+   "start_beat": 0,
+   "end_beat": 191,
+   "start_s": 0.3486714450557461,
+   "end_s": 127.68388488797802,
+   "tempo_bpm": 89.99867114635121
+  }
+ ],
+ "tempo_changes": [],
+ "time_signature": {
+  "string": "4/4",
+  "beats_per_bar": 4,
+  "meter_note": "",
+  "confidence": 0.978
+ },
+ "confidence": 0.7997686118074778,
+ "confidence_components": {
+  "peak": 0.8956,
+  "fit": 0.6038,
+  "downbeat": 1.0
+ },
+ "grid_start_s": 0.3486714450557461,
+ "grid_end_s": 127.68388488797802,
+ "beats": [
+  {
+   "index": 0,
+   "time": 0.3486714450557461,
+   "sample": 15376,
+   "bar": 1,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635119,
+   "src": "detected"
+  },
+  {
+   "index": 1,
+   "time": 1.0153479552281142,
+   "sample": 44777,
+   "bar": 1,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.9986711463512,
+   "src": "detected"
+  },
+  {
+   "index": 2,
+   "time": 1.6820244654004821,
+   "sample": 74177,
+   "bar": 1,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635123,
+   "src": "detected"
+  },
+  {
+   "index": 3,
+   "time": 2.3487009755728496,
+   "sample": 103578,
+   "bar": 1,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635121,
+   "src": "detected"
+  },
+  {
+   "index": 4,
+   "time": 3.015377485745218,
+   "sample": 132978,
+   "bar": 2,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635117,
+   "src": "detected"
+  },
+  {
+   "index": 5,
+   "time": 3.682053995917586,
+   "sample": 162379,
+   "bar": 2,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.9986711463512,
+   "src": "detected"
+  },
+  {
+   "index": 6,
+   "time": 4.348730506089954,
+   "sample": 191779,
+   "bar": 2,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.9986711463512,
+   "src": "detected"
+  },
+  {
+   "index": 7,
+   "time": 5.015407016262322,
+   "sample": 221179,
+   "bar": 2,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635117,
+   "src": "detected"
+  },
+  {
+   "index": 8,
+   "time": 5.68208352643469,
+   "sample": 250580,
+   "bar": 3,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635117,
+   "src": "detected"
+  },
+  {
+   "index": 9,
+   "time": 6.348760036607058,
+   "sample": 279980,
+   "bar": 3,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635117,
+   "src": "detected"
+  },
+  {
+   "index": 10,
+   "time": 7.015436546779426,
+   "sample": 309381,
+   "bar": 3,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635123,
+   "src": "detected"
+  },
+  {
+   "index": 11,
+   "time": 7.682113056951794,
+   "sample": 338781,
+   "bar": 3,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 12,
+   "time": 8.348789567124161,
+   "sample": 368182,
+   "bar": 4,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635117,
+   "src": "detected"
+  },
+  {
+   "index": 13,
+   "time": 9.01546607729653,
+   "sample": 397582,
+   "bar": 4,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 14,
+   "time": 9.682142587468896,
+   "sample": 426982,
+   "bar": 4,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 15,
+   "time": 10.348819097641265,
+   "sample": 456383,
+   "bar": 4,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 16,
+   "time": 11.015495607813634,
+   "sample": 485783,
+   "bar": 5,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 17,
+   "time": 11.682172117986,
+   "sample": 515184,
+   "bar": 5,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 18,
+   "time": 12.348848628158368,
+   "sample": 544584,
+   "bar": 5,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 19,
+   "time": 13.015525138330737,
+   "sample": 573985,
+   "bar": 5,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 20,
+   "time": 13.682201648503106,
+   "sample": 603385,
+   "bar": 6,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 21,
+   "time": 14.348878158675472,
+   "sample": 632786,
+   "bar": 6,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 22,
+   "time": 15.015554668847841,
+   "sample": 662186,
+   "bar": 6,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 23,
+   "time": 15.68223117902021,
+   "sample": 691586,
+   "bar": 6,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 24,
+   "time": 16.348907689192576,
+   "sample": 720987,
+   "bar": 7,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 25,
+   "time": 17.015584199364945,
+   "sample": 750387,
+   "bar": 7,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 26,
+   "time": 17.682260709537314,
+   "sample": 779788,
+   "bar": 7,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 27,
+   "time": 18.348937219709683,
+   "sample": 809188,
+   "bar": 7,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 28,
+   "time": 19.01561372988205,
+   "sample": 838589,
+   "bar": 8,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 29,
+   "time": 19.682290240054417,
+   "sample": 867989,
+   "bar": 8,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 30,
+   "time": 20.348966750226786,
+   "sample": 897389,
+   "bar": 8,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 31,
+   "time": 21.015643260399152,
+   "sample": 926790,
+   "bar": 8,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 32,
+   "time": 21.68231977057152,
+   "sample": 956190,
+   "bar": 9,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 33,
+   "time": 22.34899628074389,
+   "sample": 985591,
+   "bar": 9,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 34,
+   "time": 23.015672790916256,
+   "sample": 1014991,
+   "bar": 9,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 35,
+   "time": 23.682349301088625,
+   "sample": 1044392,
+   "bar": 9,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 36,
+   "time": 24.349025811260994,
+   "sample": 1073792,
+   "bar": 10,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 37,
+   "time": 25.01570232143336,
+   "sample": 1103192,
+   "bar": 10,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 38,
+   "time": 25.682378831605728,
+   "sample": 1132593,
+   "bar": 10,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 39,
+   "time": 26.349055341778097,
+   "sample": 1161993,
+   "bar": 10,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 40,
+   "time": 27.015731851950466,
+   "sample": 1191394,
+   "bar": 11,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 41,
+   "time": 27.682408362122832,
+   "sample": 1220794,
+   "bar": 11,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 42,
+   "time": 28.3490848722952,
+   "sample": 1250195,
+   "bar": 11,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 43,
+   "time": 29.01576138246757,
+   "sample": 1279595,
+   "bar": 11,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 44,
+   "time": 29.682437892639935,
+   "sample": 1308996,
+   "bar": 12,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "interpolated"
+  },
+  {
+   "index": 45,
+   "time": 30.349114402812305,
+   "sample": 1338396,
+   "bar": 12,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 46,
+   "time": 31.015790912984674,
+   "sample": 1367796,
+   "bar": 12,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 47,
+   "time": 31.68246742315704,
+   "sample": 1397197,
+   "bar": 12,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635177,
+   "src": "detected"
+  },
+  {
+   "index": 48,
+   "time": 32.3491439333294,
+   "sample": 1426597,
+   "bar": 13,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635128,
+   "src": "detected"
+  },
+  {
+   "index": 49,
+   "time": 33.015820443501774,
+   "sample": 1455998,
+   "bar": 13,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 50,
+   "time": 33.68249695367414,
+   "sample": 1485398,
+   "bar": 13,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 51,
+   "time": 34.34917346384651,
+   "sample": 1514799,
+   "bar": 13,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 52,
+   "time": 35.01584997401888,
+   "sample": 1544199,
+   "bar": 14,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 53,
+   "time": 35.68252648419124,
+   "sample": 1573599,
+   "bar": 14,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 54,
+   "time": 36.349202994363615,
+   "sample": 1603000,
+   "bar": 14,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 55,
+   "time": 37.01587950453598,
+   "sample": 1632400,
+   "bar": 14,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 56,
+   "time": 37.68255601470835,
+   "sample": 1661801,
+   "bar": 15,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 57,
+   "time": 38.34923252488072,
+   "sample": 1691201,
+   "bar": 15,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 58,
+   "time": 39.015909035053085,
+   "sample": 1720602,
+   "bar": 15,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 59,
+   "time": 39.68258554522545,
+   "sample": 1750002,
+   "bar": 15,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 60,
+   "time": 40.34926205539782,
+   "sample": 1779402,
+   "bar": 16,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 61,
+   "time": 41.01593856557019,
+   "sample": 1808803,
+   "bar": 16,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 62,
+   "time": 41.682615075742554,
+   "sample": 1838203,
+   "bar": 16,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 63,
+   "time": 42.349291585914926,
+   "sample": 1867604,
+   "bar": 16,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 64,
+   "time": 43.01596809608729,
+   "sample": 1897004,
+   "bar": 17,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 65,
+   "time": 43.68264460625966,
+   "sample": 1926405,
+   "bar": 17,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 66,
+   "time": 44.34932111643203,
+   "sample": 1955805,
+   "bar": 17,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 67,
+   "time": 45.015997626604396,
+   "sample": 1985205,
+   "bar": 17,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 68,
+   "time": 45.68267413677676,
+   "sample": 2014606,
+   "bar": 18,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 69,
+   "time": 46.349350646949134,
+   "sample": 2044006,
+   "bar": 18,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 70,
+   "time": 47.0160271571215,
+   "sample": 2073407,
+   "bar": 18,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 71,
+   "time": 47.682703667293865,
+   "sample": 2102807,
+   "bar": 18,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 72,
+   "time": 48.34938017746624,
+   "sample": 2132208,
+   "bar": 19,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 73,
+   "time": 49.0160566876386,
+   "sample": 2161608,
+   "bar": 19,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 74,
+   "time": 49.68273319781097,
+   "sample": 2191009,
+   "bar": 19,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 75,
+   "time": 50.34940970798334,
+   "sample": 2220409,
+   "bar": 19,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 76,
+   "time": 51.016086218155706,
+   "sample": 2249809,
+   "bar": 20,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 77,
+   "time": 51.68276272832807,
+   "sample": 2279210,
+   "bar": 20,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 78,
+   "time": 52.349439238500445,
+   "sample": 2308610,
+   "bar": 20,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 79,
+   "time": 53.01611574867281,
+   "sample": 2338011,
+   "bar": 20,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 80,
+   "time": 53.68279225884518,
+   "sample": 2367411,
+   "bar": 21,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 81,
+   "time": 54.34946876901755,
+   "sample": 2396812,
+   "bar": 21,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 82,
+   "time": 55.016145279189914,
+   "sample": 2426212,
+   "bar": 21,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 83,
+   "time": 55.682821789362286,
+   "sample": 2455612,
+   "bar": 21,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 84,
+   "time": 56.34949829953465,
+   "sample": 2485013,
+   "bar": 22,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 85,
+   "time": 57.01617480970702,
+   "sample": 2514413,
+   "bar": 22,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 86,
+   "time": 57.68285131987939,
+   "sample": 2543814,
+   "bar": 22,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 87,
+   "time": 58.349527830051755,
+   "sample": 2573214,
+   "bar": 22,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 88,
+   "time": 59.01620434022412,
+   "sample": 2602615,
+   "bar": 23,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 89,
+   "time": 59.682880850396494,
+   "sample": 2632015,
+   "bar": 23,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 90,
+   "time": 60.34955736056886,
+   "sample": 2661415,
+   "bar": 23,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 91,
+   "time": 61.016233870741225,
+   "sample": 2690816,
+   "bar": 23,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 92,
+   "time": 61.6829103809136,
+   "sample": 2720216,
+   "bar": 24,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 93,
+   "time": 62.34958689108596,
+   "sample": 2749617,
+   "bar": 24,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 94,
+   "time": 63.01626340125833,
+   "sample": 2779017,
+   "bar": 24,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 95,
+   "time": 63.6829399114307,
+   "sample": 2808418,
+   "bar": 24,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 96,
+   "time": 64.34961642160306,
+   "sample": 2837818,
+   "bar": 25,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635104,
+   "src": "detected"
+  },
+  {
+   "index": 97,
+   "time": 65.01629293177544,
+   "sample": 2867219,
+   "bar": 25,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 98,
+   "time": 65.6829694419478,
+   "sample": 2896619,
+   "bar": 25,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 99,
+   "time": 66.34964595212017,
+   "sample": 2926019,
+   "bar": 25,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 100,
+   "time": 67.01632246229254,
+   "sample": 2955420,
+   "bar": 26,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 101,
+   "time": 67.6829989724649,
+   "sample": 2984820,
+   "bar": 26,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 102,
+   "time": 68.34967548263728,
+   "sample": 3014221,
+   "bar": 26,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 103,
+   "time": 69.01635199280965,
+   "sample": 3043621,
+   "bar": 26,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 104,
+   "time": 69.68302850298201,
+   "sample": 3073022,
+   "bar": 27,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 105,
+   "time": 70.34970501315438,
+   "sample": 3102422,
+   "bar": 27,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 106,
+   "time": 71.01638152332674,
+   "sample": 3131822,
+   "bar": 27,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 107,
+   "time": 71.68305803349911,
+   "sample": 3161223,
+   "bar": 27,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 108,
+   "time": 72.34973454367149,
+   "sample": 3190623,
+   "bar": 28,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 109,
+   "time": 73.01641105384385,
+   "sample": 3220024,
+   "bar": 28,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 110,
+   "time": 73.68308756401622,
+   "sample": 3249424,
+   "bar": 28,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 111,
+   "time": 74.34976407418858,
+   "sample": 3278825,
+   "bar": 28,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 112,
+   "time": 75.01644058436095,
+   "sample": 3308225,
+   "bar": 29,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 113,
+   "time": 75.68311709453332,
+   "sample": 3337625,
+   "bar": 29,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 114,
+   "time": 76.3497936047057,
+   "sample": 3367026,
+   "bar": 29,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 115,
+   "time": 77.01647011487806,
+   "sample": 3396426,
+   "bar": 29,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 116,
+   "time": 77.68314662505043,
+   "sample": 3425827,
+   "bar": 30,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 117,
+   "time": 78.34982313522279,
+   "sample": 3455227,
+   "bar": 30,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 118,
+   "time": 79.01649964539516,
+   "sample": 3484628,
+   "bar": 30,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 119,
+   "time": 79.68317615556752,
+   "sample": 3514028,
+   "bar": 30,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 120,
+   "time": 80.3498526657399,
+   "sample": 3543429,
+   "bar": 31,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 121,
+   "time": 81.01652917591227,
+   "sample": 3572829,
+   "bar": 31,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 122,
+   "time": 81.68320568608463,
+   "sample": 3602229,
+   "bar": 31,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 123,
+   "time": 82.349882196257,
+   "sample": 3631630,
+   "bar": 31,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 124,
+   "time": 83.01655870642936,
+   "sample": 3661030,
+   "bar": 32,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 125,
+   "time": 83.68323521660173,
+   "sample": 3690431,
+   "bar": 32,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 126,
+   "time": 84.34991172677411,
+   "sample": 3719831,
+   "bar": 32,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 127,
+   "time": 85.01658823694648,
+   "sample": 3749232,
+   "bar": 32,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 128,
+   "time": 85.68326474711884,
+   "sample": 3778632,
+   "bar": 33,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 129,
+   "time": 86.3499412572912,
+   "sample": 3808032,
+   "bar": 33,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 130,
+   "time": 87.01661776746357,
+   "sample": 3837433,
+   "bar": 33,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 131,
+   "time": 87.68329427763595,
+   "sample": 3866833,
+   "bar": 33,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 132,
+   "time": 88.34997078780832,
+   "sample": 3896234,
+   "bar": 34,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 133,
+   "time": 89.01664729798068,
+   "sample": 3925634,
+   "bar": 34,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 134,
+   "time": 89.68332380815305,
+   "sample": 3955035,
+   "bar": 34,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 135,
+   "time": 90.35000031832541,
+   "sample": 3984435,
+   "bar": 34,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 136,
+   "time": 91.01667682849778,
+   "sample": 4013835,
+   "bar": 35,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 137,
+   "time": 91.68335333867016,
+   "sample": 4043236,
+   "bar": 35,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 138,
+   "time": 92.35002984884252,
+   "sample": 4072636,
+   "bar": 35,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 139,
+   "time": 93.01670635901489,
+   "sample": 4102037,
+   "bar": 35,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 140,
+   "time": 93.68338286918726,
+   "sample": 4131437,
+   "bar": 36,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 141,
+   "time": 94.35005937935962,
+   "sample": 4160838,
+   "bar": 36,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 142,
+   "time": 95.01673588953199,
+   "sample": 4190238,
+   "bar": 36,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 143,
+   "time": 95.68341239970437,
+   "sample": 4219638,
+   "bar": 36,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 144,
+   "time": 96.35008890987673,
+   "sample": 4249039,
+   "bar": 37,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 145,
+   "time": 97.0167654200491,
+   "sample": 4278439,
+   "bar": 37,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 146,
+   "time": 97.68344193022146,
+   "sample": 4307840,
+   "bar": 37,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 147,
+   "time": 98.35011844039383,
+   "sample": 4337240,
+   "bar": 37,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 148,
+   "time": 99.0167949505662,
+   "sample": 4366641,
+   "bar": 38,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 149,
+   "time": 99.68347146073857,
+   "sample": 4396041,
+   "bar": 38,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 150,
+   "time": 100.35014797091094,
+   "sample": 4425442,
+   "bar": 38,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 151,
+   "time": 101.0168244810833,
+   "sample": 4454842,
+   "bar": 38,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 152,
+   "time": 101.68350099125567,
+   "sample": 4484242,
+   "bar": 39,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 153,
+   "time": 102.35017750142804,
+   "sample": 4513643,
+   "bar": 39,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 154,
+   "time": 103.0168540116004,
+   "sample": 4543043,
+   "bar": 39,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 155,
+   "time": 103.68353052177278,
+   "sample": 4572444,
+   "bar": 39,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 156,
+   "time": 104.35020703194515,
+   "sample": 4601844,
+   "bar": 40,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 157,
+   "time": 105.01688354211751,
+   "sample": 4631245,
+   "bar": 40,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 158,
+   "time": 105.68356005228988,
+   "sample": 4660645,
+   "bar": 40,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 159,
+   "time": 106.35023656246224,
+   "sample": 4690045,
+   "bar": 40,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 160,
+   "time": 107.01691307263462,
+   "sample": 4719446,
+   "bar": 41,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 161,
+   "time": 107.68358958280699,
+   "sample": 4748846,
+   "bar": 41,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 162,
+   "time": 108.35026609297935,
+   "sample": 4778247,
+   "bar": 41,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 163,
+   "time": 109.01694260315172,
+   "sample": 4807647,
+   "bar": 41,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 164,
+   "time": 109.68361911332408,
+   "sample": 4837048,
+   "bar": 42,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 165,
+   "time": 110.35029562349645,
+   "sample": 4866448,
+   "bar": 42,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 166,
+   "time": 111.01697213366883,
+   "sample": 4895848,
+   "bar": 42,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 167,
+   "time": 111.6836486438412,
+   "sample": 4925249,
+   "bar": 42,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 168,
+   "time": 112.35032515401356,
+   "sample": 4954649,
+   "bar": 43,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 169,
+   "time": 113.01700166418593,
+   "sample": 4984050,
+   "bar": 43,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 170,
+   "time": 113.68367817435829,
+   "sample": 5013450,
+   "bar": 43,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 171,
+   "time": 114.35035468453066,
+   "sample": 5042851,
+   "bar": 43,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 172,
+   "time": 115.01703119470304,
+   "sample": 5072251,
+   "bar": 44,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 173,
+   "time": 115.6837077048754,
+   "sample": 5101652,
+   "bar": 44,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 174,
+   "time": 116.35038421504777,
+   "sample": 5131052,
+   "bar": 44,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 175,
+   "time": 117.01706072522013,
+   "sample": 5160452,
+   "bar": 44,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 176,
+   "time": 117.6837372353925,
+   "sample": 5189853,
+   "bar": 45,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 177,
+   "time": 118.35041374556486,
+   "sample": 5219253,
+   "bar": 45,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 178,
+   "time": 119.01709025573724,
+   "sample": 5248654,
+   "bar": 45,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 179,
+   "time": 119.68376676590961,
+   "sample": 5278054,
+   "bar": 45,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 180,
+   "time": 120.35044327608198,
+   "sample": 5307455,
+   "bar": 46,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 181,
+   "time": 121.01711978625434,
+   "sample": 5336855,
+   "bar": 46,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 182,
+   "time": 121.6837962964267,
+   "sample": 5366255,
+   "bar": 46,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 183,
+   "time": 122.35047280659907,
+   "sample": 5395656,
+   "bar": 46,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 184,
+   "time": 123.01714931677145,
+   "sample": 5425056,
+   "bar": 47,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 185,
+   "time": 123.68382582694382,
+   "sample": 5454457,
+   "bar": 47,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 186,
+   "time": 124.35050233711618,
+   "sample": 5483857,
+   "bar": 47,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 187,
+   "time": 125.01717884728855,
+   "sample": 5513258,
+   "bar": 47,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 188,
+   "time": 125.68385535746091,
+   "sample": 5542658,
+   "bar": 48,
+   "position": 1,
+   "is_downbeat": true,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "detected"
+  },
+  {
+   "index": 189,
+   "time": 126.35053186763328,
+   "sample": 5572058,
+   "bar": 48,
+   "position": 2,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 190,
+   "time": 127.01720837780566,
+   "sample": 5601459,
+   "bar": 48,
+   "position": 3,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635056,
+   "src": "detected"
+  },
+  {
+   "index": 191,
+   "time": 127.68388488797802,
+   "sample": 5630859,
+   "bar": 48,
+   "position": 4,
+   "is_downbeat": false,
+   "local_tempo_bpm": 89.99867114635153,
+   "src": "interpolated"
+  }
+ ],
+ "downbeats": [
+  0.3486714450557461,
+  3.015377485745218,
+  5.68208352643469,
+  8.348789567124161,
+  11.015495607813634,
+  13.682201648503106,
+  16.348907689192576,
+  19.01561372988205,
+  21.68231977057152,
+  24.349025811260994,
+  27.015731851950466,
+  29.682437892639935,
+  32.3491439333294,
+  35.01584997401888,
+  37.68255601470835,
+  40.34926205539782,
+  43.01596809608729,
+  45.68267413677676,
+  48.34938017746624,
+  51.016086218155706,
+  53.68279225884518,
+  56.34949829953465,
+  59.01620434022412,
+  61.6829103809136,
+  64.34961642160306,
+  67.01632246229254,
+  69.68302850298201,
+  72.34973454367149,
+  75.01644058436095,
+  77.68314662505043,
+  80.3498526657399,
+  83.01655870642936,
+  85.68326474711884,
+  88.34997078780832,
+  91.01667682849778,
+  93.68338286918726,
+  96.35008890987673,
+  99.0167949505662,
+  101.68350099125567,
+  104.35020703194515,
+  107.01691307263462,
+  109.68361911332408,
+  112.35032515401356,
+  115.01703119470304,
+  117.6837372353925,
+  120.35044327608198,
+  123.01714931677145,
+  125.68385535746091
+ ],
+ "extrapolated_beats": [],
+ "irregular_bars": [],
+ "warnings": [
+  "1 trailing beat(s) added by extending the last segment (onset-supported)."
+ ],
+ "analysis": {
+  "tracker": "beat_this final0 (cpu)",
+  "refinement": {
+   "applied": true,
+   "delta_ms": [
+    -15.0
+   ],
+   "bias_ms": 4.0,
+   "band": "full",
+   "mode": "per-segment"
+  },
+  "runtime_s": 0.44,
+  "stages_s": {
+   "beat_tracker_s": 15.38,
+   "grid_s": 0.01,
+   "refine_s": 0.01
+  },
+  "code_version": "0.1.0",
+  "phases": [
+   0
+  ],
+  "raw_beats": 192,
+  "p95_resid_ms": 15.27
+ }
+}

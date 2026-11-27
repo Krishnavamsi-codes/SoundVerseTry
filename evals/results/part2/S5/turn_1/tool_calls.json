@@ -1,0 +1,21 @@
+[
+ {
+  "tool": "apply_edits",
+  "args": {
+   "ops": [
+    {
+     "op": "remove",
+     "range": {
+      "kind": "absolute",
+      "unit": "beat",
+      "start": 0,
+      "end": 8
+     }
+    }
+   ],
+   "interpretation": "remove the stated range.",
+   "alternative_readings": []
+  },
+  "provider": "rule-based-standin"
+ }
+]

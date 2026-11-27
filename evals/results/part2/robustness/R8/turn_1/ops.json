@@ -1,0 +1,16 @@
+[
+ {
+  "op": "copy",
+  "range": {
+   "kind": "absolute",
+   "unit": "bar",
+   "start": 3,
+   "end": null
+  },
+  "to": {
+   "unit": "beat",
+   "index": -1,
+   "side": "before"
+  }
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "beat_start": 124,
+  "beat_end": 128,
+  "bar_start": 32,
+  "bar_end": 32,
+  "t_start": 62.30075115986654,
+  "t_end": 64.29737500000003,
+  "s_start": 2990436,
+  "s_end": 3086274,
+  "n_beats": 4,
+  "notes": [
+   "before the tempo change at bar 33 (120.00 -> 127.99 BPM)"
+  ]
+ }
+]

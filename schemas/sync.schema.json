@@ -1,0 +1,94 @@
+{
+  "properties": {
+    "a_file": {
+      "title": "A File",
+      "type": "string"
+    },
+    "b_file": {
+      "title": "B File",
+      "type": "string"
+    },
+    "tempo_a": {
+      "title": "Tempo A",
+      "type": "number"
+    },
+    "tempo_b": {
+      "title": "Tempo B",
+      "type": "number"
+    },
+    "playback_rate": {
+      "title": "Playback Rate",
+      "type": "number"
+    },
+    "stretch_ratio": {
+      "title": "Stretch Ratio",
+      "type": "number"
+    },
+    "octave_relation": {
+      "title": "Octave Relation",
+      "type": "string"
+    },
+    "a_start_bar": {
+      "title": "A Start Bar",
+      "type": "integer"
+    },
+    "b_start_bar": {
+      "title": "B Start Bar",
+      "type": "integer"
+    },
+    "a_start_s": {
+      "title": "A Start S",
+      "type": "number"
+    },
+    "b_start_s": {
+      "title": "B Start S",
+      "type": "number"
+    },
+    "offset_s": {
+      "title": "Offset S",
+      "type": "number"
+    },
+    "duration_s": {
+      "title": "Duration S",
+      "type": "number"
+    },
+    "method": {
+      "default": "rubberband R3 segmented time map (pylibrb)",
+      "title": "Method",
+      "type": "string"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {},
+      "title": "Files",
+      "type": "object"
+    }
+  },
+  "required": [
+    "a_file",
+    "b_file",
+    "tempo_a",
+    "tempo_b",
+    "playback_rate",
+    "stretch_ratio",
+    "octave_relation",
+    "a_start_bar",
+    "b_start_bar",
+    "a_start_s",
+    "b_start_s",
+    "offset_s",
+    "duration_s"
+  ],
+  "title": "SyncResult",
+  "type": "object"
+}

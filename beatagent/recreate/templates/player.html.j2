@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--line:#d9dde6;--acc:#2f6fed;--card:#f5f6fa}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#e8ebf2;--line:#2a3040;--acc:#6ea0ff;--card:#1b2030}}
+body{margin:0;padding:16px;font:14px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:16px;margin:0 0 4px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+input[type=number]{width:70px;font:inherit;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.trk{display:grid;grid-template-columns:90px auto auto 1fr 52px;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--card)}
+.muted{opacity:.65;font-size:12px}
+@media (max-width:560px){.trk{grid-template-columns:auto auto auto}.trk b{grid-column:1/-1}.trk input[type=range]{grid-column:1/-1}}
+</style></head>
+<body>
+<h1>{{ title }}</h1>
+<div class="muted">Synthesised live with the Web Audio API from a transcribed score — no samples, no network.</div>
+<div class="row"><button id="play" class="primary">▶ Play (click to start audio)</button><label>BPM <input id="bpm" type="number" min="40" max="240" step="0.1"></label><span id="loopctr" class="muted"></span></div>
+<div id="mixer"></div>
+<script type="application/json" id="score">{{ score_json|safe }}</script>
+<script>{{ engine_js|safe }}</script>
+<script>
+(function(){
+  var score = JSON.parse(document.getElementById('score').textContent); BeatAgent.init(score);
+  var $ = function(i){return document.getElementById(i)}, bpm=$('bpm'); bpm.value = score.tempo_bpm;
+  bpm.onchange = function(){ var v=Math.min(240,Math.max(40,parseFloat(bpm.value)||score.tempo_bpm)); bpm.value=v; BeatAgent.bpm=v; };
+  $('play').onclick = function(){ if(BeatAgent.playing()){BeatAgent.stop(); $('play').textContent='▶ Play (click to start audio)';} else {BeatAgent.play(); $('play').textContent='■ Stop';} };
+  var mx=$('mixer');
+  score.tracks.forEach(function(t){
+    var d=document.createElement('div'); d.className='trk';
+    d.innerHTML='<b></b><label><input type="checkbox" data-k="mute"> mute</label><label><input type="checkbox" data-k="solo"> solo</label><input type="range" min="-40" max="6" step="0.5" data-k="gain"><span class="muted"></span>';
+    d.querySelector('b').textContent=t.id; var g=d.querySelector('[data-k=gain]'), lab=d.querySelector('span');
+    g.value=t.gain_db||0; lab.textContent=(+g.value).toFixed(1)+' dB'; d.querySelector('[data-k=mute]').checked=!!t.mute; d.querySelector('[data-k=solo]').checked=!!t.solo;
+    d.addEventListener('input',function(e){ var k=e.target.dataset.k; if(k==='gain'){t.gain_db=+e.target.value; lab.textContent=t.gain_db.toFixed(1)+' dB';} else t[k]=e.target.checked; BeatAgent.syncMixer(); });
+    mx.appendChild(d);
+  });
+})();
+</script></body></html>

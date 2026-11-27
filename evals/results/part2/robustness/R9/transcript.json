@@ -1,0 +1,8 @@
+[
+ {
+  "user": "remove bar 0",
+  "assistant": "Bar range: this track has bars 1-84 (this track has no pickup bar 0); bar 0 is out of range.",
+  "kind": "error",
+  "ops": []
+ }
+]

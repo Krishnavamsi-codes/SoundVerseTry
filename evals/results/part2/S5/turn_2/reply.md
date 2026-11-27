@@ -1,0 +1,1 @@
+Bar range: this track has bars 1-82 (this track has no pickup bar 0); bars 200-210 are out of range.

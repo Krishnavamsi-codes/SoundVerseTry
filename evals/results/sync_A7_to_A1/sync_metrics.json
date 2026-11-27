@@ -1,0 +1,62 @@
+{
+ "sync": {
+  "a_file": "A1.wav",
+  "b_file": "A7.wav",
+  "tempo_a": 123.99780948300689,
+  "tempo_b": 127.99670318755757,
+  "playback_rate": 0.9687578382492322,
+  "stretch_ratio": 1.0322497124846282,
+  "octave_relation": "1:1",
+  "a_start_bar": 33,
+  "b_start_bar": 1,
+  "a_start_s": 62.14400130513636,
+  "b_start_s": 0.3679899891775174,
+  "offset_s": 61.76414374461064,
+  "duration_s": 60.0,
+  "method": "rubberband R3 segmented time map (pylibrb)",
+  "warnings": [],
+  "files": {
+   "sync_A": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\sync_A7_to_A1\\sync_A.flac",
+   "sync_B_stretched": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\sync_A7_to_A1\\sync_B_stretched.flac",
+   "sync_mix": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\sync_A7_to_A1\\sync_mix.flac",
+   "sync_split": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\sync_A7_to_A1\\sync_split.flac"
+  }
+ },
+ "metrics": {
+  "n_kicks_measured": 62,
+  "n_beats_in_window": 120,
+  "n_excluded_no_kick_in_A_or_B": 58,
+  "detector": "matched filter, <= 250 Hz zero-phase, template from unstretched audio at the exact reference beats; kick present iff peak normalised correlation >= 0.5",
+  "detector_bias_A1_ms": -0.010123140356199656,
+  "detector_bias_A7_ms": -0.009201120125368334,
+  "detector_unstretched_max_abs_ms_A1": 0.02954334162552641,
+  "detector_unstretched_max_abs_ms_A7": 0.023504438622978796,
+  "raw": {
+   "median_abs_ms": 1.2983322267325903,
+   "max_abs_ms": 8.750705128452552,
+   "p95_abs_ms": 6.498380671768355,
+   "signed_median_ms": 1.2299518121334785,
+   "target_median<=5ms": true,
+   "target_max<=15ms": true
+  },
+  "bias_corrected": {
+   "median_abs_ms": 1.297410206501759,
+   "max_abs_ms": 8.751627148683383,
+   "p95_abs_ms": 6.499302691999186,
+   "signed_median_ms": 1.2290297919026472,
+   "target_median<=5ms": true,
+   "target_max<=15ms": true
+  },
+  "self_check_A_vs_A_max_abs_ms": 0.0,
+  "stretch_vs_mapped_truth_ms": {
+   "median_abs": 0.8908987254123701,
+   "max_abs": 9.558866736046667
+  },
+  "retracked_downbeats_B_vs_A_ms": {
+   "median_abs": 20.000000000003126,
+   "max_abs": 960.0000000000009,
+   "n": 36,
+   "note": "Beat This! frames are 20 ms; an offset of 0-20 ms is within tracker resolution"
+  }
+ }
+}

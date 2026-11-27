@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "apply_edits",
+  "args": {
+   "ops": [
+    {
+     "op": "move",
+     "range": {
+      "kind": "absolute",
+      "unit": "bar",
+      "start": 9,
+      "end": 12
+     },
+     "to": {
+      "unit": "beat",
+      "index": 0,
+      "side": "before"
+     }
+    }
+   ],
+   "interpretation": "move the section to the stated position.",
+   "alternative_readings": []
+  },
+  "provider": "rule-based-standin"
+ }
+]

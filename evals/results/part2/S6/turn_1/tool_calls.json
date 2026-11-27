@@ -1,0 +1,11 @@
+[
+ {
+  "tool": "sync_tracks",
+  "args": {
+   "master_id": "A1",
+   "slave_id": "A7",
+   "a_start_bar": 33
+  },
+  "provider": "rule-based-standin"
+ }
+]

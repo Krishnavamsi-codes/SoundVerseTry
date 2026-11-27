@@ -1,0 +1,16 @@
+[
+ {
+  "op": "move",
+  "range": {
+   "kind": "absolute",
+   "unit": "bar",
+   "start": 9,
+   "end": 12
+  },
+  "to": {
+   "unit": "beat",
+   "index": 0,
+   "side": "before"
+  }
+ }
+]

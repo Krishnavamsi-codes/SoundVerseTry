@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beatagent"
+version = "0.1.0"
+description = "Beat Agent: beat-grid audio editing where the LLM interprets and code measures"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "soundfile",
+    "soxr",
+    "pydantic>=2",
+    "python-dotenv",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["beatagent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+markers = ["slow: needs headless Chromium (Playwright)"]

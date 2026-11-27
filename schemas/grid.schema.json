@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "Beat": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "time": {
+          "title": "Time",
+          "type": "number"
+        },
+        "sample": {
+          "title": "Sample",
+          "type": "integer"
+        },
+        "bar": {
+          "title": "Bar",
+          "type": "integer"
+        },
+        "position": {
+          "title": "Position",
+          "type": "integer"
+        },
+        "is_downbeat": {
+          "title": "Is Downbeat",
+          "type": "boolean"
+        },
+        "local_tempo_bpm": {
+          "title": "Local Tempo Bpm",
+          "type": "number"
+        },
+        "src": {
+          "default": "detected",
+          "title": "Src",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "time",
+        "sample",
+        "bar",
+        "position",
+        "is_downbeat",
+        "local_tempo_bpm"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "Segment": {
+      "properties": {
+        "start_beat": {
+          "title": "Start Beat",
+          "type": "integer"
+        },
+        "end_beat": {
+          "title": "End Beat",
+          "type": "integer"
+        },
+        "start_s": {
+          "title": "Start S",
+          "type": "number"
+        },
+        "end_s": {
+          "title": "End S",
+          "type": "number"
+        },
+        "tempo_bpm": {
+          "title": "Tempo Bpm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_beat",
+        "end_beat",
+        "start_s",
+        "end_s",
+        "tempo_bpm"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "TempoChange": {
+      "properties": {
+        "beat": {
+          "title": "Beat",
+          "type": "integer"
+        },
+        "bar": {
+          "title": "Bar",
+          "type": "integer"
+        },
+        "time": {
+          "title": "Time",
+          "type": "number"
+        },
+        "from_bpm": {
+          "title": "From Bpm",
+          "type": "number"
+        },
+        "to_bpm": {
+          "title": "To Bpm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "beat",
+        "bar",
+        "time",
+        "from_bpm",
+        "to_bpm"
+      ],
+      "title": "TempoChange",
+      "type": "object"
+    },
+    "TimeSig": {
+      "properties": {
+        "string": {
+          "default": "4/4",
+          "title": "String",
+          "type": "string"
+        },
+        "beats_per_bar": {
+          "default": 4,
+          "title": "Beats Per Bar",
+          "type": "integer"
+        },
+        "meter_note": {
+          "default": "",
+          "title": "Meter Note",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "title": "TimeSig",
+      "type": "object"
+    },
+    "Track": {
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "duration_s": {
+          "title": "Duration S",
+          "type": "number"
+        },
+        "sample_rate": {
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "channels": {
+          "title": "Channels",
+          "type": "integer"
+        },
+        "subtype": {
+          "title": "Subtype",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "duration_s",
+        "sample_rate",
+        "channels",
+        "subtype"
+      ],
+      "title": "Track",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "track": {
+      "$ref": "#/$defs/Track"
+    },
+    "conventions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Conventions",
+      "type": "object"
+    },
+    "tempo_bpm": {
+      "title": "Tempo Bpm",
+      "type": "number"
+    },
+    "tempo_type": {
+      "enum": [
+        "constant",
+        "piecewise",
+        "variable"
+      ],
+      "title": "Tempo Type",
+      "type": "string"
+    },
+    "segments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "tempo_changes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TempoChange"
+      },
+      "title": "Tempo Changes",
+      "type": "array"
+    },
+    "time_signature": {
+      "$ref": "#/$defs/TimeSig",
+      "default": {
+        "string": "4/4",
+        "beats_per_bar": 4,
+        "meter_note": "",
+        "confidence": 0.0
+      }
+    },
+    "confidence": {
+      "default": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "confidence_components": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "default": {},
+      "title": "Confidence Components",
+      "type": "object"
+    },
+    "grid_start_s": {
+      "default": 0.0,
+      "title": "Grid Start S",
+      "type": "number"
+    },
+    "grid_end_s": {
+      "default": 0.0,
+      "title": "Grid End S",
+      "type": "number"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/Beat"
+      },
+      "title": "Beats",
+      "type": "array"
+    },
+    "downbeats": {
+      "default": [],
+      "items": {
+        "type": "number"
+      },
+      "title": "Downbeats",
+      "type": "array"
+    },
+    "extrapolated_beats": {
+      "default": [],
+      "items": {
+        "type": "number"
+      },
+      "title": "Extrapolated Beats",
+      "type": "array"
+    },
+    "irregular_bars": {
+      "default": [],
+      "items": {
+        "type": "integer"
+      },
+      "title": "Irregular Bars",
+      "type": "array"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "analysis": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Analysis",
+      "type": "object"
+    }
+  },
+  "required": [
+    "track",
+    "tempo_bpm",
+    "tempo_type",
+    "beats"
+  ],
+  "title": "Grid",
+  "type": "object"
+}

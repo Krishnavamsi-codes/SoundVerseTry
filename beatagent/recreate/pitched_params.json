@@ -1,0 +1,14 @@
+{
+ "bass": {
+  "onset_thr": 0.65,
+  "frame_thr": 0.3,
+  "min_amp": 0.55,
+  "_dev_f": 0.9756
+ },
+ "keys": {
+  "onset_thr": 0.65,
+  "frame_thr": 0.3,
+  "min_amp": 0.55,
+  "_dev_f": 1.0
+ }
+}

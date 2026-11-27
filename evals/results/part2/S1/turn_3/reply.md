@@ -1,0 +1,2 @@
+Undid: **Understood as:** fade out (equal-power) over beats 752–759 (8 beats) (bars 189–190, 6:04.085–6:09.436) (everything after it is silenced).
+**Result:** version 1, 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.

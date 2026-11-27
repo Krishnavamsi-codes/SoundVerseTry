@@ -1,0 +1,29 @@
+{
+  "per_clip": {
+    "A1": {
+      "low": -1.0,
+      "full": 4.0
+    },
+    "A2": {
+      "low": 0.0,
+      "full": 3.5
+    },
+    "A4": {
+      "low": 0.0,
+      "full": 4.0
+    },
+    "A5": {
+      "low": -0.5,
+      "full": 4.0
+    },
+    "A6": {
+      "low": -0.5,
+      "full": 3.5
+    },
+    "A7": {
+      "low": 22.5,
+      "full": 4.0
+    }
+  },
+  "note": "ms; see evals/calibrate.py"
+}

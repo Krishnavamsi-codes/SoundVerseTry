@@ -1,0 +1,8 @@
+[
+ {
+  "user": "repeat beat 10\u20135",
+  "assistant": "The start beat (10) is after the end beat (5).",
+  "kind": "error",
+  "ops": []
+ }
+]
