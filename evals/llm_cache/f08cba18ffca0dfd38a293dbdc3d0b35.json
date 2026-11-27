@@ -1,0 +1,1 @@
+{"tool": "get_sections", "args": {}, "tool_use_id": "call_12009548690402776448", "usage": {"input_tokens": 6112, "output_tokens": 10}, "provider": "gemini:gemini-flash-lite-latest"}

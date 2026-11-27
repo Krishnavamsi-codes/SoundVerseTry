@@ -6,8 +6,8 @@
     {
      "range": {
       "unit": "bar",
-      "kind": "absolute",
       "start": 0,
+      "kind": "absolute",
       "end": 0
      },
      "op": "remove"
@@ -15,5 +15,11 @@
    ]
   },
   "provider": "gemini:gemini-flash-lite-latest"
+ },
+ {
+  "tool": "code_correction",
+  "fixes": [
+   "code read 'bar 0' from your sentence and replaced the model's range"
+  ]
  }
 ]

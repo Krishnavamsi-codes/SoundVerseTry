@@ -7,12 +7,12 @@
  {
   "tool": "ask_clarification",
   "args": {
-   "question": "Which of these sections would you like to enhance or modify?",
    "options": [
     "Bars 49-64",
     "Bars 97-112",
     "Bars 161-176"
-   ]
+   ],
+   "question": "Which of these sections would you like to enhance or modify?"
   },
   "provider": "ollama:qwen3:8b"
  }

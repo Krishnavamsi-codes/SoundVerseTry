@@ -1,0 +1,1 @@
+{"tool": "apply_edits", "args": {"ops": [{"range": {"end": 0, "kind": "absolute", "unit": "bar", "start": 0}, "op": "remove"}], "interpretation": "Remove bar 0 from the active track."}, "tool_use_id": "call_294923680052424162", "usage": {"input_tokens": 6106, "output_tokens": 57}, "provider": "gemini:gemini-flash-lite-latest"}

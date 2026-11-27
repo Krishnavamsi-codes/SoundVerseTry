@@ -4,21 +4,27 @@
   "args": {
    "ops": [
     {
+     "op": "move",
      "to": {
-      "unit": "bar",
       "side": "before",
+      "unit": "bar",
       "index": 1
      },
      "range": {
-      "start": 9,
+      "end": 13,
       "kind": "absolute",
       "unit": "bar",
-      "end": 12
-     },
-     "op": "move"
+      "start": 9
+     }
     }
    ]
   },
   "provider": "gemini:gemini-flash-lite-latest"
+ },
+ {
+  "tool": "code_correction",
+  "fixes": [
+   "code read 'bars 9-12' from your sentence and replaced the model's range"
+  ]
  }
 ]

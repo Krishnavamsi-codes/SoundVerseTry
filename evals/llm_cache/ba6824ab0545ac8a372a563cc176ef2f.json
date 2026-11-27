@@ -1,0 +1,1 @@
+{"tool": "ask_clarification", "args": {"question": "Which of these sections would you like to remove?", "options": ["Bars 49-64", "Bars 161-176", "Bars 97-112"]}, "tool_use_id": "toolu_ollama_1795806707613_0", "usage": {"input_tokens": 4607, "output_tokens": 64}, "provider": "ollama:qwen3:8b"}

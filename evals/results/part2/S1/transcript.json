@@ -1,7 +1,7 @@
 [
  {
   "user": "Cut beat 16\u201332 and repeat it twice.",
-  "assistant": "**Understood as:** repeat beats 16\u201331 (16 beats) (bars 5\u20138, 0:07.949\u20130:15.692) so the section plays **2\u00d7 in total** (1 added copy, +16 beats, +7.742 s).\n*Reading:* Cut beats 16-32 and repeat the selection for a total of 2 plays.\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "assistant": "**Understood as:** repeat beats 16\u201331 (16 beats) (bars 5\u20138, 0:07.949\u20130:15.692) so the section plays **2\u00d7 in total** (1 added copy, +16 beats, +7.742 s).\n*Reading:* Cut beats 16-32 and repeat it so it plays twice in total.\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
   "kind": "edit",
   "ops": [
    {
@@ -18,7 +18,7 @@
  },
  {
   "user": "Now fade out the last 8 beats.",
-  "assistant": "**Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:09.436) (everything after it is silenced).\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "assistant": "**Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:07.956) (everything after it is silenced).\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
   "kind": "edit",
   "ops": [
    {
@@ -35,7 +35,7 @@
  },
  {
   "user": "Undo.",
-  "assistant": "Undid: **Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:09.436) (everything after it is silenced).\n**Result:** version 1, 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.",
+  "assistant": "Undid: **Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:07.956) (everything after it is silenced).\n**Result:** version 1, 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.",
   "kind": "undo",
   "ops": []
  },
@@ -50,7 +50,7 @@
      "kind": "absolute",
      "unit": "bar",
      "start": 5,
-     "end": 5
+     "end": null
     }
    }
   ]

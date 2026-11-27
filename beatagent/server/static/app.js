@@ -8,7 +8,7 @@ const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*
   .replace(/^- (.*)$/gm, '• $1').replace(/\n/g, '<br>');
 const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(3).padStart(6, '0')}`;
 const api = async (path, opt) => { const r = await fetch('/api' + path, opt); if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch { } throw new Error(m); } return r.json(); };
-function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; $('#toasts').append(d); setTimeout(() => d.remove(), 6000); }
+function toast(msg, kind) { const d = document.createElement('div'); d.className = 'toast' + (kind ? ' ' + kind : ''); d.textContent = msg; d.onclick = () => d.remove(); $('#toasts').append(d); setTimeout(() => d.remove(), kind === 'ok' ? 3000 : 6000); }
 
 async function ensureSession() {
   try { if (sid) { S = await api(`/sessions/${sid}`); return; } } catch { }
@@ -41,6 +41,7 @@ function renderSelects() {
 }
 let clickMode = false;
 async function loadPeaks(highlight) {
+  $('#emptystate').hidden = !!S.active; $('#wavewrap').hidden = !S.active;
   if (!S.active) { wave.set(null); return; }
   peaks = await api(`/sessions/${sid}/tracks/${S.active}/peaks?px=${Math.min(4000, Math.floor($('#wavewrap').clientWidth * 2) || 2000)}`);
   wave.highlight = highlight || null; wave.set(peaks);
@@ -56,7 +57,7 @@ $('#withclicks').onchange = () => { const t = audio.currentTime, was = !audio.pa
   audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; if (was) audio.play(); }, { once: true }); };
 $('#zoomin').onclick = () => wave.zoom(1.6); $('#zoomout').onclick = () => wave.zoom(1 / 1.6);
 
-async function send(text) {
+async function sendInner(text) {
   if (!text.trim()) return;
   if (!S.active) { toast('Load a track first (test-pack clip or upload).'); return; }
   bubble('user', text); $('#chatinput').value = '';
@@ -66,9 +67,28 @@ async function send(text) {
   const tags = { edit: 'applied', clarify: 'question — nothing changed', error: 'not applied — nothing changed', undo: 'undone', redo: 'redone', sync: 'sync', analyze: 'analysis', chat: '' };
   bubble(out.kind, out.reply, tags[out.kind] ?? out.kind);
   if (out.kind === 'error') toast(out.reply.split('\n')[0]);
-  S = out.state; renderLibrary(); await loadPeaks(out.highlight && out.kind === 'edit' ? out.highlight : null); renderHistory(); renderSelects();
+  S = out.state; renderLibrary(); await loadPeaks(out.highlight && ['edit', 'undo', 'redo'].includes(out.kind) ? out.highlight : null); renderHistory(); renderSelects();
   if (out.kind === 'sync') showSync(out);
   if (out.recreate) await showRecreate(out);
+}
+let sending = false;
+function thinking() {
+  const d = document.createElement('div'); d.className = 'msg thinking';
+  d.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><span class="why">Reading your request…</span>';
+  $('#chat').append(d); $('#chat').scrollTop = 1e9;
+  const t = setTimeout(() => { const w = d.querySelector('.why'); if (w) w.textContent = 'Still working… the free language model can take a few seconds.'; }, 4000);
+  d.stop = () => { clearTimeout(t); d.remove(); }; return d;
+}
+function setBusy(b) {
+  document.body.classList.toggle('busy', b);
+  ['#chatinput', '#chatform button'].forEach(q => { $(q).disabled = b; });
+  if (b) { $('#undo').disabled = true; $('#redo').disabled = true; }
+  else { if (S) { $('#undo').disabled = !S.can_undo; $('#redo').disabled = !S.can_redo; } $('#chatinput').focus(); }
+}
+async function send(text) {
+  if (sending || !text.trim()) return;
+  sending = true; setBusy(true); const th = thinking();
+  try { await sendInner(text); } finally { th.stop(); sending = false; setBusy(false); }
 }
 $('#chatform').onsubmit = e => { e.preventDefault(); send($('#chatinput').value); };
 document.querySelectorAll('.ex').forEach(a => a.onclick = e => { e.preventDefault(); send(a.textContent); });
@@ -79,13 +99,16 @@ function showTab(t) { document.querySelectorAll('.tabs button').forEach(x => x.c
   document.querySelectorAll('.tab').forEach(x => x.hidden = x.id !== 'tab-' + t); if (t === 'edit') wave.draw(); }
 
 // progress via SSE
-function track(job) { return new Promise((res, rej) => { $('#progress').hidden = false; const es = new EventSource(`/api/jobs/${job}/events`);
-  es.onmessage = m => { const j = JSON.parse(m.data); $('#bar').style.width = (j.progress * 100) + '%'; $('#stage').textContent = j.stage;
+function track(job) { return new Promise((res, rej) => { $('#progress').hidden = false; $('#bar').style.width = '4%'; $('#stage').textContent = 'Analysing the audio: tempo, beats, bars (a long clip takes about 45 s)…'; const es = new EventSource(`/api/jobs/${job}/events`);
+  es.onmessage = m => { const j = JSON.parse(m.data); $('#bar').style.width = Math.max(4, j.progress * 100) + '%'; $('#stage').textContent = `${j.stage || 'Working'} · ${Math.round(j.progress * 100)}%`;
     if (j.done) { es.close(); setTimeout(() => $('#progress').hidden = true, 600); j.error ? rej(new Error(j.error)) : res(); } };
   es.onerror = () => { es.close(); $('#progress').hidden = true; rej(new Error('Lost the progress stream.')); }; }); }
 async function addTrack(promise) {
-  try { const r = await promise; await track(r.job_id); await refreshState(); bubble('chat', `Loaded **${r.track_id || ''}**.`); showTab('edit'); }
+  const lock = b => { $('#testpack').disabled = b; $('#upload').disabled = b; document.body.classList.toggle('loading', b); };
+  lock(true);
+  try { const r = await promise; await track(r.job_id); await refreshState(); bubble('chat', `Loaded **${r.track_id || ''}**.`); toast(`Loaded ${r.track_id || 'track'}`, 'ok'); showTab('edit'); }
   catch (e) { toast('Could not load: ' + e.message); bubble('error', 'Could not load the track: ' + e.message, 'error'); }
+  finally { lock(false); }
 }
 $('#upload').onchange = e => { const f = e.target.files[0]; if (!f) return; const fd = new FormData(); fd.append('file', f); addTrack(api(`/sessions/${sid}/tracks`, { method: 'POST', body: fd })); };
 $('#testpack').onchange = e => { const id = e.target.value; e.target.value = ''; if (id) addTrack(api(`/sessions/${sid}/tracks/testpack/${id}`, { method: 'POST' }).then(r => ({ ...r, track_id: id }))); };
@@ -102,9 +125,10 @@ function showSync(out) {
   showTab('sync');
 }
 $('#sync-go').onclick = async () => {
+  const btn = $('#sync-go'); if (btn.disabled) return; btn.disabled = true; const label = btn.textContent; btn.textContent = 'Rendering… (about 10 s)'; $('#sync-out').innerHTML = '<p class="muted">Rendering the 60 s overlap, please wait…</p>';
   try { const out = await api(`/sessions/${sid}/sync`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ a: $('#sync-a').value, b: $('#sync-b').value, a_start_bar: +$('#sync-abar').value, b_start_bar: +$('#sync-bbar').value }) });
-    if (out.kind === 'error') { toast(out.reply); bubble('error', out.reply, 'not applied'); return; } bubble('sync', out.reply, 'sync'); showSync(out); } catch (e) { toast(e.message); } };
+    if (out.kind === 'error') { toast(out.reply); bubble('error', out.reply, 'not applied'); return; } bubble('sync', out.reply, 'sync'); showSync(out); } catch (e) { toast(e.message); } finally { btn.disabled = false; btn.textContent = label; } };
 
 async function showRecreate(out) {
   if (out.kind === 'error') return;
@@ -113,7 +137,11 @@ async function showRecreate(out) {
   $('#rec-dl').hidden = false; $('#rec-dl').href = `/api/sessions/${sid}/recreate/page`; $('#rec-dl').download = 'recreation.html';
   $('#rec-score').hidden = false; $('#rec-score').href = `/api/sessions/${sid}/recreate/score`; showTab('recreate');
 }
-$('#rec-go').onclick = () => send(`Recreate ${$('#rec-track').value} as a web page`);
+$('#rec-go').onclick = async () => {
+  const b = $('#rec-go'); if (b.disabled) return; const label = b.textContent;
+  b.disabled = true; b.textContent = 'Recreating… (transcribing and building the page, up to a minute)';
+  try { await send(`Recreate ${$('#rec-track').value} as a web page`); } finally { b.disabled = false; b.textContent = label; }
+};
 
 (async () => {
   await ensureSession();

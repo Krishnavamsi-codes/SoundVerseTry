@@ -8,8 +8,8 @@
      "direction": "out",
      "range": {
       "count": 8,
-      "kind": "from_end",
-      "unit": "beat"
+      "unit": "beat",
+      "kind": "from_end"
      }
     }
    ]

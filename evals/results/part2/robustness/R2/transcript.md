@@ -2,6 +2,6 @@
 
 **User:** repeat beat 10–5
 
-**Agent (chat):**
+**Agent (error):**
 
-Beat ranges must start with the earlier beat and end with the later beat (e.g. beat 5-10). Please specify a valid range.
+That range is backwards: beats 10-5 ends before it starts. Give the lower number first, for example beats 5-10. Nothing was changed.

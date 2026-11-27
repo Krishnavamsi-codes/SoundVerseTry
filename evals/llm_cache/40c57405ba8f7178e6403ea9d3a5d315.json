@@ -1,0 +1,1 @@
+{"tool": "ask_clarification", "args": {"options": ["Bars 49-64", "Bars 97-112", "Bars 161-176"], "question": "Which of these sections would you like to enhance or modify?"}, "tool_use_id": "toolu_ollama_1795809216512_0", "usage": {"input_tokens": 4911, "output_tokens": 66}, "provider": "ollama:qwen3:8b"}

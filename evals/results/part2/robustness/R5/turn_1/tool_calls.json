@@ -4,14 +4,15 @@
   "args": {
    "ops": [
     {
-     "direction": "out",
-     "op": "fade",
+     "curve": "equal_power",
      "range": {
       "unit": "bar",
       "kind": "absolute",
       "end": 8,
       "start": 5
-     }
+     },
+     "direction": "out",
+     "op": "fade"
     }
    ]
   },

@@ -5,7 +5,7 @@
 **Agent (edit):**
 
 **Understood as:** repeat beats 16–31 (16 beats) (bars 5–8, 0:07.949–0:15.692) so the section plays **2× in total** (1 added copy, +16 beats, +7.742 s).
-*Reading:* Cut beats 16-32 and repeat the selection for a total of 2 plays.
+*Reading:* Cut beats 16-32 and repeat it so it plays twice in total.
 **Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.
 Splices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.
 
@@ -13,7 +13,7 @@ Splices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.
 
 **Agent (edit):**
 
-**Understood as:** fade out (equal-power) over beats 752–759 (8 beats) (bars 189–190, 6:04.085–6:09.436) (everything after it is silenced).
+**Understood as:** fade out (equal-power) over beats 752–759 (8 beats) (bars 189–190, 6:04.085–6:07.956) (everything after it is silenced).
 **Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.
 Splices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.
 
@@ -21,7 +21,7 @@ Splices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.
 
 **Agent (undo):**
 
-Undid: **Understood as:** fade out (equal-power) over beats 752–759 (8 beats) (bars 189–190, 6:04.085–6:09.436) (everything after it is silenced).
+Undid: **Understood as:** fade out (equal-power) over beats 752–759 (8 beats) (bars 189–190, 6:04.085–6:07.956) (everything after it is silenced).
 **Result:** version 1, 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.
 
 **User:** Remove bar 5.

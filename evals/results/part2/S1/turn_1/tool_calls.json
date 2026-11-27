@@ -2,19 +2,19 @@
  {
   "tool": "apply_edits",
   "args": {
-   "interpretation": "Cut beats 16-32 and repeat the selection for a total of 2 plays.",
    "ops": [
     {
      "total_plays": 2,
-     "op": "repeat",
      "range": {
-      "end": 32,
       "kind": "absolute",
+      "unit": "beat",
       "start": 16,
-      "unit": "beat"
-     }
+      "end": 32
+     },
+     "op": "repeat"
     }
-   ]
+   ],
+   "interpretation": "Cut beats 16-32 and repeat it so it plays twice in total."
   },
   "provider": "gemini:gemini-flash-lite-latest"
  }

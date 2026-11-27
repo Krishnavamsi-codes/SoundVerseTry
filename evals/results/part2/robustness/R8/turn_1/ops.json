@@ -5,7 +5,7 @@
    "kind": "absolute",
    "unit": "bar",
    "start": 3,
-   "end": 3
+   "end": null
   },
   "to": {
    "unit": "bar",

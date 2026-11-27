@@ -6,7 +6,7 @@ exact total length) and the matching beat list.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -221,6 +221,14 @@ def apply_op(op, state: State) -> Applied:
                 f"of the track. Do you want to (a) fade in over the first {hi - lo} beats instead, or "
                 f"(b) fade in here and silence the beginning?",
                 ["fade in over the first beats of the track", "fade in here and silence the beginning"])
+        if op.direction == "out" and hi >= n and n >= 2:
+            # 'the last N beats' ends where the last beat ends, not at the end of the file: the tail after the final
+            # beat (silence/ring-out) is not part of the N beats, so the fade is exactly N beats long, then silence.
+            last = grid.beats[n - 1].sample
+            end = min(r.s_end, last + (last - grid.beats[n - 2].sample))
+            if end < r.s_end:
+                r = replace(r, s_end=end, t_end=end / state.audio.sr)
+                notes.append("the fade covers exactly those beats; the tail after the final beat is silenced")
         new_audio = _apply_fade(state, op, r)
         return Applied(State(new_audio, grid), [], r, notes, N)
     elif isinstance(op, O.Gain):

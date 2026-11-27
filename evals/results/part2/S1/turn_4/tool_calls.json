@@ -5,9 +5,8 @@
    "ops": [
     {
      "range": {
-      "unit": "bar",
       "kind": "absolute",
-      "end": 5,
+      "unit": "bar",
       "start": 5
      },
      "op": "remove"

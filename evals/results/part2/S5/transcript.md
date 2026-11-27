@@ -11,6 +11,6 @@ Splices: 0, no clicks detected. Format: 44.1 kHz / PCM_16 (MP3 in) kept.
 
 **User:** Delete bars 200–210.
 
-**Agent (chat):**
+**Agent (error):**
 
-The track only has 82 bars, so bars 200–210 do not exist. Please specify a valid bar range within 1 to 82.
+The track only has 82 bars, so bars 200-210 do not exist. Please specify a valid bar range within 1-82. Nothing was changed.

@@ -33,7 +33,7 @@
   "meter_note": "",
   "confidence": 0.446
  },
- "confidence": 0.7025399224851914,
+ "confidence": 0.702539926481867,
  "confidence_components": {
   "peak": 0.9267,
   "fit": 0.4819,
@@ -7726,11 +7726,11 @@
    "band": "full",
    "mode": "per-segment"
   },
-  "runtime_s": 5.01,
+  "runtime_s": 4.91,
   "stages_s": {
-   "beat_tracker_s": 12.45,
-   "grid_s": 0.09,
-   "refine_s": 0.02
+   "beat_tracker_s": 43.18,
+   "grid_s": 0.16,
+   "refine_s": 0.06
   },
   "code_version": "0.1.0",
   "phases": [

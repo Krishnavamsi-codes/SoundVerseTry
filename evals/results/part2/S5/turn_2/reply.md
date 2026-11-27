@@ -1,1 +1,1 @@
-The track only has 82 bars, so bars 200–210 do not exist. Please specify a valid bar range within 1 to 82.
+The track only has 82 bars, so bars 200-210 do not exist. Please specify a valid bar range within 1-82. Nothing was changed.

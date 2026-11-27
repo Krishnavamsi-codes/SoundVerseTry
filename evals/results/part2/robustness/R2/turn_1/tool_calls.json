@@ -1,9 +1,1 @@
-[
- {
-  "tool": "reply",
-  "args": {
-   "text": "Beat ranges must start with the earlier beat and end with the later beat (e.g. beat 5-10). Please specify a valid range."
-  },
-  "provider": "gemini:gemini-flash-lite-latest"
- }
-]
+[]

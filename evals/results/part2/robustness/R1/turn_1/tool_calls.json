@@ -4,16 +4,22 @@
   "args": {
    "ops": [
     {
-     "op": "remove",
      "range": {
-      "start": 0,
       "unit": "bar",
       "kind": "absolute",
-      "end": 0
-     }
+      "end": 0,
+      "start": 0
+     },
+     "op": "remove"
     }
    ]
   },
   "provider": "gemini:gemini-flash-lite-latest"
+ },
+ {
+  "tool": "code_correction",
+  "fixes": [
+   "code read 'bar 0' from your sentence and replaced the model's range"
+  ]
  }
 ]

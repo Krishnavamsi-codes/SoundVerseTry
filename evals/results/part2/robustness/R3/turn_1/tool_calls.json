@@ -4,11 +4,11 @@
   "args": {
    "ops": [
     {
+     "op": "gain",
+     "db": 30,
      "range": {
       "kind": "whole"
-     },
-     "op": "gain",
-     "db": 30
+     }
     }
    ]
   },

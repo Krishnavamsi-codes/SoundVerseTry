@@ -129,7 +129,7 @@ def evaluate(exp, out, before, after, agent, hashes, step_ctx):
         chk("echo_names_both_tempos", all(t in out["echo"] for t in tempos), tempos)
     if exp.get("reply_has_candidate_bars"):
         c = find_sections(before.audio, before.grid)
-        chk("reply_has_candidate_bars", bool(c) and all(f"bars {x['start_bar']}" in out["reply"] for x in c[:1]),
+        chk("reply_has_candidate_bars", bool(c) and all(f"bars {x['start_bar']}" in out["reply"].lower() for x in c[:1]),
             [(x["start_bar"], x["end_bar"]) for x in c])
     if exp.get("reply_mentions_bar_count"):
         chk("reply_mentions_bar_count", f"1-{before.grid.n_bars}" in out["reply"], out["reply"])

@@ -4,16 +4,15 @@
   "args": {
    "ops": [
     {
-     "to": {
-      "unit": "bar",
-      "index": -1
-     },
      "op": "copy",
      "range": {
-      "end": 3,
       "start": 3,
-      "unit": "bar",
-      "kind": "absolute"
+      "kind": "absolute",
+      "unit": "bar"
+     },
+     "to": {
+      "index": -1,
+      "unit": "bar"
      }
     }
    ]

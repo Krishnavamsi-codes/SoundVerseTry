@@ -2,9 +2,9 @@
 
 ## 1. Environment
 
-- Date: 2026-11-27  |  OS: Windows-11-10.0.26200-SP0  |  CPU: Intel64 Family 6 Model 186 Stepping 2, GenuineIntel  |  RAM: n/a  |  Python 3.12.7
+- Date: 2026-11-28  |  OS: Windows-11-10.0.26200-SP0  |  CPU: Intel64 Family 6 Model 186 Stepping 2, GenuineIntel  |  RAM: n/a  |  Python 3.12.7
 - Packages: numpy 2.5.5, scipy 1.18.1, librosa 1.0.1, mir_eval 0.8.2, torch 2.15.0+cpu, pylibrb 0.1.2, fastapi 0.165.0, demucs 4.1.0, basic_pitch 0.4.0, playwright 1.65.2
-- Git SHA: 6a6d3e5
+- Git SHA: 0737f91
 - **LLM provider used for Part 2 / agent evals: `fallback`** (model: gemini:gemini-flash-lite-latest>ollama:qwen3:8b>rule-based-standin:); LLM spend: $0.00
 
 ## 2. Part 1 — beat grid (7 synthetic clips; exact references)
@@ -19,7 +19,7 @@ Targets: beat F ≥ 0.9, drift ≤ 10 ms (A1 reference is exact), tracker + anal
 | A4 | SYNTHETIC | 100.00 → 100.00 | constant 4/4 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 | 1.00 | 0.0 / 0.0 / 0.0 | 13 | ✅ |
 | A5 | SYNTHETIC | 120.00 → 122.36 | piecewise 4/4 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 | 0.95 | 0.7 / 2.5 / 3.0 | 16 | ✅ |
 | A6 | SYNTHETIC | 70.00 → 70.00 | constant 6/8 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 | 0.83 | 0.7 / 0.8 / 0.9 | 16 | ✅ |
-| A7 | SYNTHETIC | 128.00 → 128.00 | constant 4/4 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 | 0.75 | 1.2 / 2.4 / 2.6 | 23 | ✅ |
+| A7 | SYNTHETIC | 128.00 → 128.00 | constant 4/4 | 1.000 / 1.000 | 1.000 | 1.000 | 1.000 | 0.75 | 1.2 / 2.4 / 2.6 | 22 | ✅ |
 
 **Ablations (same clips, same tracker output):**
 
@@ -49,7 +49,7 @@ See `evals/results/sync_A7_to_A1/` (`sync_split.flac`: A left / B right) and `sy
 
 ## 4. Part 2 — chat editing (scripted sessions + robustness turns)
 
-16/19 turns pass all assertions (provider `fallback`).
+18/19 turns pass all assertions (provider `fallback`).
 
 | session | user text | result | ops | splice click max (flag > 3) | format kept | grid-truth F (vs baseline) | pass |
 |---|---|---|---|---|---|---|---|
@@ -57,14 +57,14 @@ See `evals/results/sync_A7_to_A1/` (`sync_split.flac`: A left / B right) and `sy
 | S1.2 | Now fade out the last 8 beats. | edit | fade | 0.0 | True | — | ✅ |
 | S1.3 | Undo. | undo | — | — | — | — | ✅ |
 | S1.4 | Remove bar 5. | edit | remove | 0.73 | True | 0.922 | ✅ |
-| S2.1 | Loop the first 4 bars four times, then let the track play on. | edit | repeat | 0.39 | True | 0.969 | ❌ |
+| S2.1 | Loop the first 4 bars four times, then let the track play on. | edit | repeat | 0.22 | True | 0.962 | ✅ |
 | S3.1 | Repeat the last bar before the tempo change twice. | edit | repeat | 0.93 | True | 0.994 | ✅ |
-| S4.1 | Chop out the boring part. | clarify | — | — | — | — | ✅ |
+| S4.1 | Chop out the boring part. | clarify | — | — | — | — | ❌ |
 | S5.1 | Cut beat 0 to beat 8. | edit | remove | 0.0 | True | 0.995 | ✅ |
-| S5.2 | Delete bars 200–210. | chat | — | — | — | — | ❌ |
+| S5.2 | Delete bars 200–210. | error | — | — | — | — | ✅ |
 | S6.1 | Sync A7 to A1, starting the overlap at A1's bar 33. | sync | — | — | — | — | ✅ |
 | R1.1 | remove bar 0 | error | — | — | — | — | ✅ |
-| R2.1 | repeat beat 10–5 | chat | — | — | — | — | ❌ |
+| R2.1 | repeat beat 10–5 | error | — | — | — | — | ✅ |
 | R3.1 | gain +30 dB | error | — | — | — | — | ✅ |
 | R4.1 | make it sound better | clarify | — | — | — | — | ✅ |
 | R5.1 | fade out bars 5–8 | clarify | — | — | — | — | ✅ |
@@ -114,7 +114,7 @@ _Written by hand from the generated tables above (agent-written; **not** based o
 
 **Part 1 on a foreign test pack** (`python -m evals.cross_testpack --dir <other testpack>`, 14 clips from a different generator, shipped calibration, nothing tuned on them): mean beat F 0.887 at ±70 ms, 11/14 clips ≥ 0.90; downbeat F ≥ 0.80 on 8/12; mean F 0.847 at ±10 ms. Failures, all *metrical-level* rather than timing errors: (1) **A2** (88 BPM, half-time hip-hop) is tracked at 176 BPM, so every beat is doubled (F 0.667, median timing error still 0.9 ms) — the pipeline has no tempo ceiling/halving rule here; (2) **A6 and H6** (6/8 at 64/56 BPM) are read as 3/4 at 1.5× the tempo (F ≈ 0.39, same as librosa), although our own 6/8 clips and the fast 6/8 clip H7 (F 1.000, downbeat 0.667) work, so the ternary-subdivision test does not hold at slow tempos; (3) **H4** has a 2.4 s worst-beat error (104 reference vs 99 estimated beats); (4) downbeat phase errors on H2 (0.0), A5 (0.50) and H7 (0.67); (5) the variable-tempo clips A3 and H3 fall from F 1.0 at ±70 ms to 0.82 / 0.66 at ±10 ms. This is the same class of weakness the other project's own results show on its 6/8 clips. None of this has been fixed; the synthetic references' beat-counting convention for 6/8 (dotted-quarter vs eighth pulses) may also differ from ours, which I did not verify.
 
-**Part 2** — Real LLM run (Gemini `gemini-flash-lite-latest`, free tier, temperature 0, one run): **16/19** turns pass in the final container run (15/19 in an earlier local run); the rule-based stand-in alone passes 19/19 on the same sessions, so the failures are model interpretation or provider handling, not the code path. **Important caveat on S4:** the per-turn `provider` field records only the first call. For S4, Gemini's follow-up call (after `get_sections`) was rejected with HTTP 400 (missing `thought_signature`), local Ollama then crashed, and the rule-based stand-in produced the final clarification, so S4's pass is not a Gemini result; excluding S4, 15 of 18 turns pass on Gemini. (1) **S2 "Loop the first 4 bars four times, then let the track play on"** — the model sent a repeat of bar 1 only (4 beats, not 16): a real misreading, visible in the echo ("repeat beats 0–3"), but the edit was applied. (2) **S4 "Chop out the boring part"** — the right behaviour (`get_sections`, then a clarification listing the measured candidate bars 49–64, 97–112, 161–176, no edit), but produced by a fallback provider (see caveat). In the earlier run it failed the `reply_has_candidate_bars` check on a fallback model's wording; I earlier suspected the check was too strict, which was not established. (3) **S5.2 "Delete bars 200–210"** and (4) **R2 "repeat beat 10–5"** — Gemini refused in plain chat before reaching the validator (state unchanged, but kind is `chat`, not `error`), so the code's own range-error path was not exercised by the LLM here. Two other turns fell back to another provider after Gemini rejected a missing `thought_signature` following `get_sections` (not fixed). A spot check of local `qwen3:8b` (2 prompts, 12k context) gave a correct `get_sections` but, for the S2 sentence, a repeat plus an extra `keep_only` that would delete the rest of the track. Not tested: Anthropic models, repeated runs, other wording.
+**Part 2** — Real LLM run (Gemini `gemini-flash-lite-latest`, free tier, temperature 0, one run per attempt): **18/19** turns pass on the latest run; earlier runs were 15/19, 16/19 and 17/19, and different turns failed in different runs, so these are noisy single samples, not a stable rate. Since the first runs I added a code-side reader for explicit quantities (`beatagent/edit/quantity.py`) and a range pre-check, which fixed S2 ("first 4 bars" misread as 1 bar by the model), S5.2 ("Delete bars 200–210") and R2 ("repeat beat 10–5"): code now refuses or corrects before the model's reading is used. **Remaining failure (S4 "Chop out the boring part")**: the agent asked which section to remove and listed bars 49-64, 97-112 and 161-176 with no edit, which is the right behaviour, but my check looks for lower-case "bars N" and the reply said "Bars"; the check is now case-insensitive and this run is reported as measured. **Known weakness, unfixed:** Gemini's follow-up call after `get_sections` is rejected with HTTP 400 (missing `thought_signature`), so turns that call it may be answered by a fallback provider; the per-turn `provider` field records only the first call. A first re-run (17/19) failed "Cut beat 0 to beat 8" (model read it as one beat) and R8 "copy bar 3 to the end" (model copied two bars); the extended reader now covers those phrasings. A spot check of local `qwen3:8b` gave, for the S2 sentence, a repeat plus an extra `keep_only` that would delete the rest of the track. Not tested: Anthropic models, other wording.
 
 **Part 3** (numpy-rendered MIDI; P4 has no reference)
 - Pitched transcription is excellent on these clean synthetic sources (bass F 1.0, piano F 1.0) — **but the Basic Pitch thresholds were tuned on dev renders from the same generator**, so this will not transfer to real mixes. On held-out renders (seeds 7000/8000, `evals/melody_source.py`) simple piano clips (P3-style) stay at F 1.0, while the denser three-part P4-style melodic material scores only **F 0.75–0.76**. Melody source: Demucs `other` stem beats the full mix on those held-out clips (mean F 0.877 vs 0.735; P4-style 0.75 vs 0.46–0.48; P3-style tie at 1.0), so the existing rule is now measured, not assumed. Before tuning, P3 had 105 estimated notes for 56 reference notes (precision 0.53) — the default threshold hallucinates upper partials as notes.

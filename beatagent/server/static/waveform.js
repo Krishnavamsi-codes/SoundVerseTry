@@ -29,7 +29,8 @@ export class Waveform {
     // highlight
     if (this.highlight && d.beats.length) {
       const lo = Math.min(this.highlight.beat_start, d.beats.length - 1), hi = Math.min(this.highlight.beat_end, d.beats.length - 1);
-      g.fillStyle = 'rgba(245,133,24,.28)'; g.fillRect(x(d.beats[lo].t), 0, x(d.beats[hi].t) - x(d.beats[lo].t), H);
+      const hs = this.highlight.t_start ?? d.beats[lo].t, he = this.highlight.t_end ?? d.beats[hi].t;  // seconds when known (covers a fade to the file end)
+      g.fillStyle = 'rgba(245,133,24,.28)'; g.fillRect(x(hs), 0, x(he) - x(hs), H);
     }
     // peaks
     const n = d.min.length, mid = H / 2 + 6, amp = (H - 34) / 2;

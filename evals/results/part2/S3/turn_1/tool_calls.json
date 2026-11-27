@@ -4,15 +4,15 @@
   "args": {
    "ops": [
     {
-     "total_plays": 2,
      "op": "repeat",
+     "total_plays": 2,
      "range": {
-      "side": "before",
-      "unit": "bar",
       "kind": "at_event",
-      "event_index": 0,
       "event": "tempo_change",
-      "count": 1
+      "event_index": 0,
+      "side": "before",
+      "count": 1,
+      "unit": "bar"
      }
     }
    ]

@@ -23,11 +23,21 @@ from beatagent.edit.checks import click_scores, format_ok
 from beatagent.edit.engine import State, apply_op
 from beatagent.edit.history import Turn, audio_hash
 from beatagent.edit.ops import EditPlan
+from beatagent.edit.quantity import correct_plan
 from beatagent.edit.resolve import EditError, NeedsClarification
 
 UNDO_RE = re.compile(r"^\s*(undo( that| it| the last( one| edit| change)?)?|go back|revert( that)?)\W*$", re.I)
 REDO_RE = re.compile(r"^\s*(redo( that| it)?|do it again|put it back)\W*$", re.I)
 MAX_LLM_CALLS = 3
+EDIT_VERB_RE = re.compile(r"\b(delete|remove|cut|drop|repeat|loop|move|copy|duplicate|fade|keep|trim)\b", re.I)
+RANGE_RE = re.compile(r"\b(bars?|beats?)\s*(\d+)\s*(?:-|–|—|to|through)\s*(?:bars?|beats?)?\s*(\d+)", re.I)
+
+
+def _highlight(r: dict | None) -> dict | None:
+    """Range of an edit for the waveform band (beat indices plus seconds, so the band matches the real audio span)."""
+    if not r or r.get("beat_start") is None:
+        return None
+    return {k: r.get(k) for k in ("beat_start", "beat_end", "t_start", "t_end")}
 
 
 class BeatAgent:
@@ -59,6 +69,26 @@ class BeatAgent:
             return self._plain("error", f"Something went wrong handling that ({type(ex).__name__}: {ex}). "
                                         "Nothing was changed.")
 
+    def _range_precheck(self, text: str) -> str | None:
+        """Deterministic guard: an explicit 'bars A-B' / 'beats A-B' in an edit request must exist on the active track
+        and run forwards. Measured against the grid by code, so the answer never depends on the language model."""
+        if not self.lib.active or not EDIT_VERB_RE.search(text) or re.search(r"\bsync\b", text, re.I):
+            return None
+        g = self._active().history.state.grid
+        for m in RANGE_RE.finditer(text):
+            unit, a, b = m.group(1).lower(), int(m.group(2)), int(m.group(3))
+            word = "bars" if unit.startswith("bar") else "beats"
+            if a > b:
+                return (f"That range is backwards: {word} {a}-{b} ends before it starts. Give the lower number first, "
+                        f"for example {word} {b}-{a}. Nothing was changed.")
+            if word == "bars" and (a > g.n_bars or b > g.n_bars):
+                return (f"The track only has {g.n_bars} bars, so bars {a}-{b} do not exist. Please specify a valid bar "
+                        f"range within 1-{g.n_bars}. Nothing was changed.")
+            if word == "beats" and (a >= g.n_beats or b > g.n_beats):
+                return (f"The track only has {g.n_beats} beats (numbered 0-{g.n_beats - 1}), so beats {a}-{b} do not exist. "
+                        f"Please specify a valid beat range within 0-{g.n_beats}. Nothing was changed.")
+        return None
+
     # ------------------------------------------------------------------ internals
     def _plain(self, kind: str, text: str, **extra) -> dict:
         out = {"kind": kind, "reply": text, "echo": "", "state_changed": False, "ops": [], "resolved": [],
@@ -79,6 +109,10 @@ class BeatAgent:
             return self._undo(text)
         if REDO_RE.match(text):
             return self._redo(text)
+        bad = self._range_precheck(text)
+        if bad:  # code, not the model, refuses ranges that cannot exist on this track
+            self._note(text, "error", bad)
+            return self._plain("error", bad)
         system = SYSTEM_PROMPT
         user = f"CONTEXT:{json.dumps(self.context(), default=float)}\nUSER: {text}"
         msgs = [{"role": "user", "content": user}]
@@ -150,6 +184,9 @@ class BeatAgent:
                 msg = "I couldn't turn that into a valid edit. Could you rephrase it using beat or bar numbers? Nothing was changed."
                 self._note(text, "error", msg)
                 return self._plain("error", msg)
+        plan, fixes = correct_plan(text, plan)  # code re-reads 'first N bars' / 'last N beats' / 'N bars before bar X'
+        if fixes:
+            tool_calls.append({"tool": "code_correction", "fixes": fixes})
         e = self._active()
         before = e.history.state
         st, steps, resolved, notes = before, [], [], []
@@ -185,8 +222,7 @@ class BeatAgent:
         out = self._plain("edit", echo)
         out.update({"echo": echo, "state_changed": True, "ops": ops_dump, "resolved": resolved, "checks": checks,
                     "version": e.history.pointer, "grid": after.grid.summary(),
-                    "highlight": {"beat_start": steps[-1][1].resolved.beat_start if steps[-1][1].resolved else None,
-                                  "beat_end": steps[-1][1].resolved.beat_end if steps[-1][1].resolved else None}})
+                    "highlight": _highlight(resolved[-1] if resolved else None)})
         return out
 
     @staticmethod
@@ -210,7 +246,8 @@ class BeatAgent:
         e.history.turns.append(Turn(text, kind="undo", echo=body, state_changed=True, version=e.history.pointer,
                                     checks={"audio_hash": audio_hash(st)}))
         out = self._plain("undo", body)
-        out.update({"echo": body, "state_changed": True, "checks": {"audio_hash": audio_hash(st)}})
+        out.update({"echo": body, "state_changed": True, "checks": {"audio_hash": audio_hash(st)},
+                    "highlight": _highlight(turn.resolved[-1] if turn and turn.resolved else None)})
         return out
 
     def _redo(self, text) -> dict:
@@ -226,7 +263,8 @@ class BeatAgent:
         e.history.turns.append(Turn(text, kind="redo", echo=body, state_changed=True, version=e.history.pointer,
                                     checks={"audio_hash": audio_hash(st)}))
         out = self._plain("redo", body)
-        out.update({"echo": body, "state_changed": True, "checks": {"audio_hash": audio_hash(st)}})
+        out.update({"echo": body, "state_changed": True, "checks": {"audio_hash": audio_hash(st)},
+                    "highlight": _highlight(turn.resolved[-1] if turn.resolved else None)})
         return out
 
     # ---- library / analysis / sync

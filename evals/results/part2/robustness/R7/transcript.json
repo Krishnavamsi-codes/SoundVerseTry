@@ -1,7 +1,7 @@
 [
  {
   "user": "move bars 9\u201312 to the start",
-  "assistant": "**Understood as:** move beats 32\u201347 (16 beats) (bars 9\u201312, 0:15.692\u20130:23.434) to before bar 1 (+0 beats, +0.007 s).\n**Result:** 6:01.701 long, 744 beats, 186 bars, 123.989 BPM constant.\nSplices: 2, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "assistant": "**Understood as:** move beats 32\u201347 (16 beats) (bars 9\u201312, 0:15.692\u20130:23.434) to before bar 1 (+0 beats, +0.007 s).\n*Reading:* code read 'bars 9-12' from your sentence and replaced the model's range.\n**Result:** 6:01.701 long, 744 beats, 186 bars, 123.989 BPM constant.\nSplices: 2, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
   "kind": "edit",
   "ops": [
    {

@@ -4,17 +4,23 @@
   "args": {
    "ops": [
     {
+     "direction": "in",
+     "op": "fade",
      "range": {
       "unit": "bar",
-      "start": 1,
       "kind": "absolute",
-      "end": 2
-     },
-     "direction": "in",
-     "op": "fade"
+      "start": 1,
+      "end": 3
+     }
     }
    ]
   },
   "provider": "gemini:gemini-flash-lite-latest"
+ },
+ {
+  "tool": "code_correction",
+  "fixes": [
+   "code read 'first 2 bars' from your sentence and replaced the model's range"
+  ]
  }
 ]

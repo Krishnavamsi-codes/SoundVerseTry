@@ -3,8 +3,8 @@
   "tool": "sync_tracks",
   "args": {
    "master_id": "A1",
-   "slave_id": "A7",
-   "a_start_bar": 33
+   "a_start_bar": 33,
+   "slave_id": "A7"
   },
   "provider": "gemini:gemini-flash-lite-latest"
  }

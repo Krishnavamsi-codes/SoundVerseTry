@@ -4,16 +4,22 @@
   "args": {
    "ops": [
     {
-     "total_plays": 4,
-     "op": "repeat",
      "range": {
+      "kind": "absolute",
       "start": 1,
-      "unit": "bar",
-      "kind": "absolute"
-     }
+      "unit": "bar"
+     },
+     "op": "repeat",
+     "total_plays": 4
     }
    ]
   },
   "provider": "gemini:gemini-flash-lite-latest"
+ },
+ {
+  "tool": "code_correction",
+  "fixes": [
+   "code read 'first 4 bars' from your sentence and replaced the model's range"
+  ]
  }
 ]

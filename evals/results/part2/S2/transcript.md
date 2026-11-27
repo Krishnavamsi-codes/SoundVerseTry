@@ -4,7 +4,8 @@
 
 **Agent (edit):**
 
-**Understood as:** repeat beats 0–3 (4 beats) (bar 1, 0:00.000–0:03.015) so the section plays **4× in total** (3 added copies, +12 beats, +9.046 s).
+**Understood as:** repeat beats 0–15 (16 beats) (bars 1–4, 0:00.000–0:11.015) so the section plays **4× in total** (3 added copies, +48 beats, +33.046 s).
+*Reading:* code read 'first 4 bars' from your sentence and replaced the model's range.
 ⚠ includes 0.349 s of pre-roll before the first beat
-**Result:** 2:20.729 long, 204 beats, 51 bars, 89.844 BPM constant.
+**Result:** 2:44.730 long, 240 beats, 60 bars, piecewise tempo (90.00, 90.00, 89.90 BPM); tempo change at bar 5, 9.
 Splices: 3, no clicks detected. Format: 44.1 kHz / PCM_16 kept.
