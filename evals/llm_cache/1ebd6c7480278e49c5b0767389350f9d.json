@@ -1,0 +1,1 @@
+{"tool": "reply", "args": {"text": "Hello! How can I help you edit your audio track today?"}, "tool_use_id": "call_9646444303793697753", "usage": {"input_tokens": 6096, "output_tokens": 26}, "provider": "gemini:gemini-flash-lite-latest"}
