@@ -11,7 +11,7 @@ help:
 	@echo "make demo         test pack (if missing) + all evals + UI on :8000"
 	@echo "make app          UI only on :8000"
 	@echo "make eval         all evals -> evals/RESULTS.md"
-	@echo "make test         47 unit tests"
+	@echo "make test         56 unit tests"
 	@echo "make docker       docker compose up --build   (UI on :8000)"
 	@echo "make docker-eval  docker compose run --rm --build evals"
 
