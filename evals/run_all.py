@@ -19,7 +19,7 @@ def step(name, *cmd):
 
 
 def main():
-    if not Path("testpack/manifest.yaml").exists():
+    if not Path("testpack/manifest.yaml").exists() or not any(Path("testpack/audio").glob("*")):
         step("build test pack", "testpack/build_synthetic.py")
     rc = 0
     for name, cmd in (("Part 1", ["-m", "evals.part1"]), ("Sync", ["-m", "evals.sync_eval"]), ("Part 2", ["-m", "evals.part2"]),

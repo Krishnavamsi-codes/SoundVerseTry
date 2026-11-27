@@ -13,3 +13,4 @@ evals/results/**/*.wav
 evals/results/**/*.flac
 evals/results/**/*.npz
 evals/_tmp/
+.claude/

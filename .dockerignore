@@ -1,0 +1,13 @@
+.venv/
+.git/
+.claude/
+.pytest_cache/
+**/__pycache__/
+*.egg-info/
+.env
+data/
+evals/results/
+evals/llm_cache/
+evals/_tmp/
+testpack/audio/
+testpack/refs/
