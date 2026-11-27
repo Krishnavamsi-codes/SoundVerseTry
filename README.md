@@ -10,7 +10,7 @@ Beat-grid audio editing where **the LLM interprets and code measures**: audio �
 
 **One command (Docker):** `docker compose up --build` starts the app at http://localhost:8000; `docker compose run --rm --build evals` runs every eval and writes `evals/RESULTS.md`. `.env` is optional (without it the offline stand-in answers chat turns). The first start builds the synthetic test pack (~2-3 min). The image bakes in the Beat This! and Demucs weights. The Docker VM needs about 6 GB of RAM.
 
-**One command (make):** `make demo` builds the test pack if missing, runs every eval (writes `evals/RESULTS.md`) and then serves the UI at http://localhost:8000. `make app` serves the UI only, `make test` runs the 47 tests, `make install` installs dependencies, `make docker` / `make docker-eval` wrap the Docker commands. On Windows with a venv: `make PY=.venv/Scripts/python.exe demo` (plain `make` is not on PATH by default; `mingw32-make` works the same). Verified here: `make test` (47 pass), `make app` (UI HTTP 200), `make -n demo` (plan); the full `make demo` was not run end to end.
+**One command (make):** `make demo` builds the test pack if missing, runs every eval (writes `evals/RESULTS.md`) and then serves the UI at http://localhost:8000. `make app` serves the UI only, `make test` runs the 56 tests, `make install` installs dependencies, `make docker` / `make docker-eval` wrap the Docker commands. On Windows with a venv: `make PY=.venv/Scripts/python.exe demo` (plain `make` is not on PATH by default; `mingw32-make` works the same). Verified here: `make test` (47 pass), `make app` (UI HTTP 200), `make -n demo` (plan); the full `make demo` was not run end to end.
 
 Without Docker or make (Python 3.12 on Windows was used for the recorded results):
 ```powershell
@@ -59,9 +59,12 @@ Real recordings were not provided, so beat accuracy is reported two ways. Do not
 | Real-LLM evaluation | 🟡 | Gemini free tier, one run, temperature 0, **not repeated**; local qwen3:8b only spot-checked (2 prompts, one added a destructive `keep_only`); Anthropic not run (no credit) |
 
 ## Known problems (top 3)
-1. Everything is measured on synthetic audio, and our own 1.000s are optimistic: on another generator's clips the grid drops to mean F 0.897 (metrical-level errors on half-time and slow 6/8 material; downbeat F ≥ 0.80 on only 8/12). Real music (vocals, room, polyphony) will be harder, especially drums and separation.
-2. Drum transcription tops out at F ≈ 0.86 (ghost notes missed); dense melodic parts ≈ 0.75 on held-out synthetic clips.
-3. Real-LLM evidence is thin: several Gemini runs (15/19, 16/19, 17/19, 18/19; results differ run to run), Gemini used to reject the follow-up after `get_sections` for a missing `thought_signature`; the signature is now echoed back (checked once live: "Chop out the boring part." then "161-170" both ran on Gemini, no fallback; the full Part 2 run was not repeated after this fix), and the local 8B model is less accurate than Gemini.
+All measurements use synthetic audio (the test pack was not attached), so the 1.000s on our own clips are optimistic; real music (vocals, room, polyphony) will be harder.
+1. The tracker can lock onto the wrong tempo level, and every edit is only as good as the grid. On another generator's clips beat F is mean 0.897 (downbeat F ≥ 0.80 on 8/12): half-time A2 is only partly fixed, and slow 6/8 clips (A6, H6) score about 0.39 beat F.
+2. Chat numbers are read by hand-written patterns (`beatagent/edit/quantity.py`: "first 4 bars", "bars A-B", "N bars before bar X") that override the model; other wordings still rely on the model, and Gemini varies between runs (15–18 of 19 on the same prompts).
+3. Recreation is weakest on drums and dense melody: drum note F ≈ 0.86 (ghost notes missed) and dense melodic parts ≈ 0.75 on held-out synthetic clips, so busy clips will not sound like the original.
+
+Also: Gemini used to reject the follow-up after `get_sections` for a missing `thought_signature`. The signature is now echoed back (checked once live: "Chop out the boring part." then "161-170" both ran on Gemini with no fallback); the full Part 2 run was not repeated after that fix, and the local 8B model is less accurate than Gemini.
 
 ## Test data provenance
 `testpack/build_synthetic.py` (seeded numpy synthesis + `pretty_midi`); `testpack/manifest.yaml` lists every clip, its origin (SYNTHETIC) and its reference. Hashes in `testpack/HASHES.txt`.

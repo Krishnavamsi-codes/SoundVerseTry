@@ -78,9 +78,9 @@ def part1(L, p1):
     for r in p1:
         a, u, b = r["refined"], r["unrefined"], r["librosa_baseline"]
         L.append(f"| {r['clip']} | {a['median_err_ms']:.1f} | {u['median_err_ms']:.1f} | {a['F_untrimmed']:.3f} | {u['F_untrimmed']:.3f} | {b['F_untrimmed']:.3f} | {b['CMLt']:.3f} |")
-    d = Path("evals/results/part1/A1_drift.png")
+    d = Path("evals/results/part1/A1/A1_drift.png")
     if d.exists():
-        L.append("\nA1 drift plot (estimated − reference beat time vs time): `evals/results/part1/A1_drift.png`\n")
+        L.append("\nA1 drift plot (estimated − reference beat time vs time): `evals/results/part1/A1/A1_drift.png`\n")
 
 
 def sync(L, s):
