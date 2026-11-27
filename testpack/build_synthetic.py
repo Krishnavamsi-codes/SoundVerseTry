@@ -130,7 +130,8 @@ def mtof(m):
 
 # REALISM=1 (opt-in; default 0 = the pack exactly as the brief describes it): hit-time jitter, velocity variation, room reverb and a noise floor, so references stay the
 # exact grid but the audio is no longer machine-perfect. REALISM=0 reproduces the original clean pack.
-REALISM = os.environ.get('REALISM', '0') == '1'
+REALISM = os.environ.get('REALISM', '0') in ('1', 'light')
+LIGHT = os.environ.get('REALISM', '0') == 'light'  # REALISM=light: half the timing jitter, milder velocity spread, less reverb and noise
 CLIP_JITTER_MS = {'A1': 0, 'A2': 14, 'A3': 0, 'A4': 10, 'A5': 12, 'A6': 16, 'A7': 0}  # A1/A7 keep exact kicks (sync is measured on them)
 
 
@@ -147,8 +148,8 @@ class Mix:
 
     def add(self, buf, sample, t, gain=1.0, pan=0.0, ducked=False):
         if REALISM and not ducked:  # human feel: timing jitter (per clip) + velocity variation
-            t += self._rng.normal(0, Mix.jitter_ms / 1000.0) if Mix.jitter_ms else 0.0
-            gain = gain * self._rng.uniform(0.7, 1.15)
+            t += self._rng.normal(0, Mix.jitter_ms * (0.5 if LIGHT else 1.0) / 1000.0) if Mix.jitter_ms else 0.0
+            gain = gain * (self._rng.uniform(0.85, 1.1) if LIGHT else self._rng.uniform(0.7, 1.15))
         i = int(round(t * self.sr))
         if i < 0 or i >= self.n:
             return
@@ -176,7 +177,7 @@ class Mix:
             bus = bus * g[:, None]
         x = self.dry + bus
         if REALISM:
-            wet, floor_db = max(wet, 0.3), max(floor_db, -34)
+            wet, floor_db = (max(wet, 0.2), max(floor_db, -48)) if LIGHT else (max(wet, 0.3), max(floor_db, -34))
         if wet > 0:
             ir = reverb_ir(sr)
             w = np.stack([fftconvolve(x[:, c], ir[:, c])[: self.n] for c in range(2)], axis=1)
