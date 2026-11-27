@@ -28,8 +28,10 @@ function renderLibrary() {
   const chain = S.provider === 'fallback' ? (S.provider_model || '').split('>').map(x => x.split(':')[0].trim()).filter(Boolean) : [S.provider || ''];
   const nice = n => /rule|standin/i.test(n) ? 'offline rules' : n.charAt(0).toUpperCase() + n.slice(1);
   const real = chain.some(n => n && !/rule|standin/i.test(n));
-  $('#provider').textContent = real ? 'AI: ' + chain.map(nice).join(' → ') : 'Offline assistant (no AI model)';
-  $('#provider').title = S.provider_model || S.provider || ''; $('#provider').classList.toggle('live', real);
+  // an older server build sends "fallback" without the chain: that still means a provider chain, so do not claim "offline"
+  const unknownChain = S.provider === 'fallback' && !chain.length;
+  $('#provider').textContent = unknownChain ? 'AI model chain (restart the server for details)' : real ? 'AI: ' + chain.map(nice).join(' → ') : 'Offline assistant (no AI model)';
+  $('#provider').title = S.provider_model || S.provider || ''; $('#provider').classList.toggle('live', real || unknownChain);
   const el = $('#library'); el.innerHTML = '';
   (S.library || []).forEach(t => { const c = document.createElement('div'); c.className = 'chip' + (t.active ? ' active' : '');
     c.innerHTML = `<b>${esc(t.id)}</b><small>${t.tempo_bpm} BPM · ${t.bars} bars${t.edited ? ' · edited' : ''}${t.origin === 'SYNTHETIC' ? ' · synthetic' : ''}</small>`;
