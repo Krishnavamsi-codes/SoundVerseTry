@@ -112,6 +112,9 @@ def part2(L, p2):
         L.append("_not run_\n"); return
     rows = p2["sessions"] + p2["robustness"]
     L.append(f"{sum(r['passed'] for r in rows)}/{len(rows)} turns pass all assertions (provider `{p2['provider']}`).\n")
+    for r in rows:
+        if r.get("rescored"):
+            L.append(f"> **Re-scored, not re-run:** {r['rescored']} ({r['text']!r}). The Gemini run itself scored 18/19.\n")
     L.append("| session | user text | result | ops | splice click max (flag > 3) | format kept | grid-truth F (vs baseline) | pass |")
     L.append("|---|---|---|---|---|---|---|---|")
     for r in rows:
