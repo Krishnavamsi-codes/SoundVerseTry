@@ -1,5 +1,7 @@
 # Beat Agent
 
+
+**Live demo (static, Part 3 only):** https://soundverse-beat-agent-demo.vercel.app — recreated Web Audio pages next to the original clips; the full app runs locally or in Docker.
 Beat-grid audio editing where **the LLM interprets and code measures**: audio → analysis (Beat This! + own grid fitter) → Grid JSON → {click audition, two-track sync, edit engine}; chat → agent → typed ops → resolver/validator → engine → code-generated echo; clip → Demucs / Basic Pitch / drum detector → `score.json` → fixed Web Audio engine → self-contained HTML → headless render → evals.
 
 > The agent's language layer was evaluated with a **real LLM (Gemini `gemini-flash-lite-latest`, free tier)**: 16/19 chat turns pass (15 of the other 18 turns pass on Gemini; S4's last step was answered by a fallback provider, see below) and the failures are reported below. An offline **rule-based stand-in** (19/19, same tool-use interface) and a local Ollama model are kept as fallbacks. All data are **synthetic** (the brief's test pack was not attached). Details and every measured number: [`evals/RESULTS.md`](evals/RESULTS.md). Decisions and deviations: [`DECISIONS.md`](DECISIONS.md). `LISTENING_NOTES.md` is an empty template for a human.
