@@ -80,9 +80,12 @@ def to_oai_messages(system: str, messages: list[dict], native_ollama: bool = Fal
             elif b.get("type") == "tool_use":
                 names[b["id"]] = b["name"]
                 args = b.get("input", {})
-                calls.append({"id": b["id"], "type": "function",
-                              "function": {"name": b["name"],
-                                           "arguments": args if native_ollama else json.dumps(args)}})
+                call = {"id": b["id"], "type": "function",
+                        "function": {"name": b["name"],
+                                     "arguments": args if native_ollama else json.dumps(args)}}
+                if b.get("extra_content") and not native_ollama:  # Gemini: echo thought_signature back unchanged
+                    call["extra_content"] = b["extra_content"]
+                calls.append(call)
             elif b.get("type") == "tool_result":
                 rc = b.get("content", "")
                 rc = rc if isinstance(rc, str) else json.dumps(rc)
@@ -144,8 +147,9 @@ class GeminiProvider:
         prov = f"gemini:{self.model}"
         for tc in msg.get("tool_calls") or []:
             f = tc["function"]
+            extra = {"extra_content": tc["extra_content"]} if tc.get("extra_content") else {}
             return LLMResponse(f["name"], _parse_args(f.get("arguments")), tc.get("id") or "toolu_gemini", usage,
-                               provider=prov)
+                               provider=prov, extra=extra)
         return LLMResponse("reply", {"text": msg.get("content") or ""}, usage=usage, provider=prov)
 
 

@@ -126,7 +126,7 @@ class BeatAgent:
                 cands = find_sections(e.history.state.audio, e.history.state.grid)
                 tid = resp.tool_use_id
                 msgs += [{"role": "assistant", "content": [{"type": "tool_use", "id": tid, "name": "get_sections",
-                                                            "input": {}}]},
+                                                            "input": {}, **resp.extra}]},
                          {"role": "user", "content": [{"type": "tool_result", "tool_use_id": tid,
                                                        "content": json.dumps({"candidates": cands})}]}]
                 continue

@@ -32,6 +32,7 @@ class LLMResponse:
     cached: bool = False
     provider: str = ""
     text: str = ""
+    extra: dict = field(default_factory=dict)  # provider data to echo back with the tool call (Gemini thought_signature)
 
 
 class AnthropicProvider:
@@ -86,7 +87,7 @@ class LLM:
         if not deterministic and f.exists():
             d = json.loads(f.read_text())
             return LLMResponse(d["tool"], d["args"], d.get("tool_use_id", "toolu_cached"), d.get("usage", {}),
-                               cached=True, provider=d.get("provider", ""))
+                               cached=True, provider=d.get("provider", ""), extra=d.get("extra", {}))
         if not deterministic and self.replay:
             raise RuntimeError("LLM_REPLAY=1 and no cached response for this request. Set LLM_REPLAY=0 and "
                                "ANTHROPIC_API_KEY to make live calls.")
@@ -108,7 +109,7 @@ class LLM:
         if not deterministic:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
             f.write_text(json.dumps({"tool": resp.tool, "args": resp.args, "tool_use_id": resp.tool_use_id,
-                                     "usage": resp.usage, "provider": resp.provider}))
+                                     "usage": resp.usage, "provider": resp.provider, "extra": resp.extra}))
         return resp
 
 
