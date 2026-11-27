@@ -1,0 +1,1 @@
+{"tool": "ask_clarification", "args": {"question": "Which of these sections would you like to chop out?", "options": ["Bars 49-64", "Bars 161-176", "Bars 97-112"]}, "tool_use_id": "toolu_ollama_1795795257795_0", "usage": {"input_tokens": 4913, "output_tokens": 65}, "provider": "ollama:qwen3:8b"}

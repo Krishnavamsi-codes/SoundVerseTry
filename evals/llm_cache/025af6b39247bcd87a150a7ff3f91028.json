@@ -1,0 +1,1 @@
+{"tool": "apply_edits", "args": {"ops": [{"op": "fade", "direction": "out", "range": {"count": 8, "kind": "from_end", "unit": "beat"}}]}, "tool_use_id": "call_4831672586799144820", "usage": {"input_tokens": 6206, "output_tokens": 47}, "provider": "gemini:gemini-flash-lite-latest"}

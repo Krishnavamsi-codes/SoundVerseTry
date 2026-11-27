@@ -1,0 +1,1 @@
+{"tool": "reply", "args": {"text": "Beat ranges must start with the earlier beat and end with the later beat (e.g. beat 5-10). Please specify a valid range."}, "tool_use_id": "call_10218268839806108962", "usage": {"input_tokens": 6113, "output_tokens": 45}, "provider": "gemini:gemini-flash-lite-latest"}

@@ -1,0 +1,1 @@
+{"tool": "reply", "args": {"text": "Bar 0 is not a valid bar in this track. Bars are numbered 1 through 186."}, "tool_use_id": "call_3151217751849731869", "usage": {"input_tokens": 6144, "output_tokens": 36}, "provider": "gemini:gemini-flash-lite-latest"}

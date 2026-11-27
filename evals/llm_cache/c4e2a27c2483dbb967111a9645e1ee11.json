@@ -1,0 +1,1 @@
+{"tool": "reply", "args": {"text": "Invalid beat range: start beat 10 is after end beat 5."}, "tool_use_id": "call_9858952058648260372", "usage": {"input_tokens": 6113, "output_tokens": 29}, "provider": "gemini:gemini-flash-lite-latest"}

@@ -96,7 +96,8 @@ class LLM:
             raise BudgetExceeded(f"LLM budget cap of ${self.max_usd:.2f} reached (spent ${self.spent:.2f}).")
         t0 = time.time()
         resp = self.provider.call(system, messages, tools, tool_choice)
-        cost = (resp.usage.get("input_tokens", 0) * self.price_in + resp.usage.get("output_tokens", 0) * self.price_out) / 1e6
+        paid = (resp.provider or self.provider_name).startswith("anthropic")  # gemini free tier / ollama / rules cost $0
+        cost = (resp.usage.get("input_tokens", 0) * self.price_in + resp.usage.get("output_tokens", 0) * self.price_out) / 1e6 if paid else 0.0
         self.spent += cost
         if self.ledger_path:
             self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
@@ -111,9 +112,31 @@ class LLM:
         return resp
 
 
-def default_llm(ledger_path=None) -> LLM:
-    """Anthropic when a key is present and LLM_REPLAY=0, else the offline stand-in."""
+def build_provider_chain(spec: str | None = None):
+    """LLM_PROVIDERS (comma list, in priority order) -> one provider. Entries without a key are skipped.
+    Known: anthropic, gemini, ollama, rules. Default: anthropic,gemini,ollama,rules."""
+    from beatagent.agent.openai_compat import FallbackProvider, GeminiProvider, OllamaProvider
     from beatagent.agent.rulebased import RuleBasedProvider
-    if os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("LLM_REPLAY", "1") == "0":
-        return LLM(AnthropicProvider(), replay=False, ledger_path=ledger_path)
+    spec = spec or os.environ.get("LLM_PROVIDERS") or "anthropic,gemini,ollama,rules"
+    chain = []
+    for name in [s.strip().lower() for s in spec.split(",") if s.strip()]:
+        if name == "anthropic" and os.environ.get("ANTHROPIC_API_KEY"):
+            chain.append(AnthropicProvider())
+        elif name == "gemini" and os.environ.get("GEMINI_API_KEY"):
+            chain.append(GeminiProvider())
+        elif name == "ollama":
+            chain.append(OllamaProvider())
+        elif name == "rules":
+            chain.append(RuleBasedProvider())
+    if not chain:
+        return RuleBasedProvider()
+    return chain[0] if len(chain) == 1 else FallbackProvider(chain)
+
+
+def default_llm(ledger_path=None) -> LLM:
+    """LLM_REPLAY=0 -> live provider chain from LLM_PROVIDERS (see build_provider_chain); else the offline stand-in."""
+    import beatagent.config  # noqa: F401  (loads .env so evals and the server see the same settings)
+    from beatagent.agent.rulebased import RuleBasedProvider
+    if os.environ.get("LLM_REPLAY", "1") == "0":
+        return LLM(build_provider_chain(), replay=False, ledger_path=ledger_path)
     return LLM(RuleBasedProvider(), replay=False, ledger_path=ledger_path)
