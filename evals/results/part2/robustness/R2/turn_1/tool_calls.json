@@ -1,24 +1,9 @@
 [
  {
-  "tool": "apply_edits",
+  "tool": "reply",
   "args": {
-   "ops": [
-    {
-     "op": "repeat",
-     "range": {
-      "kind": "absolute",
-      "unit": "beat",
-      "start": 10,
-      "end": 5
-     },
-     "total_plays": 2
-    }
-   ],
-   "interpretation": "repeat so the section plays 2\u00d7 in total (original + 1).",
-   "alternative_readings": [
-    "if you meant 2 extra copies, say 'repeat it two more times'"
-   ]
+   "text": "Beat ranges must start with the earlier beat and end with the later beat (e.g. beat 5-10). Please specify a valid range."
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

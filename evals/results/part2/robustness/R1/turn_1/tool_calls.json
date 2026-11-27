@@ -6,16 +6,14 @@
     {
      "op": "remove",
      "range": {
-      "kind": "absolute",
-      "unit": "bar",
       "start": 0,
-      "end": null
+      "unit": "bar",
+      "kind": "absolute",
+      "end": 0
      }
     }
-   ],
-   "interpretation": "remove the stated range.",
-   "alternative_readings": []
+   ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

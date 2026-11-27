@@ -4,20 +4,16 @@
   "args": {
    "ops": [
     {
+     "total_plays": 4,
      "op": "repeat",
      "range": {
-      "kind": "from_start",
+      "start": 1,
       "unit": "bar",
-      "count": 4
-     },
-     "total_plays": 4
+      "kind": "absolute"
+     }
     }
-   ],
-   "interpretation": "loop so the section plays 4\u00d7 in total (original + 3).",
-   "alternative_readings": [
-    "if you meant 4 extra copies, say 'repeat it four more times'"
    ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

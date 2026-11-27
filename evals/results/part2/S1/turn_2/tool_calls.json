@@ -5,18 +5,15 @@
    "ops": [
     {
      "op": "fade",
-     "range": {
-      "kind": "from_end",
-      "unit": "beat",
-      "count": 8
-     },
      "direction": "out",
-     "curve": "equal_power"
+     "range": {
+      "count": 8,
+      "kind": "from_end",
+      "unit": "beat"
+     }
     }
-   ],
-   "interpretation": "fade out over the stated range.",
-   "alternative_readings": []
+   ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

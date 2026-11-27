@@ -5,10 +5,10 @@
    "kind": "absolute",
    "unit": "bar",
    "start": 3,
-   "end": null
+   "end": 3
   },
   "to": {
-   "unit": "beat",
+   "unit": "bar",
    "index": -1,
    "side": "before"
   }

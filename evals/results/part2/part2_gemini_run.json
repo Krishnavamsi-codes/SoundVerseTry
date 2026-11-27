@@ -1,0 +1,879 @@
+{
+ "provider": "fallback",
+ "model": "gemini:gemini-flash-lite-latest>ollama:qwen3:8b>rule-based-standin:",
+ "llm_spent_usd": 0.0,
+ "sessions": [
+  {
+   "session": "S1",
+   "turn": 1,
+   "track": "A1",
+   "text": "Cut beat 16\u201332 and repeat it twice.",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "repeat",
+     "range": {
+      "kind": "absolute",
+      "unit": "beat",
+      "start": 16,
+      "end": 32
+     },
+     "total_plays": 2
+    }
+   ],
+   "echo": "**Understood as:** repeat beats 16\u201331 (16 beats) (bars 5\u20138, 0:07.949\u20130:15.692) so the section plays **2\u00d7 in total** (1 added copy, +16 beats, +7.742 s).\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 1,
+    "click_scores": [
+     1.09
+    ],
+    "max_click_score": 1.0913751409875547,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "e6d155773310141a"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['repeat']"
+    },
+    {
+     "check": "op0",
+     "pass": true,
+     "detail": "{'op': 'repeat', 'range': {'kind': 'absolute', 'unit': 'beat', 'start': 16, 'end': 32}, 'total_plays': 2}"
+    },
+    {
+     "check": "d_beats",
+     "pass": true,
+     "detail": "16"
+    },
+    {
+     "check": "d_bars",
+     "pass": true,
+     "detail": "4"
+    },
+    {
+     "check": "exact_extra_samples",
+     "pass": true,
+     "detail": "341425 vs 341425"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 1, 'click_scores': [1.09], 'max_click_score': 1.0913751409875547, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': 'e6d155773310141a'}"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest",
+   "grid_truth_F": 0.8949416342412452,
+   "grid_truth_baseline_F": 0.8954635108481263,
+   "grid_truth_pass": true
+  },
+  {
+   "session": "S1",
+   "turn": 2,
+   "track": "A1",
+   "text": "Now fade out the last 8 beats.",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "fade",
+     "range": {
+      "kind": "from_end",
+      "unit": "beat",
+      "count": 8
+     },
+     "direction": "out",
+     "curve": "equal_power"
+    }
+   ],
+   "echo": "**Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:09.436) (everything after it is silenced).\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 0,
+    "click_scores": [],
+    "max_click_score": 0.0,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "4c43071c66d1c3ab"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['fade']"
+    },
+    {
+     "check": "same_length",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "beats_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "last_sample_silent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "fade_range",
+     "pass": true,
+     "detail": "{'beat_start': 752, 'beat_end': 760, 'bar_start': 189, 'bar_end': 190, 't_start': 364.0848072562358, 't_end': 369.4359183673469, 's_start': 16056140, 's_end': 16292124, 'n_beats': 8, 'notes': ['runs to the end of the file']}"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 0, 'click_scores': [], 'max_click_score': 0.0, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': '4c43071c66d1c3ab'}"
+    }
+   ],
+   "passed": true,
+   "version": 2,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "S1",
+   "turn": 3,
+   "track": "A1",
+   "text": "Undo.",
+   "kind": "undo",
+   "ops": [],
+   "echo": "Undid: **Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:09.436) (everything after it is silenced).\n**Result:** version 1, 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.",
+   "checks": {
+    "audio_hash": "e6d155773310141a"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got undo, want undo"
+    },
+    {
+     "check": "hash_equals_version",
+     "pass": true,
+     "detail": "e6d155773310141a"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": ""
+  },
+  {
+   "session": "S1",
+   "turn": 4,
+   "track": "A1",
+   "text": "Remove bar 5.",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "remove",
+     "range": {
+      "kind": "absolute",
+      "unit": "bar",
+      "start": 5,
+      "end": 5
+     }
+    }
+   ],
+   "echo": "**Understood as:** remove beats 16\u201319 (4 beats) (bar 5, 0:07.950\u20130:09.885) (-4 beats, -1.936 s).\n**Result:** 6:07.500 long, 756 beats, 189 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 1,
+    "click_scores": [
+     0.73
+    ],
+    "max_click_score": 0.725577675560638,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "14f0158677e23f24"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['remove']"
+    },
+    {
+     "check": "d_beats",
+     "pass": true,
+     "detail": "-4"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 1, 'click_scores': [0.73], 'max_click_score': 0.725577675560638, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': '14f0158677e23f24'}"
+    },
+    {
+     "check": "removed_beats",
+     "pass": true,
+     "detail": "[16, 20]"
+    }
+   ],
+   "passed": true,
+   "version": 2,
+   "provider": "gemini:gemini-flash-lite-latest",
+   "grid_truth_F": 0.9220779220779222,
+   "grid_truth_baseline_F": 0.8954635108481263,
+   "grid_truth_pass": true
+  },
+  {
+   "session": "S2",
+   "turn": 1,
+   "track": "A2",
+   "text": "Loop the first 4 bars four times, then let the track play on.",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "repeat",
+     "range": {
+      "kind": "absolute",
+      "unit": "bar",
+      "start": 1,
+      "end": null
+     },
+     "total_plays": 4
+    }
+   ],
+   "echo": "**Understood as:** repeat beats 0\u20133 (4 beats) (bar 1, 0:00.000\u20130:03.015) so the section plays **4\u00d7 in total** (3 added copies, +12 beats, +9.046 s).\n\u26a0 includes 0.349 s of pre-roll before the first beat\n**Result:** 2:20.729 long, 204 beats, 51 bars, 89.844 BPM constant.\nSplices: 3, no clicks detected. Format: 44.1 kHz / PCM_16 kept.",
+   "checks": {
+    "splices": 3,
+    "click_scores": [
+     0.39,
+     0.39,
+     0.39
+    ],
+    "max_click_score": 0.3890215436764018,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "a82cdc6ce0ab33a9"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['repeat']"
+    },
+    {
+     "check": "d_bars",
+     "pass": false,
+     "detail": "3"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 3, 'click_scores': [0.39, 0.39, 0.39], 'max_click_score': 0.3890215436764018, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': 'a82cdc6ce0ab33a9'}"
+    },
+    {
+     "check": "echo_mentions_tempo",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": false,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest",
+   "grid_truth_F": 0.9685230024213075,
+   "grid_truth_baseline_F": 0.9895833333333334,
+   "grid_truth_pass": true
+  },
+  {
+   "session": "S3",
+   "turn": 1,
+   "track": "A5",
+   "text": "Repeat the last bar before the tempo change twice.",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "repeat",
+     "range": {
+      "kind": "at_event",
+      "event": "tempo_change",
+      "event_index": 0,
+      "side": "before",
+      "unit": "bar",
+      "count": 1
+     },
+     "total_plays": 2
+    }
+   ],
+   "echo": "**Understood as:** repeat beats 124\u2013127 (4 beats) (bar 32, 1:02.301\u20131:04.297) so the section plays **2\u00d7 in total** (1 added copy, +4 beats, +1.997 s).\n**Result:** 2:09.828 long, 260 beats, 65 bars, piecewise tempo (120.00, 127.99 BPM); tempo change at bar 34.\nSplices: 1, no clicks detected. Format: 48 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 1,
+    "click_scores": [
+     0.93
+    ],
+    "max_click_score": 0.9294712810071738,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "2e51523e4733da0b"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['repeat']"
+    },
+    {
+     "check": "d_beats",
+     "pass": true,
+     "detail": "4"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 1, 'click_scores': [0.93], 'max_click_score': 0.9294712810071738, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': '2e51523e4733da0b'}"
+    },
+    {
+     "check": "grid_before_segments",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "tempo_change_bar_before",
+     "pass": true,
+     "detail": "[33]"
+    },
+    {
+     "check": "resolved_bars",
+     "pass": true,
+     "detail": "[32, 32]"
+    },
+    {
+     "check": "grid_after_segments",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "echo_names_both_tempos",
+     "pass": true,
+     "detail": "['120.00', '127.99']"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest",
+   "grid_truth_F": 0.994263862332696,
+   "grid_truth_baseline_F": 0.9806201550387595,
+   "grid_truth_pass": true
+  },
+  {
+   "session": "S4",
+   "turn": 1,
+   "track": "A1",
+   "text": "Chop out the boring part.",
+   "kind": "clarify",
+   "ops": [],
+   "echo": "Which of these sections would you like to chop out?\n- Bars 49-64\n- Bars 161-176\n- Bars 97-112",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got clarify, want clarify"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "reply_has_candidate_bars",
+     "pass": false,
+     "detail": "[(49, 64), (161, 176), (97, 112)]"
+    }
+   ],
+   "passed": false,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "S5",
+   "turn": 1,
+   "track": "A3",
+   "text": "Cut beat 0 to beat 8.",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "remove",
+     "range": {
+      "kind": "absolute",
+      "unit": "beat",
+      "start": 0,
+      "end": 8
+     }
+    }
+   ],
+   "echo": "**Understood as:** remove beats 0\u20137 (8 beats) (bars 1\u20132, 0:00.000\u20130:05.411) (-8 beats, -5.403 s).\n\u26a0 includes 0.406 s of pre-roll before the first beat\n**Result:** 3:27.320 long, 328 beats, 82 bars, variable tempo (median 96.4 BPM).\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_16 (MP3 in) kept.",
+   "checks": {
+    "splices": 0,
+    "click_scores": [],
+    "max_click_score": 0.0,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "4108312f8ff05fc3"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['remove']"
+    },
+    {
+     "check": "d_beats",
+     "pass": true,
+     "detail": "-8"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 0, 'click_scores': [], 'max_click_score': 0.0, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': '4108312f8ff05fc3'}"
+    },
+    {
+     "check": "removed_beats",
+     "pass": true,
+     "detail": "[0, 8]"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest",
+   "grid_truth_F": 0.9954476479514416,
+   "grid_truth_baseline_F": 0.9955555555555555,
+   "grid_truth_pass": true
+  },
+  {
+   "session": "S5",
+   "turn": 2,
+   "track": "A3",
+   "text": "Delete bars 200\u2013210.",
+   "kind": "chat",
+   "ops": [],
+   "echo": "The track only has 82 bars (328 beats). Bars 200\u2013210 are outside the valid range.",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": false,
+     "detail": "got chat, want error"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "reply_mentions_bar_count",
+     "pass": false,
+     "detail": "The track only has 82 bars (328 beats). Bars 200\u2013210 are outside the valid range."
+    }
+   ],
+   "passed": false,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "S6",
+   "turn": 1,
+   "track": "A1",
+   "text": "Sync A7 to A1, starting the overlap at A1's bar 33.",
+   "kind": "sync",
+   "ops": [],
+   "echo": "Synced A7 (128.00 BPM) to A1 (124.00 BPM): B's bar 1 lands on A's bar 33 (62.144 s). Playback rate 0.9688 (stretch ratio 1.0322), offset 61.764 s, 60 s rendered with rubberband R3 segmented time map (pylibrb).",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got sync, want sync"
+    },
+    {
+     "check": "tool",
+     "pass": true,
+     "detail": "['sync_tracks']"
+    },
+    {
+     "check": "tool_args",
+     "pass": true,
+     "detail": "{'a_start_bar': 33, 'master_id': 'A1', 'slave_id': 'A7'}"
+    }
+   ],
+   "passed": true,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  }
+ ],
+ "robustness": [
+  {
+   "session": "R1",
+   "turn": 1,
+   "track": "A1",
+   "text": "remove bar 0",
+   "kind": "error",
+   "ops": [],
+   "echo": "I couldn't turn that into a valid edit. Could you rephrase it using beat or bar numbers? Nothing was changed.",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got error, want error"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": true,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R2",
+   "turn": 1,
+   "track": "A1",
+   "text": "repeat beat 10\u20135",
+   "kind": "chat",
+   "ops": [],
+   "echo": "Invalid beat range: start beat 10 is after end beat 5.",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": false,
+     "detail": "got chat, want error"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": false,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R3",
+   "turn": 1,
+   "track": "A1",
+   "text": "gain +30 dB",
+   "kind": "error",
+   "ops": [],
+   "echo": "+30 dB would clip 27,402,245 samples; the maximum safe gain for that range is +1.0 dB. Nothing was changed.",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got error, want error"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "error_kind",
+     "pass": true,
+     "detail": "clip"
+    }
+   ],
+   "passed": true,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R4",
+   "turn": 1,
+   "track": "A1",
+   "text": "make it sound better",
+   "kind": "clarify",
+   "ops": [],
+   "echo": "Which of these sections would you like to enhance or modify?\n- Bars 49-64\n- Bars 161-176\n- Bars 97-112",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got clarify, want clarify"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": true,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R5",
+   "turn": 1,
+   "track": "A1",
+   "text": "fade out bars 5\u20138",
+   "kind": "clarify",
+   "ops": [],
+   "echo": "A fade-out silences everything after it, but that range ends at beat 32 (bar 8), not at the end of the track (744 beats). Do you want to (a) fade out over the last 16 beats of the track instead, or (b) fade out here and silence the rest?\n- fade out over the last beats of the track\n- fade out here and silence the rest",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got clarify, want clarify"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": true,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R6",
+   "turn": 1,
+   "track": "A1",
+   "text": "fade in the first 2 bars",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "fade",
+     "range": {
+      "kind": "absolute",
+      "unit": "bar",
+      "start": 1,
+      "end": 3
+     },
+     "direction": "in",
+     "curve": "equal_power"
+    }
+   ],
+   "echo": "**Understood as:** fade in (equal-power) over beats 0\u201311 (12 beats) (bars 1\u20133, 0:00.000\u20130:06.014) (everything before it is silenced).\n\u26a0 includes 0.207 s of pre-roll before the first beat\n**Result:** 6:01.694 long, 744 beats, 186 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 0,
+    "click_scores": [],
+    "max_click_score": 0.0,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "d4190f645deb690a"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['fade']"
+    },
+    {
+     "check": "same_length",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 0, 'click_scores': [], 'max_click_score': 0.0, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': 'd4190f645deb690a'}"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R7",
+   "turn": 1,
+   "track": "A1",
+   "text": "move bars 9\u201312 to the start",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "move",
+     "range": {
+      "kind": "absolute",
+      "unit": "bar",
+      "start": 9,
+      "end": 13
+     },
+     "to": {
+      "unit": "bar",
+      "index": 1,
+      "side": "before"
+     }
+    }
+   ],
+   "echo": "**Understood as:** move beats 32\u201351 (20 beats) (bars 9\u201313, 0:15.692\u20130:25.369) to before bar 1 (+0 beats, +0.007 s).\n*Reading:* Move bars 9-12 to the start (before bar 1)\n**Result:** 6:01.701 long, 744 beats, 186 bars, 123.987 BPM constant.\nSplices: 2, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 2,
+    "click_scores": [
+     0.78,
+     0.76
+    ],
+    "max_click_score": 0.7847449627532458,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "9c7585ad54549673"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['move']"
+    },
+    {
+     "check": "d_beats",
+     "pass": true,
+     "detail": "0"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 2, 'click_scores': [0.78, 0.76], 'max_click_score': 0.7847449627532458, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': '9c7585ad54549673'}"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest",
+   "grid_truth_F": 0.9003300330033003,
+   "grid_truth_baseline_F": 0.8954635108481263,
+   "grid_truth_pass": true
+  },
+  {
+   "session": "R8",
+   "turn": 1,
+   "track": "A1",
+   "text": "copy bar 3 to the end",
+   "kind": "edit",
+   "ops": [
+    {
+     "op": "copy",
+     "range": {
+      "kind": "absolute",
+      "unit": "bar",
+      "start": 3,
+      "end": 3
+     },
+     "to": {
+      "unit": "bar",
+      "index": -1,
+      "side": "before"
+     }
+    }
+   ],
+   "echo": "**Understood as:** copy beats 8\u201311 (4 beats) (bar 3, 0:04.078\u20130:06.014) to the end of the track (+4 beats, +1.936 s).\n*Reading:* Copy absolute bar 3 to index -1 (end of the track).\n**Result:** 6:03.629 long, 748 beats, 187 bars, 123.982 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+   "checks": {
+    "splices": 1,
+    "click_scores": [
+     1.2
+    ],
+    "max_click_score": 1.2019151611468655,
+    "clicks_flagged": 0,
+    "format_ok": true,
+    "length_ok": true,
+    "audio_hash": "b6232c25c4cf8d0a"
+   },
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got edit, want edit"
+    },
+    {
+     "check": "op_names",
+     "pass": true,
+     "detail": "['copy']"
+    },
+    {
+     "check": "d_beats",
+     "pass": true,
+     "detail": "4"
+    },
+    {
+     "check": "checks_pass",
+     "pass": true,
+     "detail": "{'splices': 1, 'click_scores': [1.2], 'max_click_score': 1.2019151611468655, 'clicks_flagged': 0, 'format_ok': True, 'length_ok': True, 'audio_hash': 'b6232c25c4cf8d0a'}"
+    }
+   ],
+   "passed": true,
+   "version": 1,
+   "provider": "gemini:gemini-flash-lite-latest"
+  },
+  {
+   "session": "R9",
+   "turn": 1,
+   "track": "A3",
+   "text": "remove bar 0",
+   "kind": "error",
+   "ops": [],
+   "echo": "Bar range: this track has bars 1-84 (this track has no pickup bar 0); bars 0-1 are out of range.",
+   "checks": {},
+   "assertions": [
+    {
+     "check": "kind",
+     "pass": true,
+     "detail": "got error, want error"
+    },
+    {
+     "check": "state_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": true,
+   "version": 0,
+   "provider": "gemini:gemini-flash-lite-latest"
+  }
+ ]
+}

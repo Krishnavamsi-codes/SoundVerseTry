@@ -4,23 +4,20 @@
   "args": {
    "ops": [
     {
+     "to": {
+      "unit": "bar",
+      "index": -1
+     },
      "op": "copy",
      "range": {
-      "kind": "absolute",
-      "unit": "bar",
+      "end": 3,
       "start": 3,
-      "end": null
-     },
-     "to": {
-      "unit": "beat",
-      "index": -1,
-      "side": "before"
+      "unit": "bar",
+      "kind": "absolute"
      }
     }
-   ],
-   "interpretation": "copy the section to the stated position.",
-   "alternative_readings": []
+   ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

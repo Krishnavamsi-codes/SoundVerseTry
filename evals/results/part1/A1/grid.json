@@ -7685,11 +7685,11 @@
    "band": "full",
    "mode": "per-segment"
   },
-  "runtime_s": 2.66,
+  "runtime_s": 2.73,
   "stages_s": {
    "beat_tracker_s": 42.75,
-   "grid_s": 0.07,
-   "refine_s": 0.03
+   "grid_s": 0.05,
+   "refine_s": 0.01
   },
   "code_version": "0.1.0",
   "phases": [

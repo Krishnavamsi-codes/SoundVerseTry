@@ -1,7 +1,7 @@
 [
  {
   "user": "Cut beat 0 to beat 8.",
-  "assistant": "**Understood as:** remove beats 0\u20137 (8 beats) (bars 1\u20132, 0:00.000\u20130:05.411) (-8 beats, -5.403 s).\n*Reading:* remove the stated range.\n\u26a0 includes 0.406 s of pre-roll before the first beat\n**Result:** 3:27.320 long, 328 beats, 82 bars, variable tempo (median 96.4 BPM).\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_16 (MP3 in) kept.",
+  "assistant": "**Understood as:** remove beats 0\u20137 (8 beats) (bars 1\u20132, 0:00.000\u20130:05.411) (-8 beats, -5.403 s).\n\u26a0 includes 0.406 s of pre-roll before the first beat\n**Result:** 3:27.320 long, 328 beats, 82 bars, variable tempo (median 96.4 BPM).\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_16 (MP3 in) kept.",
   "kind": "edit",
   "ops": [
    {
@@ -17,8 +17,8 @@
  },
  {
   "user": "Delete bars 200\u2013210.",
-  "assistant": "Bar range: this track has bars 1-82 (this track has no pickup bar 0); bars 200-210 are out of range.",
-  "kind": "error",
+  "assistant": "The track only has 82 bars, so bars 200\u2013210 do not exist. Please specify a valid bar range within 1 to 82.",
+  "kind": "chat",
   "ops": []
  }
 ]

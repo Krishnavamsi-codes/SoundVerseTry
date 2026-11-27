@@ -1,1 +1,1 @@
-Bar range: this track has bars 1-82 (this track has no pickup bar 0); bars 200-210 are out of range.
+The track only has 82 bars, so bars 200–210 do not exist. Please specify a valid bar range within 1 to 82.

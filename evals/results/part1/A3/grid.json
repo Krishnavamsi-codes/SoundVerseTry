@@ -3501,11 +3501,11 @@
    "band": "full",
    "mode": "per-beat"
   },
-  "runtime_s": 1.71,
+  "runtime_s": 1.5,
   "stages_s": {
    "beat_tracker_s": 24.62,
-   "grid_s": 0.07,
-   "refine_s": 0.98
+   "grid_s": 0.06,
+   "refine_s": 0.6
   },
   "code_version": "0.1.0",
   "phases": [

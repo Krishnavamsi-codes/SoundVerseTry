@@ -1,15 +1,19 @@
 [
  {
+  "tool": "get_sections",
+  "args": {},
+  "provider": "gemini:gemini-flash-lite-latest"
+ },
+ {
   "tool": "ask_clarification",
   "args": {
-   "question": "\"Better\" is subjective and I'd rather not guess. What would you like changed? I can remove, repeat, move, copy, fade or change the gain of any beats or bars.",
+   "question": "Which of these sections would you like to enhance or modify?",
    "options": [
-    "Remove a section",
-    "Repeat a section",
-    "Fade in/out",
-    "Change volume"
+    "Bars 49-64",
+    "Bars 97-112",
+    "Bars 161-176"
    ]
   },
-  "provider": "rule-based-standin"
+  "provider": "ollama:qwen3:8b"
  }
 ]

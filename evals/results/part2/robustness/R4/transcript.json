@@ -1,7 +1,7 @@
 [
  {
   "user": "make it sound better",
-  "assistant": "\"Better\" is subjective and I'd rather not guess. What would you like changed? I can remove, repeat, move, copy, fade or change the gain of any beats or bars.\n- Remove a section\n- Repeat a section\n- Fade in/out\n- Change volume",
+  "assistant": "Which of these sections would you like to enhance or modify?\n- Bars 49-64\n- Bars 97-112\n- Bars 161-176",
   "kind": "clarify",
   "ops": []
  }

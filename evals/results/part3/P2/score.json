@@ -42,21 +42,21 @@
      "synth": "snare",
      "params": {
       "tone_hz": 204.6,
-      "noise_bp_hz": 4523.8,
+      "noise_bp_hz": 4522.8,
       "decay_s": 0.6
      }
     },
     "hat_closed": {
      "synth": "hat",
      "params": {
-      "hp_hz": 8159.6,
+      "hp_hz": 8158.0,
       "decay_s": 0.285
      }
     },
     "hat_open": {
      "synth": "hat",
      "params": {
-      "hp_hz": 8001.5,
+      "hp_hz": 8002.2,
       "decay_s": 0.8
      }
     }
@@ -103,7 +103,7 @@
      "start_beat": 1.0,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 120,
+     "velocity": 119,
      "instrument": "snare",
      "start_s_measured": 0.599,
      "start_beat_raw": 0.9991
@@ -141,14 +141,14 @@
      "pitch": 38,
      "velocity": 106,
      "instrument": "snare",
-     "start_s_measured": 1.4988,
-     "start_beat_raw": 2.4988
+     "start_s_measured": 1.4959,
+     "start_beat_raw": 2.4939
     },
     {
      "start_beat": 2.5,
      "duration_beats": 0.25,
      "pitch": 36,
-     "velocity": 114,
+     "velocity": 115,
      "instrument": "kick",
      "start_s_measured": 1.4988,
      "start_beat_raw": 2.4988
@@ -157,7 +157,7 @@
      "start_beat": 2.5,
      "duration_beats": 0.25,
      "pitch": 42,
-     "velocity": 109,
+     "velocity": 108,
      "instrument": "hat_closed",
      "start_s_measured": 1.4988,
      "start_beat_raw": 2.4988
@@ -193,7 +193,7 @@
      "start_beat": 4.0,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 108,
+     "velocity": 109,
      "instrument": "snare",
      "start_s_measured": 2.3985,
      "start_beat_raw": 3.9984
@@ -202,7 +202,7 @@
      "start_beat": 4.0,
      "duration_beats": 0.25,
      "pitch": 36,
-     "velocity": 116,
+     "velocity": 117,
      "instrument": "kick",
      "start_s_measured": 2.3985,
      "start_beat_raw": 3.9984
@@ -229,7 +229,7 @@
      "start_beat": 5.0,
      "duration_beats": 0.25,
      "pitch": 42,
-     "velocity": 117,
+     "velocity": 118,
      "instrument": "hat_closed",
      "start_s_measured": 2.9994,
      "start_beat_raw": 4.9998
@@ -242,6 +242,15 @@
      "instrument": "hat_closed",
      "start_s_measured": 3.3012,
      "start_beat_raw": 5.5029
+    },
+    {
+     "start_beat": 5.5,
+     "duration_beats": 0.25,
+     "pitch": 36,
+     "velocity": 24,
+     "instrument": "kick",
+     "start_s_measured": 3.3128,
+     "start_beat_raw": 5.5222
     },
     {
      "start_beat": 5.75,
@@ -265,7 +274,7 @@
      "start_beat": 6.5,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 106,
+     "velocity": 109,
      "instrument": "snare",
      "start_s_measured": 3.8991,
      "start_beat_raw": 6.4994
@@ -283,7 +292,7 @@
      "start_beat": 6.5,
      "duration_beats": 0.25,
      "pitch": 36,
-     "velocity": 122,
+     "velocity": 123,
      "instrument": "kick",
      "start_s_measured": 3.9049,
      "start_beat_raw": 6.509
@@ -301,7 +310,7 @@
      "start_beat": 7.0,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 119,
+     "velocity": 118,
      "instrument": "snare",
      "start_s_measured": 4.201,
      "start_beat_raw": 7.0025
@@ -319,7 +328,7 @@
      "start_beat": 7.75,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 93,
+     "velocity": 92,
      "instrument": "snare",
      "start_s_measured": 4.6509,
      "start_beat_raw": 7.7523
@@ -391,7 +400,7 @@
      "start_beat": 10.5,
      "duration_beats": 0.25,
      "pitch": 36,
-     "velocity": 112,
+     "velocity": 113,
      "instrument": "kick",
      "start_s_measured": 6.2966,
      "start_beat_raw": 10.4951
@@ -409,7 +418,7 @@
      "start_beat": 11.0,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 118,
+     "velocity": 117,
      "instrument": "snare",
      "start_s_measured": 6.5984,
      "start_beat_raw": 10.9982
@@ -490,7 +499,7 @@
      "start_beat": 13.75,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 110,
+     "velocity": 109,
      "instrument": "snare",
      "start_s_measured": 8.25,
      "start_beat_raw": 13.7508
@@ -508,7 +517,7 @@
      "start_beat": 14.5,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 106,
+     "velocity": 105,
      "instrument": "snare",
      "start_s_measured": 8.6969,
      "start_beat_raw": 14.4957
@@ -535,7 +544,7 @@
      "start_beat": 15.0,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 120,
+     "velocity": 119,
      "instrument": "snare",
      "start_s_measured": 8.9988,
      "start_beat_raw": 14.9988
@@ -553,7 +562,7 @@
      "start_beat": 15.75,
      "duration_beats": 0.25,
      "pitch": 38,
-     "velocity": 98,
+     "velocity": 97,
      "instrument": "snare",
      "start_s_measured": 9.4516,
      "start_beat_raw": 15.7535
@@ -570,16 +579,16 @@
    "synth": {
     "type": "subtractive",
     "osc": "sawtooth",
-    "cutoff_hz": 538.4,
+    "cutoff_hz": 539.0,
     "resonance": 2.0,
-    "env_amount_hz": 403.8,
+    "env_amount_hz": 404.3,
     "attack_s": 0.005,
-    "decay_s": 0.577,
+    "decay_s": 0.576,
     "sustain": 0.6,
     "release_s": 0.08,
     "measured": {
-     "centroid_hz": 336.5,
-     "even_odd": 0.681
+     "centroid_hz": 336.9,
+     "even_odd": 0.789
     }
    },
    "notes": [
@@ -623,7 +632,7 @@
      "start_beat": 3.25,
      "duration_beats": 0.6423,
      "pitch": 40,
-     "velocity": 105,
+     "velocity": 106,
      "instrument": null,
      "start_s_measured": 1.9621,
      "start_beat_raw": 3.271
@@ -632,7 +641,7 @@
      "start_beat": 4.0,
      "duration_beats": 0.75,
      "pitch": 43,
-     "velocity": 103,
+     "velocity": 101,
      "instrument": null,
      "start_s_measured": 2.3929,
      "start_beat_raw": 3.9891
@@ -641,7 +650,7 @@
      "start_beat": 4.75,
      "duration_beats": 0.5,
      "pitch": 55,
-     "velocity": 107,
+     "velocity": 106,
      "instrument": null,
      "start_s_measured": 2.8457,
      "start_beat_raw": 4.7437
@@ -650,7 +659,7 @@
      "start_beat": 5.5,
      "duration_beats": 0.75,
      "pitch": 43,
-     "velocity": 104,
+     "velocity": 103,
      "instrument": null,
      "start_s_measured": 3.3101,
      "start_beat_raw": 5.5177
@@ -659,7 +668,7 @@
      "start_beat": 6.5,
      "duration_beats": 0.75,
      "pitch": 50,
-     "velocity": 105,
+     "velocity": 104,
      "instrument": null,
      "start_s_measured": 3.9022,
      "start_beat_raw": 6.5046
@@ -677,7 +686,7 @@
      "start_beat": 8.0,
      "duration_beats": 0.75,
      "pitch": 38,
-     "velocity": 106,
+     "velocity": 105,
      "instrument": null,
      "start_s_measured": 4.7743,
      "start_beat_raw": 7.9579
@@ -686,7 +695,7 @@
      "start_beat": 8.75,
      "duration_beats": 0.6398,
      "pitch": 50,
-     "velocity": 105,
+     "velocity": 106,
      "instrument": null,
      "start_s_measured": 5.2503,
      "start_beat_raw": 8.7513
@@ -731,7 +740,7 @@
      "start_beat": 12.75,
      "duration_beats": 0.6109,
      "pitch": 53,
-     "velocity": 105,
+     "velocity": 106,
      "instrument": null,
      "start_s_measured": 7.6548,
      "start_beat_raw": 12.7589
@@ -740,7 +749,7 @@
      "start_beat": 13.5,
      "duration_beats": 0.75,
      "pitch": 41,
-     "velocity": 103,
+     "velocity": 104,
      "instrument": null,
      "start_s_measured": 8.0973,
      "start_beat_raw": 13.4963
@@ -758,7 +767,7 @@
      "start_beat": 15.25,
      "duration_beats": 0.75,
      "pitch": 41,
-     "velocity": 104,
+     "velocity": 103,
      "instrument": null,
      "start_s_measured": 9.1538,
      "start_beat_raw": 15.2572

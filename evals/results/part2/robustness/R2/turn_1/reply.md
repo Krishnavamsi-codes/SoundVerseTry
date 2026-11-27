@@ -1,1 +1,1 @@
-The start beat (10) is after the end beat (5).
+Beat ranges must start with the earlier beat and end with the later beat (e.g. beat 5-10). Please specify a valid range.

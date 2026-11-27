@@ -1,5 +1,4 @@
-"Better" is subjective and I'd rather not guess. What would you like changed? I can remove, repeat, move, copy, fade or change the gain of any beats or bars.
-- Remove a section
-- Repeat a section
-- Fade in/out
-- Change volume
+Which of these sections would you like to enhance or modify?
+- Bars 49-64
+- Bars 97-112
+- Bars 161-176

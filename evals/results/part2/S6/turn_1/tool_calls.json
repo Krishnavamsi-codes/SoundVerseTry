@@ -6,6 +6,6 @@
    "slave_id": "A7",
    "a_start_bar": 33
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

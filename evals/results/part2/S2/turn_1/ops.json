@@ -2,9 +2,10 @@
  {
   "op": "repeat",
   "range": {
-   "kind": "from_start",
+   "kind": "absolute",
    "unit": "bar",
-   "count": 4
+   "start": 1,
+   "end": null
   },
   "total_plays": 4
  }

@@ -26,7 +26,7 @@
    },
    "n_beats_est": 744,
    "n_beats_ref": 744,
-   "runtime_s": 2.66,
+   "runtime_s": 2.73,
    "median_err_ms": 1.5899194525665905,
    "p95_err_ms": 3.457100059381446,
    "max_err_ms": 3.774458165082706,
@@ -64,7 +64,7 @@
    },
    "n_beats_est": 744,
    "n_beats_ref": 744,
-   "runtime_s": 1.03,
+   "runtime_s": 1.48,
    "median_err_ms": 18.598877107862677,
    "p95_err_ms": 21.457100059353706,
    "max_err_ms": 21.774458165054966,
@@ -84,9 +84,9 @@
    "Pscore": 0.8051075268817204,
    "F_trimmed": 0.7938288920056101,
    "tempo": 123.046875,
-   "runtime_s": 3.3472084999084473
+   "runtime_s": 12.332690715789795
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true,
    "drift<=10ms": true,
@@ -120,7 +120,7 @@
    },
    "n_beats_est": 192,
    "n_beats_ref": 192,
-   "runtime_s": 0.44,
+   "runtime_s": 0.61,
    "median_err_ms": 0.47248827366175306,
    "p95_err_ms": 1.2347327981391043,
    "max_err_ms": 1.328554944253879,
@@ -160,7 +160,7 @@
    },
    "n_beats_est": 192,
    "n_beats_ref": 192,
-   "runtime_s": 0.39,
+   "runtime_s": 0.49,
    "median_err_ms": 14.611666516884725,
    "p95_err_ms": 15.4575158319048,
    "max_err_ms": 15.551887978020318,
@@ -182,9 +182,9 @@
    "Pscore": 0.4947916666666667,
    "F_trimmed": 0.6642599277978339,
    "tempo": 45.333059210526315,
-   "runtime_s": 0.5281004905700684
+   "runtime_s": 0.47362685203552246
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true
   }
@@ -216,7 +216,7 @@
    },
    "n_beats_est": 336,
    "n_beats_ref": 336,
-   "runtime_s": 1.71,
+   "runtime_s": 1.5,
    "median_err_ms": 6.396999999994435,
    "p95_err_ms": 19.034499999985854,
    "max_err_ms": 27.21000000000373,
@@ -252,7 +252,7 @@
    },
    "n_beats_est": 336,
    "n_beats_ref": 336,
-   "runtime_s": 0.79,
+   "runtime_s": 0.96,
    "median_err_ms": 7.761500000000865,
    "p95_err_ms": 21.226999999998775,
    "max_err_ms": 33.579000000003134,
@@ -272,9 +272,9 @@
    "Pscore": 0.9910714285714286,
    "F_trimmed": 1.0,
    "tempo": 95.703125,
-   "runtime_s": 0.8497321605682373
+   "runtime_s": 0.7635467052459717
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true
   }
@@ -298,7 +298,7 @@
    "tempo_type": "constant",
    "time_signature": "4/4",
    "bpb": 4,
-   "confidence": 0.9999783383937093,
+   "confidence": 0.9999783383942777,
    "components": {
     "peak": 0.9999,
     "fit": 1.0,
@@ -306,10 +306,10 @@
    },
    "n_beats_est": 112,
    "n_beats_ref": 112,
-   "runtime_s": 0.36,
-   "median_err_ms": 2.8421709430404007e-11,
-   "p95_err_ms": 4.263256414560601e-11,
-   "max_err_ms": 5.6843418860808015e-11,
+   "runtime_s": 0.59,
+   "median_err_ms": 1.4210854715202004e-11,
+   "p95_err_ms": 2.8421709430404007e-11,
+   "max_err_ms": 4.263256414560601e-11,
    "pct_within_10ms": 100.0,
    "tempo_changes": [],
    "warnings": [
@@ -338,7 +338,7 @@
    "tempo_type": "constant",
    "time_signature": "4/4",
    "bpb": 4,
-   "confidence": 0.9999783383937093,
+   "confidence": 0.9999783383942777,
    "components": {
     "peak": 0.9999,
     "fit": 1.0,
@@ -346,10 +346,10 @@
    },
    "n_beats_est": 112,
    "n_beats_ref": 112,
-   "runtime_s": 0.35,
-   "median_err_ms": 2.8421709430404007e-11,
-   "p95_err_ms": 4.263256414560601e-11,
-   "max_err_ms": 5.6843418860808015e-11,
+   "runtime_s": 0.42,
+   "median_err_ms": 1.4210854715202004e-11,
+   "p95_err_ms": 2.8421709430404007e-11,
+   "max_err_ms": 4.263256414560601e-11,
    "pct_within_10ms": 100.0,
    "tempo_changes": [],
    "warnings": [
@@ -368,9 +368,9 @@
    "Pscore": 0.5,
    "F_trimmed": 0.6666666666666666,
    "tempo": 49.69200721153846,
-   "runtime_s": 0.44759631156921387
+   "runtime_s": 0.44584107398986816
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true
   }
@@ -390,7 +390,7 @@
    "Pscore": 1.0,
    "F_trimmed": 1.0,
    "downbeat_F": 1.0,
-   "tempo_est": 122.35716668836312,
+   "tempo_est": 122.35716668836136,
    "tempo_type": "piecewise",
    "time_signature": "4/4",
    "bpb": 4,
@@ -402,10 +402,10 @@
    },
    "n_beats_est": 256,
    "n_beats_ref": 256,
-   "runtime_s": 0.5,
+   "runtime_s": 0.67,
    "median_err_ms": 0.7141684864588882,
-   "p95_err_ms": 2.541584645658901,
-   "max_err_ms": 3.000000000056957,
+   "p95_err_ms": 2.54158464564469,
+   "max_err_ms": 3.0000000000427463,
    "pct_within_10ms": 100.0,
    "tempo_changes": [
     [
@@ -435,7 +435,7 @@
    "Pscore": 1.0,
    "F_trimmed": 1.0,
    "downbeat_F": 1.0,
-   "tempo_est": 123.42717909728793,
+   "tempo_est": 123.42717909728613,
    "tempo_type": "piecewise",
    "time_signature": "4/4",
    "bpb": 4,
@@ -447,8 +447,8 @@
    },
    "n_beats_est": 256,
    "n_beats_ref": 256,
-   "runtime_s": 0.48,
-   "median_err_ms": 17.20252368115213,
+   "runtime_s": 0.72,
+   "median_err_ms": 17.202523681145024,
    "p95_err_ms": 21.10600182689204,
    "max_err_ms": 21.295823878745068,
    "pct_within_10ms": 5.859375,
@@ -473,9 +473,9 @@
    "Pscore": 0.99609375,
    "F_trimmed": 1.0,
    "tempo": 123.046875,
-   "runtime_s": 0.5083436965942383
+   "runtime_s": 0.5116558074951172
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true
   }
@@ -507,7 +507,7 @@
    },
    "n_beats_est": 140,
    "n_beats_ref": 140,
-   "runtime_s": 0.36,
+   "runtime_s": 0.64,
    "median_err_ms": 0.6752942606951251,
    "p95_err_ms": 0.8367852390228414,
    "max_err_ms": 0.8547286810586807,
@@ -545,7 +545,7 @@
    },
    "n_beats_est": 140,
    "n_beats_ref": 140,
-   "runtime_s": 0.35,
+   "runtime_s": 0.41,
    "median_err_ms": 11.175294260695523,
    "p95_err_ms": 11.33678523902324,
    "max_err_ms": 11.35472868105869,
@@ -565,9 +565,9 @@
    "Pscore": 0.3333333333333333,
    "F_trimmed": 0.4,
    "tempo": 103.359375,
-   "runtime_s": 0.4434182643890381
+   "runtime_s": 0.4165046215057373
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true
   }
@@ -587,11 +587,11 @@
    "Pscore": 1.0,
    "F_trimmed": 1.0,
    "downbeat_F": 1.0,
-   "tempo_est": 127.99670318755756,
+   "tempo_est": 127.99670318755753,
    "tempo_type": "constant",
    "time_signature": "4/4",
    "bpb": 4,
-   "confidence": 0.7459363850155644,
+   "confidence": 0.7459363850150451,
    "components": {
     "peak": 1.0,
     "fit": 0.6089,
@@ -599,10 +599,10 @@
    },
    "n_beats_est": 384,
    "n_beats_ref": 384,
-   "runtime_s": 0.61,
+   "runtime_s": 0.96,
    "median_err_ms": 1.159065477590815,
-   "p95_err_ms": 2.382968073547431,
-   "max_err_ms": 2.6141774891357272,
+   "p95_err_ms": 2.3829680735758525,
+   "max_err_ms": 2.614177489164149,
    "pct_within_10ms": 100.0,
    "tempo_changes": [],
    "warnings": [
@@ -627,11 +627,11 @@
    "Pscore": 1.0,
    "F_trimmed": 1.0,
    "downbeat_F": 1.0,
-   "tempo_est": 127.99670318755759,
+   "tempo_est": 127.99670318755753,
    "tempo_type": "constant",
    "time_signature": "4/4",
    "bpb": 4,
-   "confidence": 0.7459363850155644,
+   "confidence": 0.7459363850150451,
    "components": {
     "peak": 1.0,
     "fit": 0.6089,
@@ -639,10 +639,10 @@
    },
    "n_beats_est": 384,
    "n_beats_ref": 384,
-   "runtime_s": 0.64,
-   "median_err_ms": 13.802083333331439,
-   "p95_err_ms": 15.882968073540837,
-   "max_err_ms": 16.114177489129133,
+   "runtime_s": 0.6,
+   "median_err_ms": 13.802083333317228,
+   "p95_err_ms": 15.882968073569259,
+   "max_err_ms": 16.114177489157555,
    "pct_within_10ms": 0.0,
    "tempo_changes": [],
    "warnings": [
@@ -661,9 +661,9 @@
    "Pscore": 0.9947916666666666,
    "F_trimmed": 0.9973190348525469,
    "tempo": 129.19921875,
-   "runtime_s": 0.6612362861633301
+   "runtime_s": 0.6700489521026611
   },
-  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu": "",
   "targets": {
    "F>=0.9": true
   }

@@ -4,23 +4,21 @@
   "args": {
    "ops": [
     {
-     "op": "move",
+     "to": {
+      "unit": "bar",
+      "side": "before",
+      "index": 1
+     },
      "range": {
+      "start": 9,
       "kind": "absolute",
       "unit": "bar",
-      "start": 9,
       "end": 12
      },
-     "to": {
-      "unit": "beat",
-      "index": 0,
-      "side": "before"
-     }
+     "op": "move"
     }
-   ],
-   "interpretation": "move the section to the stated position.",
-   "alternative_readings": []
+   ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

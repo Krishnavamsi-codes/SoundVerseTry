@@ -53,9 +53,10 @@ clips must be reported separately). Synthetic exactness hides real-world difficu
 
 ### 9. LLM cache + replay + budget guard
 Every LLM call is keyed by (model, system, tools, messages) and cached in `evals/llm_cache`; a ledger (`data/llm_ledger.jsonl`) records tokens and cost and aborts
-before passing `LLM_MAX_USD`. **This submission was built without an API key**, so `RuleBasedProvider` (regex/grammar → the same tool schema) stands in for the model.
-It exercises the identical tool-use protocol (≤3 LLM calls per turn, schema validation with one retry, `ask_clarification` loop), but it does **not** measure how a
-real model reads free-form wording. RESULTS.md names the provider on every run.
+before passing `LLM_MAX_USD`. The submission was first built without an API key, so `RuleBasedProvider` (regex/grammar → the same tool schema) stands in for the model (19/19). Later a
+provider chain was added (`LLM_PROVIDERS`: anthropic → gemini → ollama → rules; a failing provider falls through to the next, and every turn records its provider).
+The Part 2 eval was then run on Gemini `gemini-flash-lite-latest` (free tier): **16/19** in the final container run (15 of the 18 non-S4 turns pass on Gemini alone; S4 was finished by a fallback after a Gemini `thought_signature` HTTP 400, unfixed). Anthropic was not run (no API credit); the local `qwen3:8b` (6 GB GPU, 8k–12k context) is slower and less accurate and is a fallback only.
+Choice: Gemini first because it is free and handled the schema; trade-off: a small model with one run, not repeated. Would change my mind: a stronger model on a paid key, or a simpler edit schema for small models.
 
 ### 10. Scope cuts (not built)
 Real-time stretching in the UI; swing-aware quantisation; a learned drum classifier; multi-clip stitching in Part 3; Docker image build/verification

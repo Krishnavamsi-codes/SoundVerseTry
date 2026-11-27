@@ -4,19 +4,17 @@
   "args": {
    "ops": [
     {
-     "op": "fade",
      "range": {
-      "kind": "from_start",
       "unit": "bar",
-      "count": 2
+      "start": 1,
+      "kind": "absolute",
+      "end": 2
      },
      "direction": "in",
-     "curve": "equal_power"
+     "op": "fade"
     }
-   ],
-   "interpretation": "fade in over the stated range.",
-   "alternative_readings": []
+   ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

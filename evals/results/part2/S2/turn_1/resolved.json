@@ -1,14 +1,14 @@
 [
  {
   "beat_start": 0,
-  "beat_end": 16,
+  "beat_end": 4,
   "bar_start": 1,
-  "bar_end": 4,
+  "bar_end": 1,
   "t_start": 0.0,
-  "t_end": 11.015495607813634,
+  "t_end": 3.015377485745218,
   "s_start": 0,
-  "s_end": 485783,
-  "n_beats": 16,
+  "s_end": 132978,
+  "n_beats": 4,
   "notes": [
    "includes 0.349 s of pre-roll before the first beat"
   ]

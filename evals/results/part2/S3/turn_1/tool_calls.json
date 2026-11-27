@@ -4,23 +4,19 @@
   "args": {
    "ops": [
     {
+     "total_plays": 2,
      "op": "repeat",
      "range": {
-      "kind": "at_event",
-      "event": "tempo_change",
-      "event_index": 0,
       "side": "before",
       "unit": "bar",
+      "kind": "at_event",
+      "event_index": 0,
+      "event": "tempo_change",
       "count": 1
-     },
-     "total_plays": 2
+     }
     }
-   ],
-   "interpretation": "repeat so the section plays 2\u00d7 in total (original + 1).",
-   "alternative_readings": [
-    "if you meant 2 extra copies, say 'repeat it two more times'"
    ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

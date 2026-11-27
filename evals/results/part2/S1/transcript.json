@@ -1,7 +1,7 @@
 [
  {
   "user": "Cut beat 16\u201332 and repeat it twice.",
-  "assistant": "**Understood as:** repeat beats 16\u201331 (16 beats) (bars 5\u20138, 0:07.949\u20130:15.692) so the section plays **2\u00d7 in total** (1 added copy, +16 beats, +7.742 s).\n*Reading:* 'cut \u2026 and repeat' = select the section, then repeat it (not remove it). repeat so the section plays 2\u00d7 in total (original + 1). Alternative: if you meant 2 extra copies, say 'repeat it two more times'\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "assistant": "**Understood as:** repeat beats 16\u201331 (16 beats) (bars 5\u20138, 0:07.949\u20130:15.692) so the section plays **2\u00d7 in total** (1 added copy, +16 beats, +7.742 s).\n*Reading:* Cut beats 16-32 and repeat the selection for a total of 2 plays.\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
   "kind": "edit",
   "ops": [
    {
@@ -18,7 +18,7 @@
  },
  {
   "user": "Now fade out the last 8 beats.",
-  "assistant": "**Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:09.436) (everything after it is silenced).\n*Reading:* fade out over the stated range.\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "assistant": "**Understood as:** fade out (equal-power) over beats 752\u2013759 (8 beats) (bars 189\u2013190, 6:04.085\u20136:09.436) (everything after it is silenced).\n**Result:** 6:09.436 long, 760 beats, 190 bars, 123.998 BPM constant.\nSplices: 0, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
   "kind": "edit",
   "ops": [
    {
@@ -41,7 +41,7 @@
  },
  {
   "user": "Remove bar 5.",
-  "assistant": "**Understood as:** remove beats 16\u201319 (4 beats) (bar 5, 0:07.950\u20130:09.885) (-4 beats, -1.936 s).\n*Reading:* remove the stated range.\n**Result:** 6:07.500 long, 756 beats, 189 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
+  "assistant": "**Understood as:** remove beats 16\u201319 (4 beats) (bar 5, 0:07.950\u20130:09.885) (-4 beats, -1.936 s).\n**Result:** 6:07.500 long, 756 beats, 189 bars, 123.998 BPM constant.\nSplices: 1, no clicks detected. Format: 44.1 kHz / PCM_24 kept.",
   "kind": "edit",
   "ops": [
    {
@@ -50,7 +50,7 @@
      "kind": "absolute",
      "unit": "bar",
      "start": 5,
-     "end": null
+     "end": 5
     }
    }
   ]

@@ -2,9 +2,10 @@
  {
   "op": "fade",
   "range": {
-   "kind": "from_start",
+   "kind": "absolute",
    "unit": "bar",
-   "count": 2
+   "start": 1,
+   "end": 2
   },
   "direction": "in",
   "curve": "equal_power"

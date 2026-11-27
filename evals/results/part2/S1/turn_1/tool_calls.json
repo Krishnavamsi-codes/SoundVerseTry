@@ -2,23 +2,20 @@
  {
   "tool": "apply_edits",
   "args": {
+   "interpretation": "Cut beats 16-32 and repeat the selection for a total of 2 plays.",
    "ops": [
     {
+     "total_plays": 2,
      "op": "repeat",
      "range": {
+      "end": 32,
       "kind": "absolute",
-      "unit": "beat",
       "start": 16,
-      "end": 32
-     },
-     "total_plays": 2
+      "unit": "beat"
+     }
     }
-   ],
-   "interpretation": "'cut \u2026 and repeat' = select the section, then repeat it (not remove it). repeat so the section plays 2\u00d7 in total (original + 1).",
-   "alternative_readings": [
-    "if you meant 2 extra copies, say 'repeat it two more times'"
    ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

@@ -2,22 +2,22 @@
  "a_file": "A1.wav",
  "b_file": "A7.wav",
  "tempo_a": 123.99780948300689,
- "tempo_b": 127.99670318755757,
- "playback_rate": 0.9687578382492322,
- "stretch_ratio": 1.0322497124846282,
+ "tempo_b": 127.99670318755754,
+ "playback_rate": 0.9687578382492325,
+ "stretch_ratio": 1.032249712484628,
  "octave_relation": "1:1",
  "a_start_bar": 33,
  "b_start_bar": 1,
  "a_start_s": 62.14400130513636,
- "b_start_s": 0.3679899891775174,
- "offset_s": 61.76414374461064,
+ "b_start_s": 0.3679899891774974,
+ "offset_s": 61.764143744610664,
  "duration_s": 60.0,
  "method": "rubberband R3 segmented time map (pylibrb)",
  "warnings": [],
  "files": {
-  "sync_A": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\part2\\sync\\A1_A7_bar33\\sync_A.flac",
-  "sync_B_stretched": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\part2\\sync\\A1_A7_bar33\\sync_B_stretched.flac",
-  "sync_mix": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\part2\\sync\\A1_A7_bar33\\sync_mix.flac",
-  "sync_split": "D:\\InternshipTrials\\SoundTry2\\evals\\results\\part2\\sync\\A1_A7_bar33\\sync_split.flac"
+  "sync_A": "/app/evals/results/part2/sync/A1_A7_bar33/sync_A.flac",
+  "sync_B_stretched": "/app/evals/results/part2/sync/A1_A7_bar33/sync_B_stretched.flac",
+  "sync_mix": "/app/evals/results/part2/sync/A1_A7_bar33/sync_mix.flac",
+  "sync_split": "/app/evals/results/part2/sync/A1_A7_bar33/sync_split.flac"
  }
 }

@@ -4,18 +4,16 @@
   "args": {
    "ops": [
     {
-     "op": "remove",
      "range": {
-      "kind": "absolute",
       "unit": "bar",
+      "kind": "absolute",
       "start": 0,
-      "end": null
-     }
+      "end": 0
+     },
+     "op": "remove"
     }
-   ],
-   "interpretation": "remove the stated range.",
-   "alternative_readings": []
+   ]
   },
-  "provider": "rule-based-standin"
+  "provider": "gemini:gemini-flash-lite-latest"
  }
 ]

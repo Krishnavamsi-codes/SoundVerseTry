@@ -33,21 +33,21 @@
     "type": "wavetable",
     "harmonics": [
      1.0,
-     0.534,
-     0.372,
-     0.3574,
-     0.2108,
-     0.2535,
-     0.0961,
-     0.1591,
+     0.5338,
+     0.3718,
+     0.357,
+     0.2101,
+     0.2532,
+     0.096,
+     0.1589,
      0.0944,
-     0.0832,
+     0.0829,
      0.0701,
-     0.1394,
+     0.1392,
      0.038,
      0.0401,
-     0.0345,
-     0.0629
+     0.0343,
+     0.063
     ],
     "attack_s": 0.004,
     "decay_s": 1.2,
@@ -111,7 +111,7 @@
     },
     {
      "start_beat": 28.0,
-     "duration_beats": 4.3419,
+     "duration_beats": 4.3593,
      "pitch": 50,
      "velocity": 99,
      "instrument": null,
@@ -158,7 +158,7 @@
      "start_beat": 24.0,
      "duration_beats": 3.8635,
      "pitch": 48,
-     "velocity": 101,
+     "velocity": 102,
      "instrument": null,
      "start_s_measured": 15.9972,
      "start_beat_raw": 23.9947
@@ -320,7 +320,7 @@
      "start_beat": 14.0,
      "duration_beats": 1.0,
      "pitch": 72,
-     "velocity": 103,
+     "velocity": 104,
      "instrument": null,
      "start_s_measured": 9.3279,
      "start_beat_raw": 13.989
@@ -329,7 +329,7 @@
      "start_beat": 13.0,
      "duration_beats": 1.0,
      "pitch": 74,
-     "velocity": 99,
+     "velocity": 100,
      "instrument": null,
      "start_s_measured": 8.6662,
      "start_beat_raw": 12.9961
@@ -338,7 +338,7 @@
      "start_beat": 12.0,
      "duration_beats": 3.8895,
      "pitch": 50,
-     "velocity": 99,
+     "velocity": 100,
      "instrument": null,
      "start_s_measured": 8.0044,
      "start_beat_raw": 12.0033
@@ -464,7 +464,7 @@
      "start_beat": 4.0,
      "duration_beats": 3.8887,
      "pitch": 52,
-     "velocity": 101,
+     "velocity": 100,
      "instrument": null,
      "start_s_measured": 2.6716,
      "start_beat_raw": 4.0026
@@ -525,9 +525,18 @@
     },
     {
      "start_beat": 0.0,
+     "duration_beats": 3.8806,
+     "pitch": 55,
+     "velocity": 98,
+     "instrument": null,
+     "start_s_measured": 0.0116,
+     "start_beat_raw": 0.0119
+    },
+    {
+     "start_beat": 0.0,
      "duration_beats": 4.0,
      "pitch": 52,
-     "velocity": 106,
+     "velocity": 107,
      "instrument": null,
      "start_s_measured": 0.0116,
      "start_beat_raw": 0.0119
@@ -537,15 +546,6 @@
      "duration_beats": 4.0,
      "pitch": 48,
      "velocity": 103,
-     "instrument": null,
-     "start_s_measured": 0.0116,
-     "start_beat_raw": 0.0119
-    },
-    {
-     "start_beat": 0.0,
-     "duration_beats": 3.8806,
-     "pitch": 55,
-     "velocity": 98,
      "instrument": null,
      "start_s_measured": 0.0116,
      "start_beat_raw": 0.0119
