@@ -20,7 +20,7 @@ from beatagent.analysis.grid_model import Grid, Track
 CAL_PATH = Path(__file__).with_name("calibration.json")
 ACT_THR = 0.30
 SUPPORT_THR = 0.40  # onset-envelope evidence (fraction of the median beat strength)
-FOLD_BPM = 200.0
+FOLD_BPM = 160.0  # tempo prior: above this the tracker is assumed to be counting a half-time feel at double speed
 
 
 def load_calibration() -> dict:
@@ -76,11 +76,27 @@ def analyze_doc(doc: AudioDoc, raw: RawBeats | None = None, refine: bool = True,
     name = name or (Path(doc.path).stem if doc.path else "track")
     raw = raw or track_beats(doc)
     stages["beat_tracker_s"] = raw.runtime_s
+    env_full = O.envelope(doc, "full")
     beats = G.clean_beats(raw.beats)
     if len(beats) < 4:
         raise ValueError("Too few beats detected to build a grid (found %d)." % len(beats))
+    # Half-time fold: a tracker reading a half-time groove (e.g. hip-hop with fast hats) reports 2x the felt tempo.
+    # Above FOLD_BPM keep every second beat; the parity is the one whose beats carry more onset energy (kick/snare
+    # land on the felt beats, hats on the offbeats).
+    raw_bpm = 60.0 / float(np.median(np.diff(beats)))
+    if raw_bpm > FOLD_BPM:
+        def _e(ts):
+            return float(np.mean([env_full.values[max(0, int((t - 0.03) * doc.sr / O.HOP)):int((t + 0.03) * doc.sr / O.HOP) + 1].max(initial=0.0)
+                                  for t in ts]))
+        par = 0 if _e(beats[0::2]) >= _e(beats[1::2]) else 1
+        beats = beats[par::2]
+        warnings_fold = (f"Tracker tempo {raw_bpm:.1f} BPM > {FOLD_BPM:.0f}: folded to {raw_bpm / 2:.1f} BPM "
+                         "(half-time prior, parity chosen by onset energy).")
+    else:
+        warnings_fold = None
+    if warnings_fold:
+        warnings.append(warnings_fold)
     act = raw.activation_at(beats)
-    env_full = O.envelope(doc, "full")
     strength = np.array([env_full.values[max(0, int((t - 0.04) * doc.sr / O.HOP)):int((t + 0.04) * doc.sr / O.HOP) + 1].max(initial=0.0)
                          for t in beats])
     support = strength / (np.median(strength) + 1e-9)

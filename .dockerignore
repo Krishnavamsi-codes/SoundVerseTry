@@ -11,3 +11,4 @@ evals/llm_cache/
 evals/_tmp/
 testpack/audio/
 testpack/refs/
+outputs/

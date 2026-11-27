@@ -2029,11 +2029,11 @@
    "band": "full",
    "mode": "per-segment"
   },
-  "runtime_s": 0.61,
+  "runtime_s": 0.42,
   "stages_s": {
    "beat_tracker_s": 15.38,
    "grid_s": 0.01,
-   "refine_s": 0.0
+   "refine_s": 0.01
   },
   "code_version": "0.1.0",
   "phases": [

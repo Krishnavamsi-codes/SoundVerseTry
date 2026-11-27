@@ -11,6 +11,7 @@ Usage: python testpack/build_synthetic.py [--only A1,A2] [--verify]
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 import sys
 from pathlib import Path
@@ -127,15 +128,27 @@ def mtof(m):
     return 440.0 * 2 ** ((m - 69) / 12)
 
 
+# REALISM=1 (opt-in; default 0 = the pack exactly as the brief describes it): hit-time jitter, velocity variation, room reverb and a noise floor, so references stay the
+# exact grid but the audio is no longer machine-perfect. REALISM=0 reproduces the original clean pack.
+REALISM = os.environ.get('REALISM', '0') == '1'
+CLIP_JITTER_MS = {'A1': 0, 'A2': 14, 'A3': 0, 'A4': 10, 'A5': 12, 'A6': 16, 'A7': 0}  # A1/A7 keep exact kicks (sync is measured on them)
+
+
 class Mix:
+    jitter_ms = 0.0
+
     def __init__(self, sr, seconds):
         self.sr = sr
         self.n = int(seconds * sr)
         self.dry = np.zeros((self.n, 2))
         self.bus = np.zeros((self.n, 2))  # pitched stuff that gets ducked
         self.kick_idx: list[int] = []
+        self._rng = np.random.default_rng(777)
 
     def add(self, buf, sample, t, gain=1.0, pan=0.0, ducked=False):
+        if REALISM and not ducked:  # human feel: timing jitter (per clip) + velocity variation
+            t += self._rng.normal(0, Mix.jitter_ms / 1000.0) if Mix.jitter_ms else 0.0
+            gain = gain * self._rng.uniform(0.7, 1.15)
         i = int(round(t * self.sr))
         if i < 0 or i >= self.n:
             return
@@ -162,6 +175,8 @@ class Mix:
                 g[k:k + m] = np.minimum(g[k:k + m], curve)
             bus = bus * g[:, None]
         x = self.dry + bus
+        if REALISM:
+            wet, floor_db = max(wet, 0.3), max(floor_db, -34)
         if wet > 0:
             ir = reverb_ir(sr)
             w = np.stack([fftconvolve(x[:, c], ir[:, c])[: self.n] for c in range(2)], axis=1)
@@ -551,6 +566,7 @@ def build(only=None):
         if only and cid not in only:
             continue
         print("building", cid, flush=True)
+        Mix.jitter_ms = CLIP_JITTER_MS.get(cid, 0.0)
         x, sr, tl, bpb = fn()
         path = AUDIO / f"{cid}.{ext[cid]}"
         if ext[cid] == "mp3":
