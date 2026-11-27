@@ -70,11 +70,11 @@ Real-time stretching in the UI; swing-aware quantisation; a learned drum classif
 | Part 3 first beat | `bars = round((duration − t0)/bar)` (A25) | back-extrapolate beats down to **−20 ms** before t=0 that the tracker cannot see, loop = **complete bars on that extended grid** | Beat This! misses a beat at exactly t=0 (needs left context), which rotated the whole loop by a bar (P2) |
 | Basic Pitch install | `basic-pitch[onnx]` | `--no-deps` + `onnxruntime` + `resampy` | its pinned numpy has no Py3.12 wheel; model run via ONNX |
 | Drum thresholds | calibrated on P1/P2 *dev renders* | calibrated on **separate dev renders (different MIDI seeds, `D1–D4`)** by `evals/calibrate_drums.py` | P1–P4 are the eval clips; fitting on them would leak |
-| Master chain (Part 3) | gentle compressor | compressor (−10 dB, 4:1) + a 0.7 post-gain | the first version clipped at ±1.0 because the browser applies automatic make-up gain |
-| Melody source (Part 3) | compare `other` stem vs mix on a dev render and pick one rule | `other` stem always (rule fixed, **comparison not done**) | time; on P3 the `other` stem is ≈ the mix |
+| Master chain (Part 3) | gentle compressor | compressor (−10 dB, 4:1) + a 0.7 post-gain | the first version clipped at ±1.0 because the browser applies automatic make-up gain (the compressor is **not** what limits loop repeatability, see below) |
+| Melody source (Part 3) | compare `other` stem vs mix on a dev render and pick one rule | `other` stem always; **comparison now done** on held-out renders (`evals/melody_source.py`): mean F 0.877 (other) vs 0.735 (mix) | the rule is supported: P4-style 0.75 vs 0.46–0.48, P3-style tie |
 | Basic Pitch thresholds | tuned once on dev | onset 0.65 / frame 0.3 / min amplitude 0.55 for both bass and keys, tuned on dev renders (`evals/calibrate_pitched.py`) | defaults hallucinated partials (P3: 105 notes for 56) |
 | Drum onset at t = 0 | — | 0.1 s of leading silence is added before detection | spectral flux cannot see an onset in the very first frame |
-| Playwright base image | pinned tag | **unverified tag** | no Docker build was run |
+| Playwright base image | pinned tag | **no pinned tag**: `python:3.12-slim` + `playwright install --with-deps chromium` | the browser and libraries then match the installed Playwright version; the image is still **never built** |
 
 ## Assumptions (copied from the plan, Section 2) and how they were implemented
 A1 substitute pack (above) · A2 beats 0-based · A3 bars 1-based, pickup = bar 0 · A4 position 1-based · A5 beat ranges half-open · A6 bar ranges inclusive ·
@@ -92,3 +92,20 @@ New ambiguities found (not in the plan):
 - **N2** The tracker may drop the *last* beat of a clip (A2): the grid keeps what was detected; the missing beat is counted in the Part 1 failure analysis, not patched.
 - **N3** "Chop out the boring part" on a track with no clearly low-energy section returns the ranked candidates with their energy values and still asks.
 - **N4** Part 3 drums-only detection uses stem energy (bass+other < −30 dB re mix), which requires running Demucs once even for drums-only clips; the stems are cached.
+
+## Changes made after the first complete run (each measured; see RESULTS.md and FAILURE_ANALYSIS.md)
+| Topic | Before | Now | Evidence |
+|---|---|---|---|
+| Sync kick metric | 300 Hz slope detector, per-design bias subtraction | matched filter on each stem's own unstretched kick template (≤ 250 Hz, zero phase); beats without a kick in either stem (peak normalised correlation < 0.5) are excluded and counted | the old detector timed bass notes in A1's kick-less breakdown (10–20 ms early on *unstretched* audio, i.e. a measurement artifact); new detector is within 0.03 ms of exact references unstretched, A-vs-A = 0 |
+| Sync result | median 4.47 ms (bias-corrected), max 26.5 ms ❌ | median 1.30 ms, p95 6.5 ms, max 8.75 ms over 62 kicks ✅ | `evals/results/sync_A7_to_A1/sync_metrics.json` |
+| Tail beats | grid ends at the last detected beat (A2: 191/192, max err 666 ms) | constant/piecewise grids extend past the last detected beat while the next beat has onset support (≥ 0.4 of the median beat strength) | A2 192/192, max 1.3 ms; no other clip changed beat count |
+| Edge padding for the tracker | — | tried (1 s of silence both sides) and **reverted** | it made A1 `variable` (F 0.907) and dropped 5 beats on A6 |
+| Loop length (Part 3 engine) | `loop_beats * spb` frames | rounded to whole 128-frame render blocks; note starts snapped to whole samples | a lone kick: +0.7 dB loop-2 vs loop-3 before, −33.8 dB after; whole clips −28…−71 dB steady state. Tempo changes < 0.02 % (< 65 frames per loop) |
+| Drum picker | global median+k·MAD, floor 0.08 of max | optional local window and a tunable floor; calibrated floor 0.12, hat/snare ratio 0.8 | dev F 0.78 → 0.8375; P2 0.789 → 0.862, P1 unchanged 0.857; k ≥ 0.5 and local windows gave no gain |
+| `test_gain_clip_refusal_and_ok` | assertion ended in `or True` | RMS ratio of a mid-bar window = −6 dB and the audio before the edit unchanged within 24-bit requantisation | `tests/test_engine.py` |
+| Git | not a repository | initialised; large regenerable audio (`evals/results/**/*.wav,*.flac,*.npz`) ignored | `git log` |
+
+Tried and not adopted: local-linear smoothing of the A3 (variable) grid. Window ±2 beats: median/p95/max 4.9/15.3/23.9 ms (vs 6.4/19.0/27.2 now); ±3: 5.8/15.4/31.0; ±4: 7.0/18.4/37.4; ±6: 9.1/27/51 — it only helps for the narrowest window and gets worse beyond it because the tempo is a random walk. The reference itself differs from its own local-linear fit by up to 31 ms, so most of A3's residual is the reference's jitter, not the grid.
+
+Not done from the review list (documented rather than silently skipped): degraded-variant confidence study, track splitting (bass/lead/chords) for P4,
+a drum held-out set beyond P1/P2, Ollama provider (no local Ollama install was available to verify it), proxy metrics for P4.

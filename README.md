@@ -30,18 +30,18 @@ chat text ──► LLM (tool use, ≤3 calls/turn) ──► EditPlan JSON  ═
 ## Status (✅ works · 🟡 partial · ❌ missing) — numbers in RESULTS.md
 | Feature | Status | Notes |
 |---|---|---|
-| Beat grid, 7 synthetic clips | ✅ / 🟡 | targets met on synthetic data; A2 loses its last beat; A3 (live feel) is ~6 ms median, 27 ms max; **no real recordings tested** |
+| Beat grid, 7 synthetic clips | ✅ / 🟡 | targets met on synthetic data (A2 now 192/192 beats); A3 (live feel) is ~6 ms median, 27 ms max (jitter in the reference itself); **no real recordings tested** |
 | Click audition (mix + L/R split) | ✅ | files under `evals/results/part1/` — **not listened to** |
-| Two-track sync | 🟡 | median offset ✅, worst case 26 ms ❌ vs the 15 ms target |
+| Two-track sync | 🟡 | ✅ median 1.3 ms, max 8.75 ms over the 62 beats that contain a kick (the earlier 26 ms was a detector artifact on a kick-less breakdown) |
 | Chat editing, 6 sessions + 9 robustness turns | 🟡 | 19/19 pass **with the rule-based stand-in only** |
 | Preview UI (waveform, grid, history, undo/redo, sync, recreate) | ✅ | smoke-tested in a browser; no automated UI tests |
-| Audio → Web Audio page (P1–P4) | 🟡 | pitched ✅ on clean synthetic input; drums F 0.79–0.86; render sounds not checked by ear |
+| Audio → Web Audio page (P1–P4) | 🟡 | pitched ✅ on clean synthetic input (denser held-out melodic parts F ≈ 0.75); drums F 0.86; loops repeat (−28…−71 dB steady state); render sounds not checked by ear |
 | Docker one-command run | ❌ | files written, never built |
 | Real-LLM evaluation | ❌ | no API key |
 
 ## Known problems (top 3)
 1. Everything is measured on synthetic audio; real music (vocals, room, polyphony) will be harder, especially drums and separation.
-2. Sync worst-case offset (26 ms) misses its target; cause not isolated.
+2. Drum transcription tops out at F ≈ 0.86 (ghost notes missed); dense melodic parts ≈ 0.75 on held-out synthetic clips.
 3. The language layer is a rule-based stand-in, so free-form wording is untested.
 
 ## Test data provenance
