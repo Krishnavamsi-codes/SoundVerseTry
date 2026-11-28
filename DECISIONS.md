@@ -76,8 +76,8 @@ The Part 2 eval was then run on Gemini `gemini-flash-lite-latest` (free tier): *
 Choice: Gemini first because it is free and handled the schema; trade-off: a small model with one run, not repeated. Would change my mind: a stronger model on a paid key, or a simpler edit schema for small models.
 
 ### 10. Scope cuts (not built)
-Real-time stretching in the UI; swing-aware quantisation; a learned drum classifier; multi-clip stitching in Part 3; a clean repeat of the full Docker eval
-(the image builds, serves the UI and passes the unit tests in the container; Part 2 was rerun separately there after a missing `httpx` was fixed, see the README status table); real-pack results; listening evidence (`LISTENING_NOTES.md` is a template for a human).
+Real-time stretching in the UI; swing-aware quantisation; a learned drum classifier; multi-clip stitching in Part 3; comparing the Docker eval's numbers with RESULTS.md
+(a full `docker compose run --rm --build evals` from a fresh clone ran every stage to exit 0; see the README status table); real-pack results; listening evidence (`LISTENING_NOTES.md` is a template for a human).
 
 ## Deviations from the plan, found while implementing
 | Topic | Plan | What happened | Why |
